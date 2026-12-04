@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>You Can See Everything // 互动精修版 v2 (2007–2018)</title>
+  <style>
+
+/* ==================== 本地阅读器外框（默认洁净 AO3 白底，点击 so do i? 切黑后全屏变黑） ==================== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f7f8fa;
+  color: #22252a;
+  font-family: "Songti SC", "Noto Serif SC", "PingFang SC", -apple-system, BlinkMacSystemFont, Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.7s ease, color 0.7s ease;
+}
+
+/* ★ 核心白屏切黑开关：点击 so do i? 下方切黑开关后，整个白屏直接变纯黑！ */
+body:has(.cut-black[open]) {
+  background-color: #050706;
+  color: #cfd6d2;
+}
+body:has(.cut-black[open]) .reader-nav {
+  background: rgba(5, 7, 6, 0.94);
+  border-bottom-color: #19261d;
+}
+body:has(.cut-black[open]) .reader-nav .nav-brand { color: #4dff64; }
+body:has(.cut-black[open]) .reader-nav a { color: #7e9485; }
+body:has(.cut-black[open]) #workskin { color: #cfd6d2; }
+body:has(.cut-black[open]) #workskin .ch-title,
+body:has(.cut-black[open]) #workskin .anth-title { color: #eef5f0; }
+body:has(.cut-black[open]) #workskin .anthology-banner {
+  background: #0a0f0c;
+  border-color: #1c2e22;
+}
+body:has(.cut-black[open]) #workskin .ost-card {
+  background: #0d1310;
+  border-color: #203326;
+}
+body:has(.cut-black[open]) #workskin .ost-title { color: #e8f5ec; }
+body:has(.cut-black[open]) #workskin .forum-post {
+  background: #0e1318;
+  border-color: #232d38;
+  color: #c6d0db;
+}
+body:has(.cut-black[open]) #workskin .stream-stage {
+  background: linear-gradient(90deg, rgba(16,28,40,0.55) 0%, rgba(8,10,12,0.92) 50%, rgba(36,28,20,0.55) 100%);
+  border-color: #253342;
+}
+body:has(.cut-black[open]) #workskin .st-mk { color: #9bc8e8; }
+body:has(.cut-black[open]) #workskin .st-ed { color: #ebd5ae; }
+body:has(.cut-black[open]) #workskin .st-unison { color: #ffffff; }
+body:has(.cut-black[open]) #workskin .st-neutral { color: #aeb8c4; }
+
+.reader-nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e2e6ec;
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 12px;
+  transition: background 0.6s ease, border-color 0.6s ease;
+}
+.reader-nav a { color: #5b6573; text-decoration: none; font-weight: 500; }
+.reader-nav a:hover { color: #0a7a2f; }
+.reader-nav .nav-brand { color: #111; font-weight: 700; margin-right: 6px; font-family: "Courier New", monospace; }
+.reader-shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 18px 110px;
+}
+
+/* ==================== 以下 #workskin 可直接完整粘贴进 AO3 Work Skin ==================== */
+#workskin {
+  color: #22252a;
+  font-size: 16.5px;
+  line-height: 1.98;
+  letter-spacing: 0.02em;
+}
+#workskin .chapter-block { margin-bottom: 84px; }
+#workskin .anthology-banner {
+  text-align: center;
+  padding: 32px 18px;
+  margin: 36px 0 42px;
+  border-top: 2px solid #222;
+  border-bottom: 2px solid #222;
+  background: #f0f2f5;
+}
+#workskin .anth-sub {
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #667080;
+  margin-bottom: 8px;
+}
+#workskin .anth-title {
+  margin: 0;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 21px;
+  letter-spacing: 2.5px;
+  color: #111;
+}
+#workskin .ch-kicker {
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: 1.4px;
+  color: #1f6feb;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+#workskin .ch-title {
+  margin: 0 0 12px;
+  font-size: 27px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.3;
+}
+#workskin .ch-divider {
+  width: 56px;
+  height: 3px;
+  background: #16a34a;
+  margin-bottom: 22px;
+}
+#workskin p {
+  margin: 0 0 1.05em;
+  text-indent: 2em;
+  text-align: justify;
+}
+#workskin .scene-break { height: 22px; }
+#workskin .forum-post {
+  text-indent: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #2c3440;
+  background: #f1f4f8;
+  border: 1px solid #d7dee8;
+  border-left: 3.5px solid #e09f1f;
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-radius: 3px;
+}
+#workskin .mono-log {
+  text-indent: 0;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #16a34a;
+  background: #10151c;
+  border-left: 3px solid #2f81f7;
+  padding: 6px 14px;
+  margin: 6px 0;
+  border-radius: 3px;
+}
+#workskin .siren-line {
+  text-indent: 0;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffeded;
+  background: #991b1b;
+  border: 2px solid #ef4444;
+  padding: 12px 14px;
+  margin: 24px 0;
+  letter-spacing: 1px;
+  word-break: break-all;
+  border-radius: 4px;
+  animation: sirenPulse 1.1s infinite alternate;
+}
+#workskin .replay-stamp {
+  text-indent: 0;
+  text-align: center;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: #16a34a;
+  margin: 24px 0;
+  text-shadow: 0 0 12px rgba(22, 163, 74, 0.35);
+}
+
+/* ---------- 动画关键帧 ---------- */
+@keyframes recBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.2; } }
+@keyframes scanMove { 0% { transform: translateY(-100%); } 100% { transform: translateY(400%); } }
+@keyframes crtOff {
+  0%   { opacity: 1; background: #ffffff; transform: scale(1, 1); }
+  22%  { opacity: 1; background: #ffffff; transform: scale(1, 0.008); }
+  48%  { opacity: 1; background: #4dff64; transform: scale(0.06, 0.008); }
+  70%  { opacity: 1; background: #000000; transform: scale(1, 1); }
+  100% { opacity: 0; background: #000000; transform: scale(1, 1); }
+}
+@keyframes sirenPulse {
+  0%   { box-shadow: 0 0 6px rgba(239, 68, 68, 0.4); }
+  100% { box-shadow: 0 0 24px rgba(239, 68, 68, 0.9); }
+}
+@keyframes vuJump {
+  0%, 100% { transform: scaleX(0.92); }
+  50% { transform: scaleX(1.03); }
+}
+@keyframes bloodOozing {
+  0%   { transform: scale(0.5); opacity: 0.4; }
+  100% { transform: scale(1.15); opacity: 1; }
+}
+@keyframes bubbleRise {
+  0%   { transform: translateY(16px) scale(0.8); opacity: 0.2; }
+  50%  { opacity: 0.85; }
+  100% { transform: translateY(-22px) scale(1.1); opacity: 0; }
+}
+@keyframes slashWipe {
+  0%   { width: 0%; }
+  100% { width: 100%; }
+}
+@keyframes shredDrop {
+  0%   { transform: translateY(-28px); opacity: 0.2; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes finishBar {
+  0%   { width: 92%; }
+  100% { width: 100%; }
+}
+@keyframes dustFloat {
+  0%, 100% { transform: translate(0, 0); opacity: 0.35; }
+  50%      { transform: translate(8px, -12px); opacity: 0.9; }
+}
+@keyframes glowBreath {
+  0%, 100% { box-shadow: 0 0 22px rgba(255, 230, 109, 0.45); }
+  50%      { box-shadow: 0 0 46px rgba(255, 230, 109, 0.9); }
+}
+@keyframes sackDrop {
+  0%   { transform: translateY(-35px) scale(1.06); opacity: 0; }
+  75%  { transform: translateY(4px) scale(0.98); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes spin360 {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes swipeUpGhost {
+  0%   { transform: translateY(24px) scale(0.96); opacity: 0.95; }
+  100% { transform: translateY(-22px) scale(0.82); opacity: 0.35; }
+}
+@keyframes barBounce {
+  0%, 100% { transform: scaleY(0.45); }
+  50%      { transform: scaleY(1.1); }
+}
+
+/* ---------- 音频卡片 ---------- */
+#workskin .ost-card {
+  margin: 24px 0 28px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #d9e0e8;
+  border-left: 4px solid #16a34a;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+#workskin .ost-card-cue { border-left-color: #d97706; }
+#workskin .ost-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 5px; }
+#workskin .ost-badge {
+  font-family: "Courier New", monospace;
+  font-size: 11px; font-weight: bold;
+  padding: 2px 7px;
+  background: #ecfdf5; color: #15803d;
+  border: 1px solid #bbf7d0; border-radius: 3px;
+}
+#workskin .ost-card-cue .ost-badge { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+#workskin .ost-title { font-size: 15px; font-weight: 700; color: #111; }
+#workskin .ost-artist { font-size: 13px; color: #64748b; }
+#workskin .ost-cue { font-size: 12.5px; color: #64748b; line-height: 1.5; margin-bottom: 10px; }
+#workskin .ost-player { width: 100%; height: 38px; }
+
+#workskin details summary { list-style: none; cursor: pointer; outline: none; }
+#workskin details summary::-webkit-details-marker { display: none; }
+
+/* ---------- 装置一：ProRes 双轨监视器 ---------- */
+#workskin .w-nle {
+  margin: 28px 0;
+  background: #0e1014;
+  border: 1px solid #2b303a;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+#workskin .w-nle-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 8px 14px; background: #1a1d24; border-bottom: 1px solid #2b303a; font-size: 11.5px;
+}
+#workskin .w-dots i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+#workskin .d-r { background: #ff5f56; }
+#workskin .d-y { background: #ffbd2e; }
+#workskin .d-g { background: #27c93f; }
+#workskin .w-nle-title { color: #cbd5e1; font-weight: 600; }
+#workskin .w-nle-seed { color: #38bdf8; font-family: "Courier New", monospace; font-weight: bold; }
+#workskin .w-nle-grid { display: flex; flex-wrap: wrap; gap: 14px; padding: 14px; }
+#workskin .w-mon { flex: 1 1 300px; border: 1px solid #2c3b47; background: #111920; border-radius: 4px; overflow: hidden; }
+#workskin .w-mon-b { border-color: #4a342c; background: #1c1715; }
+#workskin .w-mon-head {
+  display: flex; justify-content: space-between; padding: 6px 10px;
+  background: #1c2630; color: #5ce1e6; font-weight: bold; font-size: 11px;
+}
+#workskin .w-head-raw { background: #30201d; color: #ff7b72; }
+#workskin .w-tc { font-family: "Courier New", monospace; color: #94a3b8; }
+#workskin .w-mon-screen { position: relative; height: 158px; margin: 10px; overflow: hidden; border-radius: 2px; }
+#workskin .w-screen-blinds {
+  background-color: #1b2e3d;
+  background-image: repeating-linear-gradient(-7deg, rgba(0,0,0,0.62) 0px, rgba(0,0,0,0.62) 8px, transparent 8px, transparent 16px);
+}
+#workskin .w-sil-wrap { position: absolute; bottom: 24px; left: 50%; width: 90px; margin-left: -45px; height: 95px; }
+#workskin .w-sil-head { width: 36px; height: 36px; border-radius: 50%; background: #0a0f14; margin: 0 auto 4px; }
+#workskin .w-sil-body { width: 78px; height: 55px; border-radius: 38px 38px 0 0; background: #0a0f14; margin: 0 auto; }
+#workskin .w-sil-arm { position: absolute; top: 22px; left: 12px; width: 14px; height: 40px; background: #0a0f14; border-radius: 8px; transform: rotate(28deg); }
+#workskin .w-sub-bar {
+  position: absolute; bottom: 8px; left: 8%; right: 8%;
+  background: rgba(0,0,0,0.78); color: #fff; text-align: center; font-size: 11.5px; padding: 3px 6px;
+}
+#workskin .w-screen-raw { background: radial-gradient(circle at 55% 40%, #3a2e25, #1f1915); }
+#workskin .w-prop-tag {
+  position: absolute; top: 10px; left: 10px; padding: 3px 7px;
+  border: 1px dashed #ffbd2e; color: #ffbd2e; font-size: 10px; font-weight: bold;
+}
+#workskin .w-actor-box { position: absolute; top: 38px; left: 32%; width: 120px; height: 84px; border: 1.5px solid #ff3b30; }
+#workskin .w-actor-lbl { position: absolute; top: -17px; left: -2px; color: #ff5555; font-size: 10px; font-weight: bold; white-space: nowrap; }
+#workskin .w-cross-h { position: absolute; top: 50%; left: 50%; width: 16px; height: 1px; margin-left: -8px; background: #ff3b30; }
+#workskin .w-cross-v { position: absolute; top: 50%; left: 50%; width: 1px; height: 16px; margin-top: -8px; background: #ff3b30; }
+#workskin .w-real-mz {
+  position: absolute; bottom: 8px; right: 8px; background: rgba(10,8,7,0.88);
+  border: 1px solid #ff5f56; color: #ff7b72; padding: 3px 7px; font-size: 10px;
+}
+#workskin .w-mon-caption {
+  padding: 4px 12px 10px; font-size: 13px; line-height: 1.75; color: #cbd5e1; text-align: justify;
+}
+#workskin .w-mon-foot { padding: 7px 10px; font-size: 10.5px; color: #8b9bb0; border-top: 1px solid #222b33; }
+#workskin .w-wave-foot { display: flex; align-items: center; gap: 8px; color: #4dff64; border-top-color: #362621; }
+#workskin .w-wave-bars i { display: inline-block; width: 3px; height: 7px; background: #4dff64; margin-right: 2px; vertical-align: middle; animation: barBounce 1.1s infinite ease-in-out; }
+#workskin .w-wave-bars .pk { height: 15px; background: #ffbd2e; animation-delay: 0.2s; }
+#workskin .w-wave-bars .pk2 { height: 18px; background: #ff3b30; animation-delay: 0.4s; }
+
+/* ---------- 装置一（下）：19000.rar + 索尼夜视真图 + 白屏切黑特效 ---------- */
+#workskin .rar-lock { margin: 30px auto 16px; max-width: 680px; }
+#workskin .rar-lock > summary {
+  padding: 14px 16px; background: #0c1710; border: 2px dashed #2e7d3b; color: #4dff64;
+  font-family: "Courier New", "PingFang SC", monospace; font-size: 14px; font-weight: bold;
+  text-align: center; border-radius: 5px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+#workskin .rar-lock[open] > summary { border-style: solid; color: #ffbd2e; }
+#workskin .nv-stage {
+  position: relative; max-width: 650px; margin: 20px auto 10px;
+  background-color: #030a04;
+  background-image: radial-gradient(circle at 50% 45%, rgba(18, 55, 24, 0.45) 0%, rgba(2, 6, 3, 0.96) 85%);
+  border: 2px solid #1f4d25; box-shadow: 0 15px 45px rgba(0,0,0,0.75), inset 0 0 50px #000;
+  font-family: "Courier New", "PingFang SC", monospace; overflow: hidden; transform: rotate(-2deg);
+}
+#workskin .nv-stage::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,18,4,0.4) 0px, rgba(0,18,4,0.4) 1.5px, transparent 1.5px, transparent 3.5px);
+  pointer-events: none; z-index: 10;
+}
+#workskin .nv-scan-sweep {
+  position: absolute; left: 0; right: 0; height: 22%;
+  background: linear-gradient(180deg, transparent, rgba(77, 255, 100, 0.12), transparent);
+  pointer-events: none; z-index: 11; animation: scanMove 4.5s linear infinite;
+}
+#workskin .nv-hud-top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+  padding: 9px 14px; background: rgba(2, 8, 3, 0.92); border-bottom: 1px solid #1f4d25;
+  color: #4dff64; font-size: 12px; position: relative; z-index: 12;
+}
+#workskin .rec-dot { color: #ff2a2a; font-weight: bold; text-shadow: 0 0 8px #ff0000; animation: recBlink 1.1s infinite; }
+#workskin .tilt-tag { color: #ffbd2e; font-weight: bold; }
+#workskin .nv-whiteboard-bg {
+  position: absolute; top: 50px; left: 16px; right: 16px; display: flex; justify-content: space-between;
+  color: #286631; font-size: 12.5px; font-weight: bold; font-style: italic; line-height: 1.75; pointer-events: none; z-index: 1;
+}
+#workskin .wb-right { text-align: right; }
+#workskin .af-engine { position: relative; z-index: 5; }
+#workskin .af-engine > summary { position: relative; display: block; }
+#workskin .mark-real-img {
+  display: block; width: 100%; height: auto;
+  filter: grayscale(100%) contrast(135%) brightness(82%) sepia(100%) hue-rotate(78deg) saturate(230%) blur(1.4px);
+  clip-path: polygon(
+    6% 100%, 8% 82%, 14% 72%, 22% 66%, 25% 63%,
+    20% 50%, 17.5% 34%, 18.5% 18%, 22.5% 7%, 29% 1%,
+    40% 0%, 51% 0%, 58.5% 4%, 63.5% 14%, 66.5% 29%,
+    67.5% 45%, 65.5% 58%, 63.5% 67%, 72% 71%, 81% 76%,
+    87% 86%, 91% 100%
+  );
+  transition: filter 0.25s ease;
+}
+#workskin .af-engine[open] .mark-real-img {
+  filter: grayscale(100%) contrast(155%) brightness(90%) sepia(100%) hue-rotate(78deg) saturate(250%) blur(0px);
+}
+#workskin .af-box {
+  position: absolute; top: 22%; left: 29%; width: 34%; height: 18%;
+  border: 1.5px dashed #4dff64; background: rgba(0, 255, 102, 0.06);
+  display: flex; align-items: flex-end; justify-content: center; transition: all 0.2s ease;
+}
+#workskin .af-hint {
+  background: rgba(3, 12, 5, 0.92); color: #4dff64; font-size: 11px; font-weight: bold;
+  padding: 3px 9px; margin-bottom: -15px; border: 1px solid #4dff64; white-space: nowrap;
+}
+#workskin .af-engine[open] .af-box { border: 2px solid #ff2a2a; background: transparent; box-shadow: 0 0 22px rgba(255, 42, 42, 0.45); }
+#workskin .af-engine[open] .af-hint { background: #ff2a2a; color: #fff; border-color: #ff2a2a; }
+#workskin .pupil-reflections { position: absolute; top: 29.8%; left: 38.2%; width: 15%; pointer-events: none; z-index: 8; }
+#workskin .red-gleam-left, #workskin .red-gleam-right {
+  position: absolute; width: 6px; height: 6px; background: #ff2a2a; border-radius: 50%;
+  box-shadow: 0 0 8px #ff0000, 0 0 16px #ff2a2a; animation: recBlink 1.1s infinite;
+}
+#workskin .red-gleam-left { left: 0%; top: 4px; }
+#workskin .red-gleam-right { right: 4%; top: -1px; }
+#workskin .ycs-terminal-popup {
+  position: relative; z-index: 9; margin: -62px auto 18px; width: 92%;
+  background: rgba(3, 10, 4, 0.96); border: 2px solid #4dff64; padding: 16px; color: #b8e6c1; box-shadow: 0 10px 35px #000;
+}
+#workskin .vaio-fb-bar { background: #e9eef5; border: 1.5px solid #3b5998; margin-bottom: 12px; font-family: -apple-system, sans-serif; }
+#workskin .vaio-fb-top { background: #3b5998; color: #fff; font-size: 10px; font-weight: bold; padding: 3px 8px; }
+#workskin .vaio-fb-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; }
+#workskin .vaio-name { color: #1d2a44; font-size: 13.5px; font-weight: bold; }
+#workskin .vaio-btn { background: #d8dfea; border: 1px solid #8a9cc2; color: #3b5998; font-size: 11px; font-weight: bold; padding: 2px 10px; }
+#workskin .ycs-sub { text-indent: 0; margin: 0 0 8px; font-size: 12.5px; line-height: 1.65; color: #84e095; }
+#workskin .ycs-pause { text-indent: 0; margin: 0 0 10px; font-size: 13px; color: #b9d4be; font-family: "Songti SC", serif; }
+#workskin .ycs-killshot {
+  text-indent: 0; margin: 0; padding-top: 10px; border-top: 1px solid #1f4d25; text-align: center;
+  color: #ffffff; font-size: 19px; font-weight: bold; text-shadow: 0 0 14px rgba(77, 255, 100, 0.8);
+}
+
+/* ★ 白屏切黑触发开关 + CRT 关机塌缩动画 + 倒带面板 */
+#workskin .cut-black { margin: 14px auto 34px; max-width: 680px; }
+#workskin .cut-black > summary {
+  padding: 14px 16px; background: #111; color: #fff; border: 2px solid #ff2a2a;
+  font-family: -apple-system, "PingFang SC", sans-serif; font-size: 14px; font-weight: bold;
+  text-align: center; border-radius: 5px; box-shadow: 0 6px 22px rgba(255,42,42,0.22);
+}
+#workskin .cut-black[open] > summary { background: #000; border-color: #4dff64; color: #4dff64; }
+#workskin .crt-flash-overlay {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none; z-index: 9999; opacity: 0;
+  animation: crtOff 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+#workskin .blackout-tape {
+  margin-top: 12px; padding: 22px 20px; background: #000000;
+  border: 1px solid #243828; border-radius: 4px; color: #d1dcd4;
+}
+#workskin .bt-signal {
+  display: flex; align-items: center; gap: 8px; font-family: "Courier New", monospace;
+  font-size: 12px; font-weight: bold; color: #ff4d4d; margin-bottom: 14px;
+}
+#workskin .bt-led {
+  width: 9px; height: 9px; border-radius: 50%; background: #ff2a2a;
+  box-shadow: 0 0 10px #ff2a2a; animation: recBlink 0.7s infinite;
+}
+#workskin .bt-p { text-indent: 2em; margin: 0 0 12px; font-size: 15.5px; line-height: 1.9; color: #d6e0d9; }
+#workskin .bt-rewind { color: #86efac; }
+#workskin .bt-glitch { color: #94a3b8; font-style: italic; }
+#workskin .bt-tip {
+  margin-top: 14px; padding-top: 10px; border-top: 1px dashed #253829;
+  font-size: 11.5px; color: #64748b; text-align: center; font-family: -apple-system, sans-serif;
+}
+
+/* ---------- 机关二：听证会 70mm 便签纸 -> 300mm 桌底倒刺 ---------- */
+#workskin .w-lens { margin: 28px auto; max-width: 640px; font-family: -apple-system, "PingFang SC", sans-serif; }
+#workskin .w-pad {
+  background-color: #f6e782;
+  background-image:
+    linear-gradient(90deg, transparent 42px, #e06666 42px, #e06666 44px, transparent 44px),
+    repeating-linear-gradient(180deg, transparent 0px, transparent 27px, #9fc5e8 27px, #9fc5e8 28px);
+  border: 1.5px solid #c7b540; padding: 16px 18px 18px 54px; color: #222; border-radius: 4px;
+}
+#workskin .w-pad-head { font-size: 12px; font-weight: bold; color: #555; margin-bottom: 10px; }
+#workskin .w-scribble { position: relative; height: 84px; margin: 6px 0 14px; }
+#workskin .w-sc { position: absolute; left: 14%; top: 8px; width: 165px; height: 62px; border: 1.8px solid #1a1a1a; border-radius: 50%; }
+#workskin .s2 { transform: rotate(7deg) scale(0.92); left: 16%; }
+#workskin .s3 { transform: rotate(-11deg) scale(1.04); left: 13%; }
+#workskin .s4 { transform: rotate(3deg) scale(0.84); left: 17%; }
+#workskin .w-lens-btn {
+  display: inline-block; background: #181c20; color: #4dff64; font-size: 12.5px; font-weight: bold; padding: 8px 16px; border-radius: 4px;
+}
+#workskin .w-tele {
+  background: radial-gradient(circle at 50% 45%, #200e12 0%, #090607 82%);
+  border: 2px solid #6b1d26; border-top: none; padding: 18px; border-radius: 0 0 6px 6px;
+}
+#workskin .w-tele-head { color: #ff5555; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
+#workskin .w-vu-wrap { margin-bottom: 16px; }
+#workskin .w-vu-lbl { color: #cbd5e1; font-size: 12px; margin-bottom: 6px; }
+#workskin .w-vu-bar { display: flex; gap: 3px; height: 10px; margin-bottom: 6px; transform-origin: left; animation: vuJump 0.9s infinite ease-in-out; }
+#workskin .vu-g { flex: 5; background: #22c55e; }
+#workskin .vu-y { flex: 2; background: #eab308; }
+#workskin .vu-r { flex: 3; background: #ef4444; }
+#workskin .w-vu-cap { color: #fca5a5; font-size: 12px; font-weight: bold; }
+#workskin .w-thumb-box { padding: 16px; background: rgba(0,0,0,0.45); border: 1px dashed #5e242c; border-radius: 4px; }
+#workskin .w-thumb-shape {
+  position: relative; width: 220px; height: 56px; margin: 0 auto 14px;
+  background: #2b1d1e; border: 2px solid #6e4247; border-radius: 28px;
+}
+#workskin .w-nail-edge {
+  position: absolute; right: 8px; top: 5px; width: 64px; height: 42px;
+  background: #3d282a; border: 2.5px solid #ff2a2a; border-radius: 6px 22px 22px 6px;
+}
+#workskin .w-hangnail {
+  position: absolute; right: 80px; bottom: -9px; width: 12px; height: 12px;
+  border-left: 2px solid #ff2a2a; border-bottom: 2px solid #ff2a2a; transform: rotate(-35deg);
+}
+#workskin .w-blood-drop {
+  position: absolute; right: 70px; bottom: 4px; width: 10px; height: 10px; border-radius: 50%;
+  background: #dc2626; box-shadow: 0 0 10px #ef4444; animation: bloodOozing 1.4s ease-out forwards;
+}
+#workskin .w-tele-prose {
+  text-indent: 2em; margin: 0; color: #f3d6d9; font-size: 14.5px; line-height: 1.85; font-family: "Songti SC", serif;
+}
+
+/* ---------- 机关三：28 楼走廊健怡可乐拉环 ---------- */
+#workskin .w-coke { margin: 28px auto; max-width: 620px; font-family: -apple-system, "PingFang SC", sans-serif; }
+#workskin .w-coke-bright { background: #e2e6ec; color: #1e293b; padding: 18px; text-align: center; border: 1px solid #aeb7c4; border-radius: 6px; }
+#workskin .w-sensor-on { background: #fff; border: 1px solid #cbd5e1; padding: 6px; font-size: 12px; font-weight: bold; margin-bottom: 14px; border-radius: 3px; }
+#workskin .w-can-top {
+  position: relative; width: 112px; height: 112px; margin: 0 auto 14px; border-radius: 50%;
+  background: radial-gradient(circle, #f8fafc 55%, #c2cad4 100%); border: 4px solid #8f98a3;
+}
+#workskin .w-can-brand { position: absolute; top: 15px; left: 0; right: 0; color: #d90429; font-size: 11px; font-weight: bold; font-style: italic; font-family: Georgia, serif; }
+#workskin .w-can-tab { position: absolute; top: 36px; left: 50%; width: 20px; height: 30px; margin-left: -10px; border: 3px solid #6c757d; border-radius: 6px; }
+#workskin .w-can-rivet { position: absolute; bottom: 16px; left: 50%; width: 28px; height: 20px; margin-left: -14px; background: #b9c1cb; border: 2px solid #767f8a; border-radius: 50%; }
+#workskin .w-coke-btn { display: inline-block; background: #d90429; color: #fff; font-size: 13px; font-weight: bold; padding: 8px 20px; border-radius: 20px; }
+#workskin .w-coke[open] .w-coke-bright { background: #22262e; color: #888; border-color: #363c46; border-radius: 6px 6px 0 0; }
+#workskin .w-coke[open] .w-sensor-on { background: #16191f; border-color: #333; color: #666; }
+#workskin .w-coke-dark { background: #0c0e12; border: 1px solid #3c2416; border-top: none; padding: 18px; border-radius: 0 0 6px 6px; }
+#workskin .w-sensor-off { background: #181b21; border: 1px solid #2d313a; color: #8b949e; font-size: 12px; font-weight: bold; text-align: center; padding: 6px; margin-bottom: 14px; }
+#workskin .w-fizz-box {
+  position: relative; background: radial-gradient(circle at 50% 30%, #633113 0%, #2a1306 78%);
+  border: 1.5px solid #9c572b; border-radius: 10px; padding: 20px 18px; overflow: hidden;
+}
+#workskin .w-bub { position: absolute; border-radius: 50%; background: rgba(247, 214, 181, 0.55); animation: bubbleRise 2.2s infinite ease-in; }
+#workskin .b1 { width: 14px; height: 14px; bottom: 12px; left: 14%; }
+#workskin .b2 { width: 9px; height: 9px; bottom: 20px; left: 26%; animation-delay: 0.5s; }
+#workskin .b3 { width: 16px; height: 16px; bottom: 10px; right: 16%; animation-delay: 0.9s; }
+#workskin .b4 { width: 11px; height: 11px; bottom: 16px; left: 52%; animation-delay: 1.3s; background: rgba(239,68,68,0.65); }
+#workskin .b5 { width: 8px; height: 8px; bottom: 8px; right: 32%; animation-delay: 1.7s; }
+#workskin .w-fizz-boom { text-indent: 0; text-align: center; color: #fde6cf; font-size: 17px; font-weight: bold; margin: 0 0 10px; }
+#workskin .w-fizz-line { text-indent: 2em; color: #e8c39e; font-size: 15px; line-height: 1.85; margin: 0 0 8px; font-family: "Songti SC", serif; }
+#workskin .w-fizz-sting { text-indent: 2em; color: #ff8080; font-size: 15px; font-weight: bold; line-height: 1.85; margin: 0; font-family: "Songti SC", serif; }
+
+/* ---------- 机关四：伯班克红笔划烂剧本 ---------- */
+#workskin .w-script { margin: 28px auto; max-width: 640px; font-family: "Courier New", "Songti SC", monospace; }
+#workskin .w-page-orig, #workskin .w-page-rev { background: #faf7ef; color: #181818; border: 1px solid #ccc4b4; padding: 20px 22px; border-radius: 4px; }
+#workskin .w-pg-num { text-align: right; font-size: 11.5px; color: #666; }
+#workskin .w-slug { font-weight: bold; font-size: 13px; margin: 6px 0 10px; }
+#workskin .w-act { text-indent: 0; font-size: 13px; color: #444; margin: 0 0 12px; line-height: 1.6; }
+#workskin .w-char { text-align: center; font-weight: bold; font-size: 13.5px; }
+#workskin .w-paren { text-align: center; font-size: 12px; color: #666; margin-bottom: 6px; }
+#workskin .w-dial { text-indent: 0; width: 88%; margin: 0 auto 16px; font-size: 14px; line-height: 1.7; text-align: center; }
+#workskin .w-script-btn {
+  text-align: center; background: #991b1b; color: #fff; font-family: -apple-system, sans-serif;
+  font-size: 13px; font-weight: bold; padding: 10px 14px; border-radius: 4px;
+}
+#workskin .w-page-rev { border-top: 2px dashed #dc2626; }
+#workskin .w-slug-strike { font-size: 12px; color: #999; text-decoration: line-through; }
+#workskin .w-slug-new { font-size: 13.5px; font-weight: bold; color: #dc2626; margin: 4px 0 14px; }
+#workskin .w-slashed-block { position: relative; padding: 18px 14px; margin-bottom: 14px; overflow: hidden; }
+#workskin .w-ghost-dial { text-indent: 0; margin: 0; text-align: center; color: rgba(20,20,20,0.35); font-size: 13.5px; }
+#workskin .w-slash-anim {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(-20deg, transparent 0px, transparent 14px, rgba(220,38,38,0.88) 14px, rgba(220,38,38,0.88) 19px),
+    repeating-linear-gradient(18deg, transparent 0px, transparent 22px, rgba(185,28,28,0.75) 22px, rgba(185,28,28,0.75) 26px);
+  animation: slashWipe 0.65s ease-out forwards;
+}
+#workskin .w-ink-puncture {
+  position: absolute; top: 50%; left: 50%; width: 28px; height: 22px; margin: -11px 0 0 -14px;
+  background: #141414; border: 7px solid rgba(220,38,38,0.88); border-radius: 42% 58% 48% 52%;
+  box-shadow: 0 0 22px rgba(220,38,38,0.9);
+}
+#workskin .w-rev-stage { text-indent: 2em; font-size: 14.5px; line-height: 1.85; color: #222; margin: 0 0 12px; font-family: "Songti SC", serif; }
+#workskin .w-rewritten { background: #fff0f0; border: 2px solid #dc2626; padding: 12px 16px; border-radius: 3px; }
+#workskin .w-rewritten p { text-indent: 0; margin: 0; color: #b91c1c; font-size: 15px; font-weight: bold; text-align: center; }
+
+/* ---------- 装置二：UPSHOT 上下排布大版面（摩根士丹利 + 飞利浦碎纸机） ---------- */
+#workskin .w-upshot-stack {
+  display: flex; flex-direction: column; gap: 22px;
+  margin: 32px auto; max-width: 680px;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+}
+#workskin .w-ms-doc {
+  width: 100%; background: #f6f3ec; color: #1f2937; border: 1.5px solid #c9c1b0; border-radius: 5px; overflow: hidden;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.08);
+}
+#workskin .w-ms-head { background: #002b49; color: #fff; font-size: 15px; font-weight: bold; letter-spacing: 1px; padding: 14px 20px; }
+#workskin .w-ms-body { padding: 20px 22px; }
+#workskin .w-ms-meta { text-indent: 0; font-size: 12.5px; color: #525d6b; line-height: 1.7; border-bottom: 1px solid #d5cec0; padding-bottom: 12px; margin: 0 0 14px; }
+#workskin .w-ms-line { display: flex; justify-content: space-between; font-size: 14.5px; margin-bottom: 9px; font-family: "Courier New", "PingFang SC", monospace; }
+#workskin .w-ms-tax { color: #b91c1c; }
+#workskin .w-ms-net { color: #15803d; font-weight: bold; font-size: 16.5px; padding-top: 8px; border-top: 1.5px dashed #b9b09f; }
+#workskin .w-stamp-clear {
+  margin: 20px auto 14px; width: 210px; text-align: center;
+  border: 3px solid rgba(204,34,34,0.78); color: rgba(204,34,34,0.85);
+  font-size: 16px; font-weight: bold; padding: 6px; transform: rotate(-6deg); letter-spacing: 2px;
+}
+#workskin .w-ms-note { text-indent: 0; font-size: 12.5px; font-style: italic; color: #64748b; margin: 0; text-align: center; }
+
+#workskin .w-shredder { width: 100%; }
+#workskin .w-receipts-pile { display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+#workskin .w-rc-mini-row { display: flex; flex-wrap: wrap; gap: 10px; }
+#workskin .w-rc-mini {
+  flex: 1 1 220px; background: #ede9dc; border: 1px dashed #b5ae9d; padding: 12px 14px;
+  color: #44403c; font-size: 12.5px; line-height: 1.65;
+}
+#workskin .rc-p { font-family: "Courier New", monospace; font-weight: bold; color: #1c1917; font-size: 14px; }
+#workskin .w-receipt-big {
+  background-color: #ebe6d7;
+  background-image:
+    linear-gradient(90deg, transparent 49.6%, rgba(140,130,110,0.35) 50%, transparent 50.4%),
+    linear-gradient(180deg, transparent 49.6%, rgba(140,130,110,0.35) 50%, transparent 50.4%);
+  border: 1.5px solid #b5ae9d; padding: 18px 20px; color: #292524;
+}
+#workskin .w-rc-title { text-align: center; font-weight: bold; font-size: 14px; color: #57534e; margin-bottom: 12px; letter-spacing: 0.5px; }
+#workskin .w-rc-grid { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.65; }
+#workskin .w-rc-cash { font-weight: bold; color: #111; font-size: 15px; margin-top: 4px; font-family: "Courier New", "PingFang SC", monospace; }
+#workskin .w-blade-bar {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #272a30; border: 2px solid #474d57; color: #f1f5f9;
+  font-size: 14px; font-weight: bold; padding: 13px 16px; border-radius: 5px;
+}
+#workskin .w-blade-led { width: 10px; height: 10px; border-radius: 50%; background: #ffbd2e; }
+#workskin .w-shredder[open] .w-blade-led { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+#workskin .w-shred-out { overflow: hidden; padding-top: 4px; }
+#workskin .w-strips-mask {
+  padding: 20px 18px;
+  background-image: repeating-linear-gradient(90deg, #ebe6d7 0px, #ebe6d7 14px, transparent 14px, transparent 19px);
+  border-bottom: 4px dashed #9ca3af;
+  animation: shredDrop 0.7s ease-out forwards;
+}
+#workskin .w-shred-trace {
+  text-indent: 0; margin: 0 0 10px; font-size: 12.5px; font-weight: bold; color: #57534e;
+  font-family: "Courier New", "PingFang SC", monospace; letter-spacing: 1px;
+}
+#workskin .w-shred-cap { margin-top: 10px; font-size: 13px; color: #64748b; text-align: center; }
+
+/* ---------- 装置三：legacy 复古 2014 macOS GUI + Phabricator 网页工单 ---------- */
+#workskin .gui-win {
+  margin: 26px auto; max-width: 680px; background: #f8fafc; color: #1e293b;
+  border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+#workskin .gui-titlebar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 14px; background: linear-gradient(180deg, #e9edf2, #d8dee6); border-bottom: 1px solid #bcc6d4;
+}
+#workskin .gui-bar-blue { background: linear-gradient(180deg, #2563eb, #1d4ed8); border-bottom-color: #1e40af; }
+#workskin .gui-wtitle { font-size: 12.5px; font-weight: 700; color: #334155; }
+#workskin .gui-wbadge { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #e2e8f0; color: #475569; font-weight: bold; }
+#workskin .gui-badge-err { background: #fee2e2; color: #b91c1c; }
+#workskin .gui-sev-tag { font-size: 11px; padding: 2px 8px; border-radius: 3px; background: rgba(255,255,255,0.2); color: #fff; font-weight: bold; }
+#workskin .gui-toolbar { padding: 12px 16px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+#workskin .gui-prog-track { height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; margin-bottom: 7px; }
+#workskin .gui-prog-fill { width: 92.4%; height: 100%; background: linear-gradient(90deg, #3b82f6, #ef4444); border-right: 3px solid #991b1b; }
+#workskin .gui-prog-meta { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 12px; color: #475569; }
+#workskin .gui-err-txt { color: #dc2626; font-weight: bold; }
+#workskin .gui-alert-dialog {
+  display: flex; align-items: center; gap: 12px; margin: 12px 16px; padding: 12px 14px;
+  background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 6px; font-size: 12.5px; color: #7f1d1d;
+}
+#workskin .gui-alert-icon { font-size: 22px; }
+#workskin .gui-alert-body code { background: #fee2e2; padding: 1px 4px; border-radius: 3px; font-family: "Courier New", monospace; }
+#workskin .gui-table-wrap { margin: 0 16px 14px; border: 1px solid #cbd5e1; border-radius: 4px; overflow-x: auto; background: #fff; font-size: 12px; }
+#workskin .gui-tbl-head, #workskin .gui-tbl-row {
+  display: grid; grid-template-columns: 0.8fr 1.1fr 0.9fr 1.4fr 1.4fr; gap: 6px; padding: 8px 10px; align-items: center; min-width: 520px;
+}
+#workskin .gui-tbl-head { background: #f1f5f9; font-weight: bold; color: #475569; border-bottom: 1px solid #cbd5e1; }
+#workskin .gui-tbl-row { border-bottom: 1px solid #f1f5f9; font-family: "Courier New", "PingFang SC", monospace; }
+#workskin .gui-row-muted { color: #94a3b8; }
+#workskin .gui-row-locked { background: #fff1f2; color: #1e293b; font-weight: bold; border-left: 4px solid #ef4444; }
+#workskin .gui-pill-pend { display: inline-block; background: #ede9fe; color: #6d28d9; padding: 2px 6px; border-radius: 3px; font-size: 11px; }
+#workskin .gui-hl-blue { color: #2563eb; }
+#workskin .gui-heat-strip { padding: 12px 16px; background: #0f172a; color: #86efac; }
+#workskin .gui-heat-lbl { font-size: 11.5px; font-weight: bold; margin-bottom: 8px; }
+#workskin .w-pulse-track { display: flex; align-items: flex-end; gap: 5px; height: 34px; border-bottom: 1px dashed #ef4444; padding-bottom: 4px; }
+#workskin .w-pulse-track i { flex: 1; display: block; background: #22c55e; }
+#workskin .p-hi { height: 28px; }
+#workskin .p-md { height: 17px; opacity: 0.72; }
+#workskin .p-lo { height: 6px; opacity: 0.45; }
+
+#workskin .gui-win-code { background: #1e242c; color: #e2e8f0; border-color: #334155; }
+#workskin .gui-code-body { padding: 12px 0; font-family: "Courier New", "PingFang SC", monospace; font-size: 12.5px; overflow-x: auto; }
+#workskin .gui-code-line { display: flex; gap: 14px; padding: 5px 14px; white-space: nowrap; }
+#workskin .gui-code-hi { background: rgba(234, 179, 8, 0.16); border-left: 3px solid #eab308; }
+#workskin .ln { color: #64748b; width: 28px; }
+#workskin .bl-meta { color: #93c5fd; min-width: 240px; }
+#workskin .bl-src { color: #f8fafc; }
+
+#workskin .gui-phab-body { padding: 16px; background: #fff; }
+#workskin .gui-phab-title { font-size: 14.5px; font-weight: bold; color: #0f172a; margin-bottom: 6px; }
+#workskin .gui-phab-meta { font-size: 12px; color: #64748b; margin-bottom: 14px; }
+#workskin .gui-submit summary {
+  background: #2563eb; color: #fff; font-size: 13.5px; font-weight: bold;
+  text-align: center; padding: 11px; border-radius: 5px;
+}
+#workskin .gui-toast {
+  margin-top: 12px; padding: 14px 16px; background: #0f172a; color: #e2e8f0;
+  border-radius: 6px; border: 1.5px solid #ef4444;
+}
+#workskin .gui-toast-head { font-size: 13px; font-weight: bold; color: #fca5a5; margin-bottom: 8px; }
+#workskin .gui-toast-kv { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; margin-bottom: 10px; }
+#workskin .gui-hotfix-bar {
+  padding: 9px 12px; background: #1e293b; border-left: 3px solid #22c55e;
+  font-size: 12.5px; color: #86efac; margin-bottom: 12px; line-height: 1.65;
+}
+#workskin .gui-done-track { height: 10px; background: #334155; border-radius: 5px; overflow: hidden; margin-bottom: 6px; }
+#workskin .gui-done-fill { height: 100%; background: #22c55e; animation: finishBar 1.2s ease-out forwards; }
+#workskin .gui-done-txt { font-size: 12px; color: #86efac; font-weight: bold; }
+
+/* ---------- 机关四：ramifications 拉下总电闸 + 锥形投影光柱 ---------- */
+#workskin .w-breaker { margin: 28px auto; max-width: 660px; font-family: -apple-system, "PingFang SC", sans-serif; }
+#workskin .w-breaker summary {
+  background: #1f1212; border: 2px solid #991b1b; color: #fca5a5;
+  font-size: 14px; font-weight: bold; text-align: center; padding: 13px; border-radius: 5px;
+}
+#workskin .w-auditorium {
+  position: relative; background: #040604; border: 1.5px solid #1f3d24; border-top: none;
+  padding: 16px 16px 0; overflow: hidden; border-radius: 0 0 6px 6px;
+}
+#workskin .w-aud-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: bold; margin-bottom: 12px; }
+#workskin .w-brk-off { color: #ff5555; }
+#workskin .w-ups-on { color: #4dff64; }
+#workskin .w-proj-lens { width: 16px; height: 16px; margin: 0 auto; border-radius: 50%; background: #e3ffe6; box-shadow: 0 0 22px #4dff64, 0 0 42px #4dff64; }
+#workskin .w-beam-cone {
+  position: relative; margin: -4px auto 0; padding: 30px 24px 36px;
+  background: linear-gradient(180deg, rgba(122, 255, 122, 0.36) 0%, rgba(16, 62, 22, 0.1) 100%);
+  clip-path: polygon(45% 0%, 55% 0%, 99% 100%, 1% 100%);
+}
+#workskin .w-dust { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #d9ffe0; animation: dustFloat 3.6s infinite ease-in-out; }
+#workskin .d1 { top: 28%; left: 38%; }
+#workskin .d2 { top: 45%; right: 34%; animation-delay: 0.8s; }
+#workskin .d3 { top: 68%; left: 26%; animation-delay: 1.5s; }
+#workskin .d4 { top: 55%; left: 54%; animation-delay: 2.2s; }
+#workskin .w-beam-tc { color: #4dff64; font-family: "Courier New", monospace; font-size: 12.5px; font-weight: bold; text-align: center; margin-bottom: 14px; }
+#workskin .w-beam-text { text-indent: 2em; color: #e8ffeb; font-size: 14.5px; line-height: 1.85; margin: 0 0 12px; font-family: "Songti SC", serif; }
+#workskin .w-beam-dust { text-indent: 0; text-align: center; color: #86efac; font-size: 14px; font-weight: bold; margin: 0; }
+#workskin .w-seats { display: flex; justify-content: center; gap: 10px; padding-top: 6px; }
+#workskin .w-seats i { display: block; width: 58px; height: 24px; background: #080d09; border: 1px solid #182b1b; border-bottom: none; border-radius: 6px 6px 0 0; }
+
+/* ---------- 机关五：fallout 唐人街井盖（拆分双独立大版面） ---------- */
+#workskin .w-manhole-lg, #workskin .w-rice-lg {
+  margin: 28px auto; max-width: 680px; font-family: -apple-system, "PingFang SC", sans-serif;
+}
+#workskin .w-manhole-lg > summary {
+  background: #141210; border: 2px solid #8a6e2f; color: #ffe66d;
+  font-size: 14.5px; font-weight: bold; text-align: center; padding: 14px 16px; border-radius: 6px;
+}
+#workskin .w-sewer-stage-lg {
+  background: #080707; border: 1.5px solid #3c342b; border-top: none;
+  padding: 26px 20px; text-align: center; border-radius: 0 0 6px 6px;
+}
+#workskin .w-sewer-head { color: #ffe66d; font-size: 12px; font-weight: bold; margin-bottom: 18px; }
+#workskin .w-cover-ring-lg {
+  position: relative; width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,230,109,0.34) 0%, #1d1b19 52%, #11100f 100%);
+  border: 5px solid #443e38; animation: glowBreath 2.4s infinite ease-in-out;
+}
+#workskin .w-pry-glow-lg {
+  position: absolute; top: 50%; left: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border-radius: 50%; background: #fff8cc; box-shadow: 0 0 22px #ffe66d, 0 0 42px #f4a261;
+}
+#workskin .w-sewer-line-lg { text-indent: 2em; text-align: justify; color: #e5e1d8; font-size: 15.5px; line-height: 1.9; margin: 0; font-family: "Songti SC", serif; }
+
+#workskin .w-rice-lg > summary {
+  background: #2b2117; border: 2px dashed #d4a66a; color: #ffd166;
+  font-size: 14.5px; font-weight: bold; text-align: center; padding: 14px 16px; border-radius: 6px;
+}
+#workskin .w-rice-stage-lg {
+  background: #171310; border: 1.5px solid #524438; border-top: none;
+  padding: 24px 20px; text-align: center; border-radius: 0 0 6px 6px;
+}
+#workskin .w-rice-head { color: #ffbd2e; font-size: 12px; font-weight: bold; margin-bottom: 18px; }
+#workskin .w-sacks-wrap-lg {
+  position: relative; height: 120px; max-width: 340px; margin: 0 auto 18px;
+  animation: sackDrop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+#workskin .w-sack-lg {
+  position: absolute; width: 154px; padding: 20px 10px; background: #d6c5ad;
+  border: 2.5px solid #8a755b; border-radius: 12px; color: #4a3b2c; font-size: 13px; line-height: 1.5;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.45);
+}
+#workskin .w-sack-lg b { color: #991b1b; font-size: 15px; font-family: "Courier New", monospace; }
+#workskin .s-left { left: 8px; top: 6px; transform: rotate(-7deg); }
+#workskin .s-right { right: 8px; top: 18px; transform: rotate(9deg); background: #c8b599; }
+#workskin .w-grain { position: absolute; width: 7px; height: 3.5px; border-radius: 50%; background: #fff; }
+#workskin .g1 { right: 4px; bottom: 8px; transform: rotate(25deg); }
+#workskin .g2 { right: 18px; bottom: 2px; transform: rotate(-20deg); }
+#workskin .g3 { right: 32px; bottom: 12px; transform: rotate(40deg); }
+#workskin .g4 { left: 16px; bottom: 4px; transform: rotate(-15deg); }
+#workskin .g5 { right: 12px; bottom: 20px; }
+#workskin .g6 { left: 32px; bottom: 10px; transform: rotate(30deg); }
+#workskin .w-count-echo-lg { text-indent: 0; text-align: center; color: #fde68a; font-size: 14.5px; line-height: 1.85; margin: 0 0 12px; font-family: "Songti SC", serif; }
+#workskin .w-rice-win-lg { color: #ffffff; font-size: 17px; font-weight: bold; letter-spacing: 0.5px; }
+
+/* ---------- 双人意识流左右分屏排印 ---------- */
+#workskin .stream-stage {
+  margin: 34px 0; padding: 24px 18px;
+  background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 50%, #fefce8 100%);
+  border-top: 2px solid #cbd5e1; border-bottom: 2px solid #cbd5e1; border-radius: 4px;
+}
+#workskin .stream-legend {
+  display: flex; justify-content: space-between; font-family: -apple-system, sans-serif;
+  font-size: 11px; font-weight: bold; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px dashed #cbd5e1;
+}
+#workskin .lg-mk { color: #1d4ed8; }
+#workskin .lg-uni { color: #0f172a; }
+#workskin .lg-ed { color: #b45309; }
+#workskin .st-line { text-indent: 0; margin: 0 0 6px; line-height: 1.88; font-size: 16px; }
+#workskin .st-mk { text-align: left; padding-right: 18%; color: #1e40af; font-family: "FangSong", "STFangsong", "Kaiti SC", serif; }
+#workskin .st-ed { text-align: right; padding-left: 18%; color: #92400e; }
+#workskin .st-unison { text-align: center; padding: 0 6%; color: #0f172a; font-weight: 700; }
+#workskin .st-clash { color: #dc2626; }
+#workskin .st-neutral { text-align: center; color: #475569; }
+#workskin .st-gap { height: 14px; }
+
+/* ---------- 机关六：2018 iPhone X 引导读者亲手杀后台切飞行模式 ---------- */
+#workskin .ios-stage {
+  margin: 34px auto; max-width: 420px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+#workskin .ios-frame {
+  position: relative; background: #0f1115; border: 5px solid #2b2f38; border-radius: 38px;
+  padding: 14px 14px 18px; box-shadow: 0 18px 46px rgba(0,0,0,0.28); overflow: hidden;
+}
+#workskin .ios-notch { width: 126px; height: 20px; background: #0f1115; border-radius: 0 0 14px 14px; margin: -14px auto 4px; position: relative; z-index: 5; }
+#workskin .ios-status {
+  display: flex; justify-content: space-between; align-items: center; padding: 2px 10px 10px;
+  color: #fff; font-size: 12px; font-weight: 600;
+}
+#workskin .ios-sig { color: #4ade80; font-size: 11.5px; }
+#workskin .ios-safari-card {
+  background: #f0f2f5; border-radius: 18px; overflow: hidden; color: #1c1e21;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35); transition: transform 0.3s ease, opacity 0.3s ease;
+}
+#workskin .ios-kill-trigger[open] .ios-safari-card {
+  transform: scale(0.86) translateY(-10px); opacity: 0.38;
+}
+#workskin .ios-url-bar { background: #e4e6eb; color: #4b5563; text-align: center; font-size: 11.5px; padding: 7px; border-bottom: 1px solid #d1d5db; }
+#workskin .ios-fb-head { background: #3b5998; color: #fff; font-size: 14px; font-weight: bold; padding: 10px 14px; }
+#workskin .ios-req-box { display: flex; align-items: center; gap: 12px; padding: 16px 14px; background: #fff; }
+#workskin .ios-av {
+  width: 46px; height: 46px; border-radius: 50%; background: #3b5998; color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; flex-shrink: 0;
+}
+#workskin .ios-req-name { font-size: 16px; font-weight: bold; color: #111; }
+#workskin .ios-req-date { font-size: 12px; color: #64748b; margin-top: 2px; }
+#workskin .ios-confirm-spin {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 0 14px 12px; padding: 12px; background: #cbd5e1; color: #334155;
+  border-radius: 8px; font-size: 14px; font-weight: bold;
+}
+#workskin .ios-spinner {
+  width: 16px; height: 16px; border: 2.5px solid #64748b; border-top-color: #111;
+  border-radius: 50%; animation: spin360 0.85s linear infinite;
+}
+#workskin .ios-panic-note {
+  background: #fef2f2; color: #dc2626; font-size: 12px; font-weight: bold;
+  text-align: center; padding: 9px 12px; border-top: 1px solid #fecaca;
+}
+#workskin .ios-home-hint { padding-top: 14px; text-align: center; }
+#workskin .ios-swipe-tip {
+  display: inline-block; background: #ff9500; color: #111; font-size: 12.5px; font-weight: bold;
+  padding: 8px 14px; border-radius: 20px; margin-bottom: 12px; animation: sirenPulse 1.4s infinite alternate;
+}
+#workskin .ios-home-bar { width: 128px; height: 5px; background: #fff; border-radius: 4px; margin: 0 auto; opacity: 0.9; }
+#workskin .ios-killed-screen { margin-top: 12px; }
+#workskin .ios-dismiss-ghost {
+  text-align: center; color: #94a3b8; font-size: 12px; font-weight: bold; padding: 6px;
+  animation: swipeUpGhost 0.7s ease-out forwards;
+}
+#workskin .ios-cc-panel {
+  background: rgba(30, 35, 44, 0.96); border: 1.5px solid #ff9500; border-radius: 20px; padding: 16px; color: #fff;
+}
+#workskin .ios-cc-title { font-size: 12px; color: #94a3b8; text-align: center; margin-bottom: 12px; letter-spacing: 1px; }
+#workskin .ios-cc-tiles { display: flex; gap: 10px; margin-bottom: 14px; }
+#workskin .ios-tile {
+  flex: 1; padding: 12px 6px; border-radius: 14px; text-align: center; display: flex; flex-direction: column; gap: 6px;
+}
+#workskin .tile-air { background: #ff9500; color: #111; box-shadow: 0 0 18px rgba(255,149,0,0.55); }
+#workskin .tile-off { background: #262c36; color: #94a3b8; }
+#workskin .t-ico { font-size: 20px; }
+#workskin .t-lbl { font-size: 11px; line-height: 1.35; }
+#workskin .ios-kill-cap {
+  font-size: 13.5px; line-height: 1.75; color: #e2e8f0; text-align: justify;
+  padding-top: 10px; border-top: 1px dashed #3b4454; font-family: "Songti SC", serif;
+}
+
+/* ---------- 机关七：WhatsApp 群聊（调大版） ---------- */
+#workskin .w-wa-lg {
+  margin: 30px auto; max-width: 680px; background: #0b141a; border: 1.5px solid #263842;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+#workskin .w-wa-top { display: flex; align-items: center; gap: 10px; padding: 13px 16px; background: #202c33; color: #e9edef; font-size: 14px; font-weight: bold; }
+#workskin .w-wa-av { width: 18px; height: 18px; border-radius: 50%; background: #00a884; }
+#workskin .w-wa-sig { margin-left: auto; font-size: 12px; color: #ffbd2e; }
+#workskin .w-wa-msgs { padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; }
+#workskin .w-msg { max-width: 88%; padding: 11px 14px; border-radius: 10px; font-size: 14.5px; line-height: 1.6; }
+#workskin .w-msg-in { align-self: flex-start; background: #1f2c34; color: #e9edef; }
+#workskin .w-msg-out { align-self: flex-end; background: #005c4b; color: #e9edef; }
+#workskin .w-msg-who { font-size: 11.5px; font-weight: bold; color: #53bdeb; margin-bottom: 4px; }
+#workskin .w-msg-out .w-msg-who { color: #86efac; }
+#workskin .w-msg-time { text-align: right; font-size: 11px; color: #9ab0ba; margin-top: 6px; }
+#workskin .w-wa-flush summary {
+  background: #17232b; border-top: 1px solid #2b3e47; color: #00d4a4;
+  font-size: 14px; font-weight: bold; text-align: center; padding: 13px;
+}
+#workskin .w-wa-restored { padding: 18px 16px; background: #111b21; border-top: 2px solid #00a884; }
+#workskin .w-wa-ok { font-size: 13px; font-weight: bold; color: #53bdeb; margin-bottom: 12px; }
+#workskin .w-ticks { color: #53bdeb; font-weight: bold; }
+#workskin .w-loc-card {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  background: #202c33; padding: 13px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px;
+}
+#workskin .w-loc-pin { color: #f1f5f9; font-weight: bold; }
+#workskin .w-loc-dist { color: #fbbf24; font-weight: bold; }
+#workskin .w-voice-bar {
+  display: flex; align-items: center; gap: 12px; background: #005c4b;
+  padding: 13px 14px; border-radius: 8px; color: #fff; font-size: 14px; line-height: 1.65;
+}
+#workskin .w-play { font-size: 18px; color: #fff; flex-shrink: 0; }
+#workskin .w-vwave { display: flex; align-items: center; gap: 3px; height: 22px; flex-shrink: 0; }
+#workskin .w-vwave i { display: block; width: 3px; height: 14px; background: #86efac; border-radius: 2px; animation: barBounce 0.8s infinite ease-in-out; }
+#workskin .w-vwave i:nth-child(2) { height: 20px; animation-delay: 0.1s; }
+#workskin .w-vwave i:nth-child(3) { height: 10px; animation-delay: 0.2s; }
+#workskin .w-vwave i:nth-child(4) { height: 22px; animation-delay: 0.3s; }
+#workskin .w-vwave i:nth-child(5) { height: 12px; animation-delay: 0.4s; }
+#workskin .w-vwave i:nth-child(6) { height: 18px; animation-delay: 0.5s; }
+
+/* ---------- 结尾机房日志卡 ---------- */
+#workskin .final-db-card {
+  margin: 22px auto; max-width: 620px; background: #0c1117; border: 1.5px solid #263242;
+  border-radius: 6px; padding: 16px 18px; font-family: "Courier New", "PingFang SC", monospace; color: #e2e8f0;
+}
+#workskin .fdb-head { font-size: 11.5px; color: #64748b; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid #1e293b; }
+#workskin .fdb-row { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+#workskin .fdb-k { color: #94a3b8; }
+#workskin .fdb-v-pend { color: #ff7b72; font-weight: bold; }
+#workskin .fdb-v-read { color: #58a6ff; font-weight: bold; }
+#workskin .fdb-sub { margin-top: 8px; font-size: 12px; color: #94a3b8; text-align: right; }
+/* ==================== 结束 AO3 Work Skin ==================== */
+
+  </style>
+</head>
+<body>
+  <nav class="reader-nav">
+    <span class="nav-brand">19000.rar</span>
+    <a href="#ch-main">正文</a>
+    <a href="#ch-upshot">1-1 UPSHOT</a>
+    <a href="#ch-legacy">1-2 legacy</a>
+    <a href="#ch-ramifications">1-3 ramifications</a>
+    <a href="#ch-fallout">2 Fallout</a>
+  </nav>
+
+  <main class="reader-shell">
+    <div id="workskin">
+
+<section id="ch-main" class="chapter-block">
+  <div class="ch-kicker">第一幕 · 2007—2011 · 原始母带</div>
+  <h1 class="ch-title">You Can See Everything</h1>
+  <div class="ch-divider"></div>
+
+<div class="ost-card">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 01</span>
+    <span class="ost-title">Camera</span>
+    <span class="ost-artist">— Charli xcx</span>
+  </div>
+  <div class="ost-cue">▶ 切入：开篇鲍德里亚、海盗湾放种与伯班克左右分屏</div>
+  <audio class="ost-player" controls preload="none">
+    <source src="https://cdn.jsdelivr.net/gh/weitingyunjane-commits/-juzzyjuno@main/Charli%20xcx%20-%20Camera.mp3" type="audio/mpeg" />
+    当前环境不支持音频播放。
+  </audio>
+</div>
+
+<p>让·鲍德里亚在《拟像与仿真》里有一套让人头秃的说辞，现代社会的终极悲剧不在于真相被掩盖，而在于赝品造得比真货更符合大众对真货的刻板印象，但真相没有被掩盖，它只是被过于繁杂的信息冲成了碎片。如果把这句法国人的梦话翻译成硅谷风投圈和好莱坞制片厂听得懂的人话，那就是：当一个身价百亿的混蛋在现实里心碎时，他的面部肌肉抽搐往往会因为缺乏戏剧张力而无法通过公关部的合规审查；因此，为了挽救公司的市盈率，你最好去南加大戏剧系雇一个时薪二十五美元的本科生，替他把那场痛哭流涕重演一遍。</p>
+<div class="scene-break"></div>
+<p>2011 年 11 月 4 日，太平洋标准时间凌晨零点。</p>
+<p>距离那部曾斩获圣丹斯评审团大奖、并在当年成功帮 Facebook 在天价股权官司中博取了无数潜在陪审员同情分的官方纪录片《You Can See Everything》公映，已经整整过去了三年。</p>
+<p>也就是说，好莱坞鬼才导演 Julien Bernard 当年与 Facebook 法务部签署的那份附加了高额惩罚性赔偿条款的三年期 NDA，在这一刻正式沦为了一张废纸。</p>
+<p>Julien 没开香槟，也没理记者们前赴后继的发来的邮件，邮箱早就响成一团，但这从某种角度来施加一点文艺描述，这倒像是他胜利的配乐。记者们从三年前就保持着每周一次的通信频率，试图从 Julien 这里套话，但凡翘出来一丁点有用的信息，都够他们大写特写一周的头条，并且许诺只要因此上专访就给出大量的报酬，不惜进行竞价。</p>
+<p>威尼斯海滩静悄悄的，游人尽数散尽，夜幕像是一团黑布，铺天盖地的罩下来。</p>
+<p>Julien 在地下剪辑室里。</p>
+<p>这位当年把从耶鲁法学院毕业的公关部高材生们骗得团团转的无底线搅屎棍，轻轻敲了一下回车键，“嗖”地一声，四百一十二个小时未调色的 ProRes 原始母带和两百多份机位调度表打包成了种子，被他顺手扔进了海盗湾和 Reddit。</p>
+<p>做完这一切，他倒在电脑椅上，脚踝扭动，椅子转了两圈，他长长的叹了口气。</p>
+<div class="scene-break"></div>
+<p>Julien 很清楚自己在做什么。</p>
+<p>但他不打算解释。</p>
+<div class="scene-break"></div>
+<p>三年前公映版是典型的院线肥皂剧，披着索金式的连珠炮对白和芬奇式的冷调滤镜，殷勤地讨好着走进电影院的观众，试图在所有人的面前把 Mark Zuckerberg 拼凑成一个数字时代的孤胆英雄，英雄遇上了命中注定的 Hubris，他应弥补错误，最后达成自己的 Catharsis。</p>
+<p>三年后，冲破了古希腊戏剧的古典外壳，全美互联网在海盗湾迎来了一场在火鸡肚子里翻出劳力士的后现代解构狂欢。</p>
+<p>沐浴在左翼社会余光下的年轻人们对这类豪门八卦的消化能力惊人。彼时互联网还没走到后来全面极化的死胡同，这意味着大学生和白领们完全不介意跟老板请一天病假，专门窝在家里研究这套好几个 T 的原始工程文件。 天都还没亮，YouTube 和各大高校 BBS 的首页就全是左右分屏的对比视频。成千上万个帖子，标题一个比一个起得狠，但内容大多相同：左屏放着三年前骗走了无数文艺青年和华尔街散户眼泪的院线安全版；右屏则是母带文件夹里编号为 CAM_B_RAW_REHEARSAL 的摄影棚监控录像。</p>
+<p>随便点开一个播放量几十万的视频，里面的画面都荒诞到可笑，带着硅谷一如往常的装模作样，看多了让人想去挂个精神科。</p>
+<div class="scene-break"></div>
+
+<div class="w-nle">
+  <div class="w-nle-bar">
+    <span class="w-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></span>
+    <span class="w-nle-title">Final Cut Pro 工程母带 · 双轨同步对比</span>
+    <span class="w-nle-seed">在线做种 14,892 ▲</span>
+  </div>
+  <div class="w-nle-grid">
+    <div class="w-mon w-mon-a">
+      <div class="w-mon-head">
+        <span>◀ 左屏：2008 院线公映版 · 第 47 分钟</span>
+        <span class="w-tc">00:47:12:04</span>
+      </div>
+      <div class="w-mon-screen w-screen-blinds">
+        <div class="w-rain-fx"></div>
+        <div class="w-sil-wrap">
+          <div class="w-sil-head"></div>
+          <div class="w-sil-body"></div>
+          <div class="w-sil-arm"></div>
+        </div>
+        <div class="w-sub-bar">画外音：“我是你唯一的朋友。”</div>
+      </div>
+      <div class="w-mon-caption">
+        隔着半拉着的百叶窗，机位逆光，对着一个穿灰色连帽衫的背影。窗外大雨滂沱。画面里的“Mark”独自站在白板前，肩膀轻微地颤抖了一下，随后抬起手，用卫衣袖口飞快地擦过眼角。大提琴配乐适时切入。克制，孤高，大有一副“为了 Facebook 不得不亲手杀死旧日温情”的架势。
+      </div>
+      <div class="w-mon-foot">冷调滤镜 · 大提琴独奏 · 公关部已审核</div>
+    </div>
+
+    <div class="w-mon w-mon-b">
+      <div class="w-mon-head w-head-raw">
+        <span>▶ 右屏：伯班克三号棚母带 · 第 194 小时</span>
+        <span class="w-tc">194:08:33:19</span>
+      </div>
+      <div class="w-mon-screen w-screen-raw">
+        <div class="w-prop-tag">道具：浇花喷水壶 $19.98</div>
+        <div class="w-actor-box">
+          <span class="w-actor-lbl">替身演员：Andrew（日薪 $1200）</span>
+          <span class="w-cross-h"></span>
+          <span class="w-cross-v"></span>
+        </div>
+        <div class="w-real-mz">▼ 监视器后：真 Mark（啃披萨·现场麦未关）</div>
+      </div>
+      <div class="w-mon-caption">
+        没有什么倾盆如注的大雨，只有两个光着膀子的场务正拿着园艺喷水壶往假窗户上滋水。
+      </div>
+      <div class="w-mon-foot w-wave-foot">
+        <span class="w-wave-bars"><i></i><i></i><i class="pk"></i><i></i><i></i><i class="pk2"></i><i></i><i></i></span>
+        <span>森海塞尔指向麦：芝士拉丝崩裂声 -3dB</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scene-break"></div>
+<p>当年这一幕很有影响力，后来被截成三秒 GIF，甚至成了 meme 模板，用来配上异地恋分手、创业合伙人散伙、被最好的朋友拉黑这种文字。配什么都有，转发过万。人生如戏，帧影如梦，《纽约时报》的影评人也曾为这短短五秒钟的背影写下了整整半版的赞美诗，盛赞其“拍出了数字时代孤王的十字架”。</p>
+<div class="scene-break"></div>
+<p>那个穿着一模一样灰色连帽衫的“Mark”转过身来，日耳曼骨相，鼻梁高挺，上世纪末好莱坞最吃的那套忧郁深情长相，当然现在已经过时了，美中不足是身高稍微矮了半截。</p>
+<p>这肯定不是 Mark Zuckerberg。</p>
+<p>他是导演早上花了一千二从日落大道试镜现场抓来的替身，Andrew。到摄影棚的时候，他手里还抓着整版用特种纸印刷的简历，写到过往履历时，就只有薄薄一行：外百老汇演过《哈姆雷特》里的掘墓人。</p>
+<p>镜头往后拉。离假窗户三米远的监视器后面，真 Mark 光脚踩在阿迪达斯拖鞋上面，手里端着盒刚从微波炉转出来的辣香肠披萨，边都烤得硬邦邦。现场麦没关，所以对话全录了进去。台上的 Andrew 还在那揉眼睛，对着空气念台词，声音抖得跟演《罗密欧与朱丽叶》似的。</p>
+<p>监视器后的真 Mark 咬了一口披萨。一千多美元的森海塞尔指向性麦克风把那声咀嚼收得清清楚楚，芝士拉丝的崩裂声都不放过。</p>
+<p>Andrew 在聚光灯下眼眶通红，声音抖得像在演毕业大戏，就在他说出公关部连夜敲定出来的苦情台词的时候，真 Mark 皱起眉，嘴里含着芝士含糊不清，喊了声停，问：“他刚才在干什么？”</p>
+<p>导演的声音从画外传来：“他在表现你的愧疚，Mark。Kara 说，陪审团需要看到你在稀释他股份的那个晚上是有心理挣扎的。这叫危机公关的软性对冲，懂吗？在资产负债表上，这滴眼泪至少能帮你省下两千万的和解金。”</p>
+<p>真 Mark 咽下芝士，用那种平时看代码的语调挑刺，就是发现一段大一关系户实习生写的垃圾循环语句还没被系统清理掉时的那种语调：“但这不合逻辑。第一，那天办公室空调坏了，湿度百分之八十，穿抓绒卫衣会直接中暑；第二，我当时在跟 Sean 确认优先股的清算优先权，没空对着白板发呆；第三——”</p>
+<p>他伸出沾着番茄酱的手指，隔着导演制造的二手烟烟雾虚虚点了点那个高材生演员：“他演得太像个正常人类了，Eduardo 一眼就能看出是假的。要是 Eduardo 看到我像个被甩的高中啦啦队员一样抹眼泪，他第二天就会让律师把索赔金额再上调五个点。把眼药水收了吧，蠢透了。”</p>
+<div class="scene-break"></div>
+<p>草。</p>
+<p>凌晨三点，庸俗物质世界的评论区被填满了。</p>
+<div class="scene-break"></div>
+<p class="forum-post">[匿名用户 404 ] 何意味，我三年前因为这个镜头在电影院哭得死去活来还原谅了我那个劈腿出轨的前男友结果你告诉这特么浇花壶撒出来的？？？？</p>
+<p class="forum-post">[都来玩 BTC] 重点难道不是 Zuckerberg 一边啃冷披萨一边做阅读理解吗？“他哭起来太像个人了，Eduardo 不会相信的”——这啥扭曲硅谷地狱笑话啊WTF，我就说他俩肯定有一腿。他自己说得像是全美最懂 Mark Zuckerberg 是不是个人的，居然是那个被他踢出局的那个前 CFO。。。这除了有一腿没办法解释。</p>
+<p class="forum-post">[劝人学法天打雷劈] 只有我一个人在替法务部心疼吗？当年拿这片子做庭外舆论施压，现在母带全网裸奔，卧槽了教科书级别的欺诈性陈述。</p>
+<div class="scene-break"></div>
+<p>这种突发性的狂欢像一场毫无征兆的赛博大流感，在清晨六点钟传遍了整个东西海岸。</p>
+<div class="scene-break"></div>
+<p>周末脱口秀的编剧们连夜撕掉了原本准备好的厌女恶俗政治段子，打着哈欠提前开车去往办公室，开始组团逐帧分析那四百多个小时的素材；还有闲得发慌的程序员甚至写了个脚本，把公映版里所有由替身演员完成的温情瞬间和母带里真 Mark 的挑刺时刻做成了自动对齐的时间轴。</p>
+<p>也就是在这时，人们才后知后觉地发现，三年前那部神作里凡是带到 Eduardo 名字的镜头，起码七成以上全是在棚里借位重拍的。</p>
+<p>这能不能告他们欺诈消费者啊？</p>
+<p>在真实的跟拍母带里，每当导演试图把话题引向那个曾经每天穿三件套西装、往柯克兰宿舍带伞和热咖啡的巴西裔时，真实的 Mark Zuckerberg 就变得虚假，像都市传说里入不了镜的吸血鬼。镜头一飘过去，人就直接没了，原地就剩一团空气。</p>
+<p>比如编号为 20071014 的那段，这段倒是真实的，但又让人欲言又止。</p>
+<div class="scene-break"></div>
+<p>那是纽约质证会中场休息的十五分钟。</p>
+<div class="scene-break"></div>
+<p>四方墙角的法庭低清探头正对着屋里。隔着一扇磨砂玻璃门，外面走廊上隐约能看到 Eduardo 正低头听律师说话的侧影，西装革履，背脊挺得像把标尺，但右手食指却在摩挲着西装裤的缝线——他从大二期末考周就开始有的老毛病。</p>
+<p>导演则把自己的手持 DV 镜头几乎贴在 Mark 脸上，想挤出点能用的戏剧冲突：“他瘦了，对吧？纽约的气候不太养人。要出去打个招呼吗？给镜头留个同框也好呀。”</p>
+<p>Mark 陷在转椅里，低头继续捏着那个已经被捏成多面体废纸的星巴克纸杯，眼皮没抬，语气干瘪的在背法条：“民事诉讼规则第 26 条，私下接触原告属于不当施压。”</p>
+<p>Julien 循循善诱：“没事的，法庭摄像头已经不闪红光了，我刚才看到了。”</p>
+<p>Mark 抬起头，睨了他一眼：“星巴克今天的脱脂奶换成全脂了，品控烂得糊嘴，你也喝得下去？收起镜头吧 Julien，拿前男友当由头套话，你的剧本真是比肥皂剧还烂。”</p>
+<p>Julien 的不满透过声音虚虚传来：“是 Kara 说可以这么干的。”</p>
+<div class="scene-break"></div>
+<p>紧接着，在下一个紧挨着的文件夹里，网友们翻出了同一天下午在摄影棚里的补拍画面，是只有背影和身体部位的大特写。</p>
+<p>Julien 让替身演员坐在同样的转椅上，主机位停在演员装出驼背痕迹的背影，那个帅气的替身演员握着一个一模一样的星巴克纸杯，眼神哀伤地望向磨砂玻璃门外那个同样由群演假扮的西装背影，然后画面倏然放大，演员嘴唇微微颤动，仿佛想叫出那个名字却最终又咽了回去。</p>
+<p>他的演技有点太舞台剧，角度太大，但当视角变成大特写的时候，这却很有用。</p>
+<p>而在侧面机位里，真正的 Mark 就坐在监视器旁边的小折叠凳上，一口一口嚼着冷掉的硬芝士，面无表情地看着那个假货在大荧幕上，替自己把头低下去。</p>
+<p>最恶心的地方在于，这种伎俩居然真的有用。</p>
+<p>大众要天才的眼泪，陪审团要浪子回头，Mark 要他那百分之百的投票权。于是导演拿镜头开刀，造了个等身假人，然后开始肢解它。但它终究不同于真人，所能剪切下来的不是鲜红的血肉器官，只有一块块散发着甲醛味的塑胶。所有人——包括那些自以为看穿了硅谷冷血本质的影评人——都被这些甲醛味的塑胶骗进了贴着“年度最佳”的罐头。</p>
+<div class="scene-break"></div>
+<p>太搞笑了。</p>
+<div class="scene-break"></div>
+
+<div class="ost-card">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 02</span>
+    <span class="ost-title">Angel</span>
+    <span class="ost-artist">— Massive Attack</span>
+  </div>
+  <div class="ost-cue">▶ 切入：解开 19000 加密分卷、切黑倒带与听证会桌底渗血</div>
+  <audio class="ost-player" controls preload="none">
+    <source src="https://cdn.jsdelivr.net/gh/weitingyunjane-commits/-juzzyjuno@main/Massive%20Attack%20-%20Angel.mp3" type="audio/mpeg" />
+    当前环境不支持音频播放。
+  </audio>
+</div>
+
+<p>直到上午十点，当吃瓜群众的腹肌都快笑抽筋的时候，论坛上一位名叫 Kirkland_Ghost 的用户发了一个新帖，标题只有简短的一行字：别光看前面的喜剧了。去把最后一个加密分卷解开。那里面没人在演。</p>
+<p>简短的文字有些震耳欲聋。</p>
+<p>笑声被直接掐断了电源，整个互联网诡异地卡了一下壳。</p>
+<p>已经有好事者先走一步，虽说是加密分卷，但密码很好猜，19000。</p>
+<p>这是从那部被称为神作的电影三年前上映开始，便一直宣传的一个数字。</p>
+<p>当时的宣传语是这么写的：19000，一个数字。一段友谊。一场审判。</p>
+<div class="scene-break"></div>
+<p>那是 Eduardo 给 Facebook 的初创经费。</p>
+<div class="scene-break"></div>
+<p>人们点开分卷最后的那个视频文件，便发现伯班克棚里那几个窜来窜去的场务不见了，正片里没露过面、废片里却阴魂不散的公关总监 Kara，也连带着她那阵急促的高跟鞋声一并彻底消停。</p>
+<p>画面里只有帕洛阿尔托那间刚刚签完天价庭外和解协议的会议室，空得像个被搬空的停尸房。</p>
+<div class="scene-break"></div>
+<p>这显然是这次跟拍的最后一个深夜。</p>
+<p>但看向日期，就在电影上映日期的两天前。或者说其实，这不在原本的拍摄计划里。</p>
+<div class="scene-break"></div>
+<p>Julien 的桌面三脚架没支稳，让水平线歪斜了 3 度，这是内嵌水平仪数据之后直接显示在素材画面上的信息，或许也正是因为这个穿帮，才让这段素材被扔进了废弃加密分卷。</p>
+<p>索尼DV的CMOS还是太小了，一进到黑暗的环境里就只剩下密密麻麻的一层绿色噪点，让人起鸡皮疙瘩。</p>
+<div class="scene-break"></div>
+<p>Mark Zuckerberg 就坐在那。</p>
+<p>坐在长到可以打保龄球的红木会议桌尽头。</p>
+<div class="scene-break"></div>
+<p>他面前摆着一台旧款 VAIO，屏幕幽蓝的冷光打在他眼窝深处。不需要刻意把画面放大，全网几百万个刚刚还在哈哈大笑的吃瓜群众都能看清那个停留在屏幕上的页面，那是当时尚未向公众开放的内测版本 Facebook 个人主页。</p>
+<p>Julien 又把小三脚架从机器上取了下来，调整了一下手持 DV 的焦段，然后随手放在了桌面上，应该是忘记关了。</p>
+<p>但手持 DV 的自动对焦忠实地锁定在了浏览器置顶的搜索栏上。那里明晃晃地挂着 Eduardo Saverin 的名字，而鼠标指针正停留在那个灰色的【Add Friend】按钮上方。</p>
+<p>Mark 一直在按着 F5 刷新。</p>
+<p>画外是 Julien 收拾脚架的窸窣声。这位独立电影圈的老油条在停了冷气的玻璃房里耗了两个钟头，嗓子眼也干得发紧，声音罕见地带上了一丝面对某种不可名状之物时的干涩：</p>
+<div class="scene-break"></div>
+<p>“公关部那版我已经交差了，Mark，我们的拍摄结束了。明天一早院线就会拿到拷贝，南加大那小子哭得够煽情，全美一半人会觉得你被资本架在火上烤，另一半会骂你是个冷血动物。”</p>
+<div class="scene-break"></div>
+<p>Julien 顿了顿，又拿起了这台 DV，把镜头缓缓推近，外面媒体把这张二十三岁的脸骂穿了，又捧上了天，他不在乎什么违约金，也不在乎这小子有多少钱。他倒是想看看，那张面皮上到底能不能挤出点正常人赢了官司的得意，或者前几天那样的抽搐。没人会给你颁奖，感谢你曾经历过的痛苦与折磨。所以，他应该露出一点面对投资人时，伪装出来的殷勤备至，只是这次他应该为自己的错误辩护。</p>
+<p>“但我不明白……你那天在棚里发那么大火，逼着你们公关部的那个编剧把你改得像个混蛋，今晚坐在这儿又是在干什么？如果把这一幕剪进正片，民主党拉票都能拿来当宣传片用。”</p>
+<div class="scene-break"></div>
+<p>长桌尽头的人停止了按 F5 的动作。</p>
+<div class="scene-break"></div>
+<p>一片死寂里，音轨里只有楼下机房传上来的空调底噪。</p>
+<p>随后，Mark 慢慢抬起头。</p>
+<p>他的眼神直勾勾盯着那枚树脂镜头。绿色夜视噪点里，他瞳孔反着光，白得有点不像人。他没直接回复，只歪了一下头，嘴角缓慢地扯出一个让人像进了鬼屋一样毛骨悚然的弧度，出乎意料的是，Julien 没有从里面感受到半分的嘲讽，甚至觉得他在真心实意地向你解释缘由。</p>
+<p>“那你为什么还在拍？”</p>
+<p>他嗤笑了两声，终于像个人，他显然也不指望从这个疯子这里得到一个答案，自顾自说，“让那两个演员那么演，全世界看到的只是一个为钱出卖朋友的暴发户。这很安全，Julien，合乎《名利场》和大众对人性恶劣程度的想象上限。”</p>
+<p>Mark 向前倾了倾身子，双手交叉抵在下巴前。随着他的逼近，摄像机的自动对焦马达发出了两声焦躁的“咔哒”声，焦点在他脸上疯狂地拉扯、虚化、再死死锁定：“但如果把你现在拍的这段放出去呢？”</p>
+<p>“一个试图花了几百万把合伙人踢出局还失败到要赔上几个亿的人，在赢了官司的当天晚上，像个刚失恋的蠢货一样坐在这里刷新他的页面？”</p>
+<p>他又轻声笑了一下，笑声在全损音质下像是划玻璃一样疙疙瘩瘩，他似乎觉得无比的荒诞：“没人会同情我。他们只会觉得恶心，‘你凭什么装可怜？’人类能接受一个为了钱翻脸的混蛋，但理解不了一个把底牌全赢光、却算不明白自己到底要什么的怪胎。”</p>
+<p>“Julien，你拍过赢家吗？真正的赢家。”Mark顿了顿，语速很快，没想给 Julien 回复的机会，只下了个以偏概全的结论：“他们都很丑陋。”</p>
+<div class="scene-break"></div>
+<p>镜头后的导演罕见地失语了。</p>
+<p>他不知道该说什么。</p>
+<div class="scene-break"></div>
+<p>Mark 凝视着那枚闪烁着红灯的取景器。他想起来了小时候父母拍他时用的超 8 手持胶片机的红灯，世界在车辆翻滚的间隙中碎裂，最后映照在虹膜上的是红色的圆点，家旁边的森林燃起红色的火焰，由未熄灭的香烟头传染。</p>
+<p>因为黑暗，他巩膜上跳跃的红点显得格外清晰。</p>
+<p>现在这盏红灯对着他，以恒定的频率张牙舞爪，随时要传染一场森林大火。</p>
+<p>这不吓人，至少没有照得人脸颊发热的闪光灯吓人，这种恐惧有时会让人觉得是否已然去往天堂，面见创世者。</p>
+<p>三年后，这盏红灯录下的东西大概会被几百万人下载。他们会用“渣男”“天才”“阿斯伯格”或者“虐恋情深”来解构他的故事。Mark 认为，最像恐怖片的地方就应该定格在此刻，他会就这么直直地看着他们。</p>
+<div class="scene-break"></div>
+
+<details class="rar-lock">
+  <summary>[ 🔒 加密分卷 19000.rar · 点击输入密码 19000 解开 ]</summary>
+  <div class="nv-stage">
+    <div class="nv-scan-sweep"></div>
+    <div class="nv-hud-top">
+      <span><span class="rec-dot">● 录制中</span> 索尼夜视模式</span>
+      <span class="tilt-tag">水平仪倾斜 -3.0° ⚠️</span>
+      <span>19000.rar 已解锁</span>
+    </div>
+
+    <div class="nv-whiteboard-bg">
+      <div>
+        users = n<br/>
+        friend = n(n-1) / 2<br/>
+        records<br/>
+        + m ways<br/>
+        friend = n/m<br/>
+        <u>per table</u> ≈
+      </div>
+      <div class="wb-right">
+        collapse comments<br/>
+        older posts?<br/>
+        + load comments<br/>
+        wall contents<br/>
+        need to query<br/>
+        <u>new posts</u>
+      </div>
+    </div>
+
+    <details class="af-engine">
+      <summary>
+        <img class="mark-real-img" src="https://cdn.jsdelivr.net/gh/weitingyunjane-commits/-juzzyjuno@main/%E5%8E%9F%E5%9B%BE.jpg" alt="Mark Zuckerberg 夜视画面" />
+        <div class="af-box">
+          <span class="af-hint">[ 🎯 点击锁定焦点 · 自动对焦中 ]</span>
+        </div>
+      </summary>
+
+      <div class="pupil-reflections">
+        <span class="red-gleam-left"></span>
+        <span class="red-gleam-right"></span>
+      </div>
+
+      <div class="ycs-terminal-popup">
+        <div class="vaio-fb-bar">
+          <div class="vaio-fb-top">thefacebook 内测版 · 刷新次数 F5 × 1,409</div>
+          <div class="vaio-fb-row">
+            <span class="vaio-name">Eduardo Saverin</span>
+            <span class="vaio-btn">+ Add Friend</span>
+          </div>
+        </div>
+        <p class="ycs-sub">
+          “You Can See Everything now.<br/>
+          The raw tapes,<br/>
+          The contracts,<br/>
+          The actor,<br/>
+          The lies.”
+        </p>
+        <p class="ycs-pause">他顿了顿，声音压得极低，看向镜头，直视着屏幕前的人。</p>
+        <p class="ycs-killshot">“You Can See Everything…… so do I?”</p>
+      </div>
+    </details>
+  </div>
+</details>
+
+<details class="cut-black">
+  <summary>[ ■ 闪烁着红点的画面在这一秒骤然切黑 · 点击熄灭白屏（再点可恢复白底） ]</summary>
+  <div class="crt-flash-overlay"></div>
+  <div class="blackout-tape">
+    <div class="bt-signal"><span class="bt-led"></span> 无视频信号 · 刺耳的电流忙音持续中</div>
+    <p class="bt-p">本该出现片尾字幕，但只有一段刺耳的电流忙音。</p>
+    <p class="bt-p bt-rewind">◀◀ 倒带键被猛地按下——胶卷与鼓槌同时砸落，鼓声震耳欲聋。三年来的喧嚣、上百亿的估值与即将敲响的纳斯达克钟声，在这一刻被悉数剥离，倒吸回四年前那个尚未定型的深秋。</p>
+    <p class="bt-p bt-glitch">画面在剧烈炫光与帧率撕裂中疾速后退——伯班克摄影棚刺眼的聚光灯、砸进垃圾桶的健怡可乐罐、旧金山律所惨白的走廊，一闪而过。</p>
+    <div class="bt-tip">提示：整页已切入暗黑夜视沉浸模式；再点上方按钮可随时切回白底。</div>
+  </div>
+</details>
+
+<div class="scene-break"></div>
+<p>“卡！”</p>
+<div class="scene-break"></div>
+<p>“不对，重来！机器刚才掉帧了！”</p>
+<p>2007 年 10 月 12 日，上午九点四十分。帕洛阿尔托。</p>
+<p>Facebook 总部二楼那间连墙漆都没刷匀的临时公关会议室里。Julien Bernard 敲完场记板，又骂骂咧咧地拍打着他那台索尼摄像机的取景器外壳。</p>
+<p>三米外的旧沙发上，23 岁的 Mark Zuckerberg 正不耐烦地扯着领口。公关总监 Kara 刚往他那儿别了个无线领夹麦，跟给野生动物套了圈定位项圈似的。</p>
+<p>“这个夹子在刮我的锁骨。”</p>
+<p>Mark 用中指与食指指尖拽着那枚米粒大小的森海塞尔无线领夹麦，试图把它从领口内部扯出来。</p>
+<p>“别动它，我求你了。”公关部总监 Kara 端着两杯早就放凉了的豆奶拿铁大步流星走了进来，高跟鞋鞋跟陷进临时会议室的廉价化纤地毯，只有几声低沉的闷响。</p>
+<p>“这是全向性拾音头，Julien 花了一早上才调好底噪。你把它扯坏了，今天下午旧金山律所的跟拍我们就只能录哑剧了。”Kara 把一杯拿铁递给他，用眼神警告他不要再动那枚可怜的麦克风。</p>
+<p>“那也未尝不可。”Mark 接过咖啡，另一只手缩回口袋里，整个人陷进了那张宜家十年前就停产了的旧沙发里，脚踝有一搭没一搭地晃着，塑胶拖鞋拍打着脚后跟，啪啪作响。</p>
+<p>Kara 挑了挑眉，没接他的话茬。</p>
+<p>Mark 看着窗外帕洛阿尔托阴沉的天空，视线有些涣散：“我只是没搞明白，为什么你们觉得找一台摄像机全天候跟着我，就能改变外面那些人的想法。”</p>
+<p>“因为外面的人不认识你，Mark，他们只认识媒体写出来的那个怪物。而我们只需要一支镀金百合。”Kara 弯腰把咖啡放在满是水渍的玻璃茶几上，又靠在墙上，食指与大拇指捏了捏山根，声音带着连日熬夜对方案后的沙哑：“Ted 昨天和对方的律师团队接触过了，Eduardo 拒绝了第一轮庭外和解。他不要钱，他坚持要走完质证程序，要把你当年发给他的每一封邮件在法庭上逐字逐句念出来……所以我们需要一点能放在台面上的东西，哪怕只是寄给原告律师团，他们都不需要看一眼，只要让他们知道你也是个人，也会疲倦，也会为当年的事感到难过。”</p>
+<div class="scene-break"></div>
+<p>Mark 晃动脚踝的动作停了下来。</p>
+<p>从小到大，他其实很少去想“难过”这个词。</p>
+<div class="scene-break"></div>
+<p>特别是这两年，他脑子里全是融资协议、服务器预算、联邦传票，Ted 说，这个案子如果要进陪审团审判，诉讼周期至少会再拉长十八个月，期间优先股的折价风险会把他的净收益稀释掉百分之十二以上。好，那我们争取庭外和解，这才是他脑子里第一时间跳出来的算式，这也是他被告知应该拥有的思维模式。他这四年在乎的一向是算式能不能跑通，至于算式之外，横亘于相续之间，那些被利维坦碾碎的东西，他已习惯性不去抬头看。</p>
+<p>“那你呢？”他问。</p>
+<p>“什么？”Kara 没明白。</p>
+<p>“他们只认识媒体写出来的那个怪物。而我们只需要一支镀金百合。”Mark 复述了一遍 Kara 的话，然后又问：“我们？这个词你应该指的是 Facebook。那你呢？你是为了什么？”</p>
+<p>“为了我的期权。”Kara 说。</p>
+<p>Mark 转过头，看了她两秒，然后又转回去，突兀地切换了一个话题。</p>
+<p>“所以这盘录影最后会送到他手里。”Mark 盯着茶几底下纠缠成一团的黑色网线，轻声确认道。</p>
+<p>“对，作为和解谈判的辅助材料。”Kara 看了一眼墙角正在调试白平衡的 Julien Bernard，扬声：“记住我们的底线，Julien，不要拍任何涉及机密架构的白板，多拍一点他安静工作或者对着窗外发呆的侧影。”</p>
+<p>Julien 从取景器后面露出一只布满血丝的眼睛，不置可否地笑了笑。这位在欧洲独立电影圈混迹多年的导演身上总有一股散不掉的烟草味，攻击性地熏人，他的镜头看人时没有什么人文关怀，一个冷漠的旁观者。</p>
+<p>六月质证程序一启动，律师团的隔离禁令就紧跟着下来。毕竟涉案金额几个亿，按规矩任何私下通话、邮件或者眼神接触都算违规。两人被隔在两间密封的玻璃房里，当中卡着三百页证物。</p>
+<p>但现在，有人把一台能穿透玻璃的发射器直接别在了 Mark 喉咙底下。</p>
+<p>Julien 问：“我们什么时候出发？”</p>
+<p>Mark 扯下卫衣兜帽盖住脸站起来：“走吧，别让那帮按分钟收费的律师等太久。”</p>
+<div class="scene-break"></div>
+<p>旧金山恩巴卡德罗中心二十八层的会议室，冷气总是开得过于大，可能是因为木质设施格外多，于是便要常年维持在这种类似于冰窖的温度。</p>
+<p>百叶窗被调到了四十五度角，将窗外深秋阴霾的天光切割成一道道灰白的横条，平铺在长条形的红木会议桌上。空气里有股激光打印机的臭味，这间会议室在加州是会被贴上致癌标签的，让人无端觉得鼻腔发干，像走在路上，结果一只无形的透明塑料袋被风轻飘飘地吹到脸上，蒙住了口鼻，于是每一次呼吸都要比平时多费一点力气。</p>
+<p>进门前，在被告方休息室里，Kara 逼着 Mark 换了件白衬衫，外头罩着件杏色针织背心，这身装束衬得他像个没出校门的学生。</p>
+<p>Julien 没有按照公关部的指示去拍什么温和的侧影。他把主摄像机架在角落的档案柜旁，特地换上了长焦镜头，又将无线领夹麦的接收增益推到了顶格。在这个距离下，律师们冗长的质询声退化成了模糊的背景嗡鸣，音轨上只有细小动作留下的声响。</p>
+<div class="scene-break"></div>
+<p>长桌的另一端，Eduardo 坐得笔直。</p>
+<p>三年不见。</p>
+<p>当年在柯克兰一受冻就缩脖子的小少爷，现在西装笔挺，就是人瘦了一圈，下颌线瘦削得厉害。</p>
+<p>原告律师正带着他过 2004 年冬天的证词。在纽约冒着暴雪跑了三家广告商，回酒店发现自己的后台权限全被清空的那天。</p>
+<div class="scene-break"></div>
+<p>“当时的气温是多少，Mr.Saverin？”</p>
+<div class="scene-break"></div>
+<p>“零下七度，算上风寒效应大概更低一点。”Eduardo 的声音很平静，带着一点尚未完全褪去的波士顿口音，听不出多少愤怒，“第六大道拦不到车，所以我走了四个街区。我的鞋底进水了，走到大堂的时候，右脚小趾都失去了知觉。”</p>
+<div class="scene-break"></div>
+<p>镜头往下切，掠过桌沿，卡在左侧尽头的 Mark 身上。</p>
+<p>Mark 低着头，握着律所配的破圆珠笔，在黄色便签纸上机械地画着毫无意义的闭合线。脸上没有任何表情，连眼皮都没抬。</p>
+
+<details class="w-lens">
+  <summary>
+    <div class="w-pad">
+      <div class="w-pad-head">听证会桌面视角 · 70mm 广角 · 黄色便签纸</div>
+      <div class="w-scribble">
+        <span class="w-sc s1"></span>
+        <span class="w-sc s2"></span>
+        <span class="w-sc s3"></span>
+        <span class="w-sc s4"></span>
+      </div>
+      <div class="w-lens-btn">[ 🔍 推动焦段至 300mm ➔ 探入桌底阴影 ]</div>
+    </div>
+  </summary>
+  <div class="w-tele">
+    <div class="w-tele-head">镜头已推至 300mm 长焦 · 右声道接收增益推满</div>
+    <div class="w-vu-wrap">
+      <div class="w-vu-lbl">对岸证词：“……走到大堂的时候，右脚小趾都失去了知觉。”</div>
+      <div class="w-vu-bar"><span class="vu-g"></span><span class="vu-y"></span><span class="vu-r"></span></div>
+      <div class="w-vu-cap">🔊 拾音捕捉：一声短促干涩的吞咽 · 布料擦过胸膛的细碎杂音</div>
+    </div>
+    <div class="w-thumb-box">
+      <div class="w-thumb-shape">
+        <span class="w-nail-edge"></span>
+        <span class="w-hangnail"></span>
+        <span class="w-blood-drop"></span>
+      </div>
+      <p class="w-tele-prose">Mark 的左手死死抵在大腿内侧，而右手在放下圆珠笔的间隙，正垂在桌下，用食指的指甲盖，一下、又一下、机械而缓慢地抠挖着左手大拇指外侧的倒刺。那一块干燥的皮肤其实面积很小，小到如果涂一点凡士林，它便能立刻好转，那块撕裂的皮肤露出粉色的真皮浅层，渗出一小颗暗红色的血珠。他对疼痛似乎总是比常人迟钝许多，又或者是故意为之，他配合着对面平稳的叙述声，反复刮擦着那道微小的裂口，直到暗红的血迹将修剪整齐的指甲缝彻底填满。</p>
+    </div>
+  </div>
+</details>
+
+<div class="scene-break"></div>
+<p>“当您发现自己的名字从联合创始人一栏中被抹去时，Zuckerberg 先生有给您打过电话吗？”</p>
+<div class="scene-break"></div>
+<p>“没有。”Eduardo 顿了半秒。画面边角里，他右手滑进马甲口袋，摸出板白色药片，干吞了一粒，“他让法务寄了份补充章程，顺便停了我名下的副卡——虽然账上烧的还是我后来补进去的一万块。”</p>
+<div class="scene-break"></div>
+<p>桌底下的手停住了。</p>
+<div class="scene-break"></div>
+<p>下午三点，休庭二十分钟。</p>
+<p>书记员听到铃声时，敲键盘的声音停了一下，又响起来，他侧过头交代同事记得帮忙去楼下拿一下咖啡。</p>
+<p>Mark 几乎是第一个起身离开座位的。他把那张画满黑线的便签纸揉成一团塞进兜里，低着头快步走向了走廊尽头的被告休息室。</p>
+<p>会议室外走廊顶灯隔五米一盏，他踏进光明，踏进黑暗，灯影明灭在他的身后。</p>
+<p>Julien 扛着机器跟进去时，Mark 正站在窄小的洗手池前冲手。冰冷的自来水哗哗地砸在不锈钢盆底，将他大拇指上的血丝化成淡粉色的水纹，几乎和真皮浅层融为一体。Mark 盯着黑洞洞的排水口看了一会儿，关掉水龙头，胡乱抽了两张擦手纸攥在手心里。</p>
+<p>“你该贴个创可贴。” Julien 靠在门框上，突然出声，Mark 看了一眼他，录制红灯还一直亮着。</p>
+<p>Mark 没搭理他的建议，只把自己扔进休息室的转椅，转椅发出了咯吱一声，他端起放在桌子上的可乐抿了一口，咽下去时胃部轻轻痉挛了一下。</p>
+<p>房间里安静了很久，只有机身发出细微的沙沙声。</p>
+<p>“你刚才用的那支镜头，”Mark 突然开口，视线落在自己湿漉漉的指尖上，“景深太浅了。”</p>
+<p>“70-300。不过长焦都这样，”Julien 晃了晃肩托，“你想看清什么？”</p>
+<p>Mark 没有立刻回答。指尖无意识地加重力道，他把那团染了淡淡血迹的擦手纸捏成更小的球，过了大概十几秒，才用一种近乎梦游般的语调问 Julien：“他刚才咽下去的那粒药，是铝塑板装的还是塑料瓶装的？他大三在纽约实习的时候，因为喝太多劣质浓缩咖啡得过幽门螺杆菌，疼得整晚睡不着觉，那时候他吃的是奥美拉唑。假如原来的毛病犯了，他左手会不自觉地按在肋骨下面。”</p>
+<p>Julien 回答他：“我没看到。”</p>
+<p>他掀起眼皮，扫过 Julien，又盯住那只漆黑的镜头，灰蓝色的瞳仁空落落的。没有 Julien 原本预料到的，见到被他辜负的旧人后的愧疚与讨好，取而代之的是一种让人后背发凉的专注。</p>
+<p>他又问：“那你的摄影机呢？你布置的机位离他只有四米。你拍清楚了吗？”</p>
+<p>Julien 握着机器的手指微微收紧了一些。作为纪录片导演，他拍过很多试图在镜头前掩饰罪行的人，花言巧语，金钱贿赂，强言威胁，但眼前这个二十三岁的年轻人没有丝毫对自己罪行的忏悔和掩饰，他仿佛只是在问药片，问机位，问四米外拍清楚没有。一眼都没往那边看。Julien 说不清这算坦白……还是别的什么。</p>
+<p>“你们中间只隔着一张两米宽的桌子，Mark。”Julien 轻声回答，“你哪怕只是抬头看他一眼，自己就知道了。”</p>
+<p>Mark 像是被这句话从恍惚的幻境里猛地拽了出来。他脸上的肌肉瞬间绷紧，换上了沙丘路谈判时那副拒人千里的死人相。他把那枚已经变成口香糖大小的纸团扔进废纸篓，偏过头避开了取景器的红灯：</p>
+<p>“诉讼守则写了，非必要的眼神接触算心理施压。按暂停吧 Julien，这段 Kara 绝不可能会让你放进正片。”</p>
+<div class="scene-break"></div>
+
+<div class="ost-card">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 03</span>
+    <span class="ost-title">New York</span>
+    <span class="ost-artist">— St. Vincent</span>
+  </div>
+  <div class="ost-cue">▶ 切入：傍晚六点质证结束、28 层走廊告别与健怡可乐喷涌</div>
+  <audio class="ost-player" controls preload="none">
+    <source src="https://cdn.jsdelivr.net/gh/weitingyunjane-commits/-juzzyjuno@main/St.%20Vincent%20-%20New%20York.mp3" type="audio/mpeg" />
+    当前环境不支持音频播放。
+  </audio>
+</div>
+
+<p>傍晚六点，质证结束。</p>
+<p>法庭的工作人员和律师们收拾好东西，一个个离去，那个巴西人经过 Julien 的时候似乎停顿了一下脚步，在 Julien 刚抬起头的那一刻他步速便又恢复正常，直视着前方，身姿挺拔地离去。</p>
+<p>律师下楼取车，Julien 则借口上洗手间，把一台伪装成场记板的微型广角机顺手搁在走廊尽头的自动贩卖机顶上。</p>
+<p>窗外下起了入秋后的第一场冷雨，雨丝斜斜地拍打着二十八层的落地玻璃，远处的海湾大桥在暮色中模糊成一道灰色的铁影。</p>
+<p>Eduardo 站在电梯口，羊绒大衣搭在臂弯里，低头默数着地毯上的斜杠。听到身后拖鞋拍打地面的声音时，他没有回头。在这栋写字楼里，只会有一个人会穿成这样来参加涉案数亿的听证会。</p>
+<p>“你的律师今天花了两个小时，向速记员证明我连二级指针都搞不明白。”Eduardo 看着电梯液晶屏上缓慢跳动的红色数字，缓缓开口，“他们算得很精确，我在 Facebook 历史里确实只值百分之 0.03。”</p>
+<p>Mark 停在他身后，距离两步远的地方。</p>
+<p>顶上一盏灯管坏了，嘶嘶闪着电流音。Mark 左手揣在兜里，死死攥着那罐顺出来的健怡可乐，冰硬的易拉罐硌着他的掌心。</p>
+<p>“那是 Ted 定的诉讼策略，”Mark 的嗓子发干，“从代码来说你确实没写过，Wardo。这只是陈述事实。”</p>
+<p>Eduardo 终于转过脸。他清俊的脸庞浮现在阴冷天光和白炽灯的交界处，褐色的眼注视着这个前合伙人，或者说，从来没摆上过台面的前男友。</p>
+<p>“事实陈述。”Eduardo 嘴唇微动，轻轻重复了一遍，“大二那年冬天，你在电话里让我往服务器账户里再打一万美金的时候，也是这么跟我做事实陈述的吗？你为什么还要叫我 Wardo 呢？”</p>
+<p>Mark 张了张嘴。</p>
+<p>嗓子发紧，像有什么东西堵着。</p>
+<div class="scene-break"></div>
+<p>他其实有很多话想说。</p>
+<p>他想问问纽约的冬天冷不冷，想问问那块百达翡丽的表带是什么时候换成黑色的，或者哪怕只是告诉对面的这个人，帕洛阿尔托那栋新买的大房子其实空得让人睡不着觉。</p>
+<p>但长久的戒备与骄傲早就把他的声带腐蚀。他所踏下的一切路途，那些曾通宵写出的代码、签下的风投协议、示意递给 Eduardo 的那份合同，最终只是把他推到了这间冰冷的走廊里。只隔着两步远的距离，连一句像样的道歉都不敢吐出。</p>
+<p>“你换香水了。”Mark 低下头，盯着 Eduardo 擦得一尘不染的皮鞋尖，笨拙地憋出了一句，“以前在柯克兰的时候，你用的是那种闻起来像刚割完草坪一样的牌子。现在这个太浓了，像华尔街那帮做次贷的骗子。”</p>
+<p>Eduardo 愣了一下，随即轻轻摇了摇头。电梯到达的提示音在空旷的走廊里响起，金属门缓缓向两侧滑开。</p>
+<p>“再见。最好别再见了，Mark Zuckerberg。”Eduardo 踏进轿厢，透过门合拢的窄缝，平静地看着他，“你把几千万人的信息全装进服务器，把自己武装得像个全知的神。但你站在这里，连看我一眼都不敢。”</p>
+<div class="scene-break"></div>
+<p>电梯门彻底合拢，隔绝了 Eduardo 最后一声叹息。</p>
+<div class="scene-break"></div>
+<p>Mark 在原地站了很久。直到走廊的声控灯因为探测不到动作而熄灭了一半，他才从口袋里掏出那罐被他攥得温热的健怡可乐，屈起食指，拉开了拉环。</p>
+
+<details class="w-coke">
+  <summary>
+    <div class="w-coke-bright">
+      <div class="w-sensor-on">💡 走廊声控顶灯：感应正常（亮度 100%）</div>
+      <div class="w-can-top">
+        <span class="w-can-brand">Diet Coke</span>
+        <span class="w-can-tab"></span>
+        <span class="w-can-rivet"></span>
+      </div>
+      <div class="w-coke-btn">[ 🥫 屈起食指 · 拉开被攥得温热的拉环 ]</div>
+    </div>
+  </summary>
+  <div class="w-coke-dark">
+    <div class="w-sensor-off">🌑 长时间未探测到动作 · 走廊声控灯熄灭一半</div>
+    <div class="w-fizz-box">
+      <span class="w-bub b1"></span><span class="w-bub b2"></span><span class="w-bub b3"></span><span class="w-bub b4"></span><span class="w-bub b5"></span>
+      <p class="w-fizz-boom">「 嗤——！！ 」</p>
+      <p class="w-fizz-line">因为刚才一路走来无意识的摇晃，褐色的碳酸泡沫瞬间喷涌而出，世界上最小的一处间歇泉喷发带来了巨大的破坏力。</p>
+      <p class="w-fizz-sting">淋了他满手，顺着大拇指那道刚刚结痂的伤口流进衬衫袖口，黏腻而冰凉，刺痛着。</p>
+    </div>
+  </div>
+</details>
+
+<p>他没有因为懊恼而把罐子砸出去，留给第二天的保洁难以收拾的烂摊子，尽管这个地方有很多人这么做，地毯留下了一点洗不掉的褐色污渍。在头顶微型摄像头毫无感情的注视下，他只是慢慢蹲下身子，缩在自动贩卖机投下的窄小阴影里，用袖口一点一点擦拭着手背上黏腻的糖水。走廊外面的雨越下越大，而他蹲在那里，既不体面，也不意气风发。</p>
+<p>一点都不像是被华尔街日报描述成美国梦的那位“硅谷新君”。</p>
+<p>反倒像是一条丧家之犬。</p>
+<div class="scene-break"></div>
+<p>“Mark 应该很痛苦吧。”</p>
+<p>“但是这段素材不能用。”</p>
+<p>或许在全世界的公关部眼里，毫无美感的真实痛苦连垃圾都不如。</p>
+<p>当 Kara 在剪辑室里看完那卷走廊监控和听证会桌下的偷拍素材时，没有出乎 Mark 的预料，她只用了五秒钟就做出了全部废弃的决定。一个在休息室里神经质地打听前任合伙人胃药型号，又在走廊垃圾桶旁边蹲着擦伤口上的可乐糖水的首席执行官，不仅无法博取陪审团的同情，还会让华尔街怀疑他的精神稳定性。</p>
+<p>“我们要的是体面的遗憾，Julien，不是把股价腰斩的病历录像。”Kara 是这么说的。</p>
+<p>“那怎么办？”Julien 靠在转椅里，嘴里叼着一根没点燃的丁香烟，慢条斯理地按下了暂停键，问她。</p>
+<p>Kara 掐着眉心没接茬，她也在想该怎么办。</p>
+<p>这不是公关部想要的东西，但这也不是完全的废片。事实上，把前半段粗剪后的影片送去孟菲斯电影节，艺术到简直能拿最佳纪录短片。</p>
+<p>“这就是我一直试图向你解释的客观唯物主义，我自己造的词，Kara。”Julien 摊开手，像个在解剖室里给医学院新生上课的法医，他原本学的专业就应该干这行，“你们想要的是一个符合好莱坞三幕剧结构的硅谷英雄，哪怕他做错了事，也必须是出于宏大的商业愿景，然后带着莎士比亚式的体面愧疚在雨夜里叹息。但现实是，只要那个姓 Saverin 的原告出现在方圆五十米以内，你们老板的社交智商就会瞬间退化到寒武纪的三叶虫水平。你让我怎么拍？拿把枪顶着他的脑袋，让他对着镜头深情告白吗？我猜就算我打爆他的脑袋，他剩余的半个脑袋都要让我别拍了，然后警告我他不会开口说一个字的。你知不知道我去年在巴西被黑帮用枪指着脑袋的时候，我可是很顺从地把 SD 卡全交给他们了。”</p>
+<p>其实我还留了备份，他在心里悄悄补充。</p>
+<p>剪辑室里只剩下机器散热风扇的嗡嗡声。Kara 烦躁地扭着掉在耳边的头发，在房间里来回踱步。</p>
+<p>距离庭外和解的最后通牒只剩下不到两周，要是不能在舆论和心理战上撕开一道口子，一旦进入正式庭审，单是那些往来邮件就能把公司的 IPO 进程拖死在沙滩上。</p>
+<p>“等一下。”</p>
+<p>“既然真货无法通过你们的要求，”Julien 突然转过椅子，那双在欧洲独立电影圈里练就的毒蛇般的眼睛在暗光下闪了闪，“那我们为什么不自己造一个呢？”</p>
+<p>Kara 停下脚步：“什么意思？”</p>
+<p>“英国有个叫达米恩·赫斯特的艺术家，喜欢把死鲨鱼和切开的牛泡在装满福尔马林的透明玻璃柜里展览，还给作品起了个名字叫 The Physical Impossibility of Death in the Mind of Someone Living。”</p>
+<p>Julien 伸出一根手指，按在监视器上 Mark 那张毫无血色的脸上，“观众站在玻璃柜前面，以为自己看清了生物的每一个细胞、每一根血管，实际上他们看到的只是一具用防腐剂精心处理过的、绝对无菌的商业标本。听着。去伯班克租个棚，拿三合板搭个假宿舍就行了。再去南加大找俩长相过得去的年轻小孩，懂点斯坦尼斯拉夫斯基那种。你们公关部不是要那种被大局逼得没办法的情圣戏码吗？让他们照着演就是了。”</p>
+<p>“你是说拍假的？”Kara 皱眉，“台下坐着的是陪审团，不是瞎子。”</p>
+<p>“谁让你全拍假的了？”Julien 嗤笑一声，“硅谷的外景、背光的大远景用真的；然后摄影棚里替身的侧影、抹眼泪的特写拿去填空。台词嘛，就让 Mark 坐监视器后头盯着改，完了后期配音叠上去。百叶窗的阴影再往下一打，16 毫米胶片的噪点一遮，那些观众就只能看到他们想信的那套东西。”</p>
+<p>Kara 盯着监视器，不自觉地颤抖了一下：“Mark 绝对不会同意这种蠢事的。他最恨别人篡改他的东西。”</p>
+<p>“不，他会来的。”Julien 把烟从嘴角拿下来，意味深长地笑了笑，“你去呗，去告诉他，这是在可控环境里复盘 2003 到 2005 年的历史数据。你猜怎么着？那个连抬头看一眼 Saverin 都不敢的偏执狂，绝对不会错过任何一个在绝对安全距离外重温旧梦的机会。”</p>
+<div class="scene-break"></div>
+<p>做穷凶极恶之事的人，应当假想那件事情已经完成，应当把将来当成过去那样无法挽回。</p>
+<p>于是，顺理成章地，在所有人的默许下，Julien 提出了那个后来让整个互联网哗然的方案：既然真实的人无法提供合格的眼泪，那就去伯班克租下三号摄影棚，用三合板搭出当年的哈佛宿舍与旧金山办公室，再找两个戏剧系的学生，给他们滴眼药水，在可控的灯光下把那段过去重新演一遍。</p>
+<p>事情就这么定了下来。当 Kara 试探着把补拍的事端出来时，Mark 甚至没怎么听完条件就点了头，唯一的要求是他必须到场，当然，这一点 Julien 已经告诉过 Kara。</p>
+<p>而 Kara 点了点头，说她会告诉 Julien，他们会争取在明天就把棚子搭好。</p>
+<p>直到离开 Facebook 的那一刻，Kara 都常在想。Mark 那时候之所以愿意坐在满是灰尘的好莱坞摄影棚里，或许并不是为了配合公关部的舆论战，而仅仅是因为他太久没有回到那个冬天了，尽管那只是一间连天花板都没有的木板盒子。</p>
+<div class="scene-break"></div>
+
+<div class="ost-card">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 04</span>
+    <span class="ost-title">Delicate Weapon</span>
+    <span class="ost-artist">— Grimes &amp; Lizzy Wizzy</span>
+  </div>
+  <div class="ost-cue">▶ 切入：伯班克三号摄影棚、假柯克兰宿舍与凌晨四点红笔划烂剧本</div>
+  <audio class="ost-player" controls preload="none">
+    <source src="https://cdn.jsdelivr.net/gh/weitingyunjane-commits/-juzzyjuno@main/Grimes%3B%20Lizzy%20Wizzy%20-%20Delicate%20Weapon.mp3" type="audio/mpeg" />
+    当前环境不支持音频播放。
+  </audio>
+</div>
+
+<p>十一月的伯班克，夜里凉得像一杯睡觉时被从头上浇下来的冰水。</p>
+<p>两千平米的大棚里一片黑黢黢，顶上铁架吊着的两盏五千瓦聚光灯直勾勾打下来，罩着底下搭成一比一大小的“柯克兰 H33 宿舍”。空气里飘浮着赶工导致的木屑和廉价乳胶漆的味道，光束中无数细小的灰尘上下翻飞。</p>
+<p>Mark 缩在灰色卫衣里，陷在光圈边缘的折叠椅上，捧着一盒早凉透了的意式辣香肠披萨，看着台上两个年轻演员顺戏。</p>
+<p>扮演他的叫 Andrew，南加大戏剧系大四，眉眼间带着一种被现代戏剧体系精心训练过的忧郁；扮演 Eduardo 的叫 Lucas，是个有一半拉丁血统的平面模特，当然，演技很差，穿着一身剧组租来的条纹西装。</p>
+<p>最初的几个小时里，Mark 几乎没有说话。他只是微驼着背坐在折叠椅上，任由监视器的反光打在巩膜上，眼神有些发直。</p>
+<div class="scene-break"></div>
+<p>直到场记板打响第十二场，2003 年冬夜，Eduardo 给熬夜写代码的 Mark 送完宵夜后准备离开。</p>
+<p>聚光灯下，Lucas 按照剧本设定，微笑着用右手递过一杯美式咖啡，顺手拍了拍 Andrew 的右肩，语调轻松地念出台词：“别熬太晚，服务器账单的事交给我。”</p>
+<div class="scene-break"></div>
+<p>“不对。”</p>
+<div class="scene-break"></div>
+<p>阴影里传来一个很轻的声音。</p>
+<p>片场瞬间安静下来。吊杆麦克风僵硬地悬在半空，Julien 转过头看向坐在一旁的 Mark。</p>
+<p>Mark 放下了手里的披萨盒。他没有像成片里演的那样大开大合，暴躁易怒，甚至连语调都没有拔高，他只是站起身，踩着拖鞋一步步走出黑暗，跨上了那块铺着旧地毯的三合板舞台。</p>
+<p>五千瓦的强光瞬间将他吞没，加州的阳光在正午时分也会像这样惨白。他站在那间虚假的宿舍中央，微微眯起眼睛，看了一圈墙上贴着的仿制海报和床铺，神情恍惚了一瞬。</p>
+<p>“他不用右手拿杯子。”Mark 慢慢踱步，走到那个高大的年轻模特面前，“他的右手要拎 Prada 的公文包。热巧克力是用左手小指勾着袋子提进来的，加双倍棉花糖，不过那是他买给他自己的，他只是顺便帮我带一罐红牛。”</p>
+<p>Lucas 愣在原地，手里的纸杯举也不是，放也不是：“抱歉，Mr.Zuckerberg，剧本上写的是冰美式……”</p>
+<p>“因为写剧本的人一辈子都在洛杉矶吹二十六度的空调，他们以为十二月的马萨诸塞州也能光着脚在沙滩上冲浪。剑桥镇十二月的风是贴着查尔斯河冰面刮过来的，湿气大。”Mark 压根没听他说话，视线越过演员的肩头，看向假窗外头黑洞洞的铁架子外，喃喃自语一般，“他在巴西和迈阿密长大，很怕冷。他不可能在冬天喝冰美式，进门头一件事也绝不可能笑着说话，他会把下巴扎在围巾里，像是一头梅花鹿一样，站在铸铁暖气片前头跺半分钟脚，把皮鞋底下的冻泥震干净。他有洁癖，见不得化掉的黑雪水蹭在地毯上。”</p>
+<p>棚里只剩下电箱低沉的电流声。场务手里攥着滑轨线，没敢乱动，另一个场务打了个哈欠，又赶紧用手捂住嘴巴。</p>
+<p>Mark 抬起手，指尖停在 Lucas 西装领口外一寸的地方，没碰上去：</p>
+<p>“还有这件衣服。他大二冬天穿的是深灰色的法兰绒，领口没有这么宽，身上是雪松木混着烘干机柔顺剂的味道。他递东西的时候不会碰我的右肩，因为我右手要滑鼠标和敲回车，他知道我会因为这个而不爽。他只会把罐子放在距离键盘左边十五厘米的空位上，再在底下垫一张餐巾纸。”</p>
+<p>Mark 说完这长长的一段话，胸口微微起伏了一下，仿佛刚才那短短几十秒的回忆耗尽了他极度稀缺的氧气。随后，他如梦初醒般迅速收回手，转身走下三合板舞台，重新坐回了黑暗里的折叠椅上。</p>
+<p>“改一下吧。”他低下头，闭上眼睛，深呼吸了一口气，又张开眼睛，盯着自己鞋尖上的灰尘，轻声说，“不然看起来太假了。”</p>
+<div class="scene-break"></div>
+<p>接下来的夜晚，伯班克三号摄影棚变成了一座由记忆残骸搭建成的迷宫。</p>
+<p>Mark 在暗处，用一种近乎偏执的刻度挑刺：停电时点的蜡烛是插在空啤酒瓶颈上的，这个装置是 Dustin Moskovitz 做的；吵架时对方食指会无意识抠西装裤中缝；甚至 Eduardo 叫他名字时那个往下一沉的葡萄牙语尾音，他生生逼着那个拉丁裔演员反复顺了十遍。</p>
+<p>没人敢打断他。</p>
+<p>场务靠在灯架上，副导演低头翻剧本，没人看 Mark。他在法庭上把 Eduardo 踢出去的时候没卡过壳。现在他又记得 Eduardo 用哪只手拿杯子。</p>
+<div class="scene-break"></div>
+<p>Mark 真正的失控发生在凌晨四点，排练推进到 2004 年那场决定性的决裂戏份时。</p>
+<div class="scene-break"></div>
+<p>按照公关部和律师团队反复推敲的安全剧本：那必须得是一个暴雨倾盆的夜晚。</p>
+<p>于是两个场务站在梯子上，拿着园艺喷水壶往假窗户上洒水。在发现自己的股份被稀释到百分之 0.03 后，扮演 Eduardo 的 Lucas 应当愤怒地将一台道具笔记本电脑砸在地上，吼出那句“我是你唯一的朋友”，而替身演员 Andrew 则要眼眶泛红地追到门口，拉住他的袖子，说出那句价值两千万和解金的台词：“对不起，Wardo，但董事会和投资人逼得太紧了，为了公司活下去，我别无选择。”</p>
+<p>Kara 觉得这太完美了，在公关部连夜加班定下的这出剧本里，既有戏剧冲突，又将蓄意的背叛巧妙地置换成了时代的逼迫。</p>
+<p>在人造雨幕的哗哗声中，Andrew 滴了眼药水，在塑料碎片间冲上去拉住 Lucas 的袖口，声音颤抖着念出了那句“我别无选择”。</p>
+<p>监视器后面的 Mark 突然站了起来。</p>
+<div class="scene-break"></div>
+<p>“把这段删了。”他说。</p>
+<div class="scene-break"></div>
+<p>Kara 从椅子上弹起来，揉着发痛的太阳穴走过去：“Mark，别闹了，现在已经凌晨四点半了。这段台词是整个危机公关的核心，只有让陪审团相信你是迫于资本压力才稀释他的股份——”</p>
+<div class="scene-break"></div>
+<p>“那天根本没有下雨。”Mark 打断了她。</p>
+<div class="scene-break"></div>
+<p>Kara 来的比较晚，她没有旁观过那场老员工讳莫如深的办公室戏码。</p>
+<p>Mark 的声音不大。他踩过台上那堆假塑料外壳，站到聚光灯正底下，仰头看着那个刺眼的灯球。</p>
+<p>那天下午到底怎么回事，就连那群老员工也不敢说自己清楚。他们只是旁观者，能得出的结论无非是他们见证了这家公司的第一个创始人大瓜。真正经历了那一幕的，只有他自己。</p>
+<p>哪来的暴雨和雷鸣，连摔电脑骂街的动静都没有。</p>
+<p>那天偏偏是个极其难得、万丈晴光的好天气。加州的阳光毫无遮挡地穿过会议室刚擦过的玻璃幕墙，晒得人后背发烫，楼下甚至还传来园丁修剪草坪的机器嗡鸣声。</p>
+<p>Eduardo 就站在那片刺眼的阳光里，低头看着手里紧紧捏着的那份，把自己的心血抹杀到0.03%的文件，指节发白。加州的太阳太亮了，亮得惨白一片，亮得不近人情，搞得先前那些猜忌和冷战看着跟笑话一样。Eduardo 没有砸任何东西，他只是抬起头，深深地看了缩在办公椅里的 Mark 十几秒钟。</p>
+<p>那眼神里连恨都偏少，硬要下一番总结，就是他看完了，他也没什么可说的。</p>
+<div class="scene-break"></div>
+<p>为什么你不说点什么？为什么我们最后连一场刻骨铭心的争吵都没有，只是静悄悄地，在这难得的万丈晴光下选择了分道扬镳？Mark 当时几乎能听见对方眼底无声的质问。但他就像被一只无形的塑料袋死死套住了头，喉咙发紧，一个字也吐不出来，只能眼睁睁地看着 Eduardo 把文件装进公文包，然后做戏般地，仿佛故意要为这个结尾增添一些戏剧性的部分，走上前把他的 VAIO 给扫到地上，他的力道轻到甚至没有把这台娇贵的机器摔散架。后来送去售后，维修的工程师说只是合页转轴震松了，换个垫片就能用。最后，Eduardo 平静地丢下一句“我会让律师联系你”，然后推门走出了 Mark 的生命。</p>
+<p>人们总是需要一点暴力和声响，来证明某段关系的死亡并非悄无声息。</p>
+<p>但这场告别又真的是悄无声息的，只是寂静凝固成了一把生锈的钝刀，在随后的三年里日复一日地凌迟着他的神经。</p>
+<p>此刻按照公关部的剧本，让演员在镜头前流着眼泪说“我是被资本逼的，我别无选择”，那就等于向全世界宣告，他们当年在柯克兰宿舍里挤在一张铁架床上聊天时确定的未来，不过是一场随时可以为利益让步的弱智小学算术题。他宁可把那场平淡得让人绝望的晴天告别，篡改成一场在暴雨夜里蓄谋已久的血腥谋杀，只要还有一丁点鲜血和恨意的存在，就说明那段关系曾经真实地活过，且未曾真正死去。</p>
+
+<details class="w-script">
+  <summary>
+    <div class="w-page-orig">
+      <div class="w-pg-num">第 47 页 · 公关部核定版</div>
+      <div class="w-slug">内景 · 帕洛阿尔托办公室 · 暴雨夜</div>
+      <p class="w-act">窗外大雨倾盆。替身演员 Andrew（饰 Mark）眼眶通红地追到门口，拉住袖口。</p>
+      <div class="w-char">Mark（替身）</div>
+      <div class="w-paren">（声音颤抖，强忍泪水）</div>
+      <p class="w-dial">“对不起，Wardo，但董事会和投资人逼得太紧了，为了公司活下去，我别无选择。”</p>
+      <div class="w-script-btn">[ 🖍️ 拿过副导演的剧本 · “把眼药水擦干净。” ]</div>
+    </div>
+  </summary>
+  <div class="w-page-rev">
+    <div class="w-pg-num">第 47 页（凌晨 04:30 现场改稿）</div>
+    <div class="w-slug-strike">内景 · 帕洛阿尔托办公室 · 暴雨夜</div>
+    <div class="w-slug-new">实景 · 万丈晴光的加州下午</div>
+    <div class="w-slashed-block">
+      <p class="w-ghost-dial">“对不起，Wardo，但董事会和投资人逼得太紧了，为了公司活下去，我别无选择。”</p>
+      <div class="w-slash-anim"></div>
+      <div class="w-ink-puncture"></div>
+    </div>
+    <p class="w-rev-stage">红笔将整页的挽留与苦衷划得稀烂，纸张被笔尖生生捅破，晕出一大片刺目的红墨水。他转过身，看着目瞪口呆的替身演员 Andrew，眼底泛着熬夜过度的红血丝：“他往外走的时候，你不要追上去，更不要解释什么董事会的压力。你就坐在原来的椅子上，连头都不要抬，对他的背影说——”</p>
+    <div class="w-rewritten">
+      <p>“别忘了把门禁卡留在前台，Mr. Saverin，保安五分钟后会上来清场。”</p>
+    </div>
+  </div>
+</details>
+
+<p>Kara 站在他身后，倒吸了一口凉气：“你疯了吗？！这么拍你会变成一个彻头彻尾的冷血混蛋！”</p>
+<p>“那就让我当那个混蛋！”Mark 把改完的剧本扔在桌上，转身走回黑暗里，叹息一般，他丢下句子：“我昨晚就说了，他哭起来太像个人了，Eduardo 不会信的。别拿你们那种三流肥皂剧的苦衷去侮辱他。一定要有一个结局，让他恨我总比让他觉得无聊要好。”</p>
+<p>你在说自己要成为一个混蛋的时候，你最好真的是。</p>
+<div class="scene-break"></div>
+<p>……但当然，资本从来不会允许任何人拿市盈率去做存在主义实验。</p>
+
+<div class="ost-card">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 05</span>
+    <span class="ost-title">OLD MONEY × CLOSER × PENDULUM</span>
+    <span class="ost-artist">— Lana Del Rey / FKA twigs</span>
+  </div>
+  <div class="ost-cue">▶ 切入：后期外科切除、光纤琉璃花园、全网沉默与新加坡【REPLAY】</div>
+  <audio class="ost-player" controls preload="none">
+    <source src="https://cdn.jsdelivr.net/gh/weitingyunjane-commits/-juzzyjuno@main/OLD%20MONEY%20X%20CLOSER%20X%20PENDULUM.opus" type="audio/ogg; codecs=opus" />
+    当前环境不支持音频播放。
+  </audio>
+</div>
+
+<p>2008 年 1 月，当全套素材被送进后期机房时，Kara 和首席律师 Ted 接管了剪辑台的最终裁决权。在那间不见天日的暗房里，他们花了整整两周时间，盯着监视器，指挥剪辑师操控剪辑软件剪出大版本，将那四百个小时的底片进行了一场干净利落的外科切除手术。</p>
+<p>所有在商业逻辑上显得多余的部分——诸如听证会桌下抠出血的拇指、走廊垃圾桶旁擦拭糖水的狼狈、伯班克摄影棚里关于左手拿热巧克力和暖气片跺脚的漫长指导、以及 Mark 逼迫演员改写成冷血谋杀的那场戏，全部被他们标记为高风险，在达芬奇调色台三颗轨迹球上下左右间灰飞烟灭。</p>
+<p>Kara 在看到那段偷拍的素材时有些迟疑，她是学文学出身的，也受到过不少体制训练，她能用长篇累牍的形容词修饰那段素材。</p>
+<p>比如：绿色的噪点下，诡异却平静的氛围在二十八楼的走廊中弥漫。在命运之风吹来之时，谁又能分辨这是在摄影棚里编造出来的幻觉，抑或是被篡改过的现实。Mark 为何不曾抓住电梯门合拢前的那三秒钟天赐良机？也许十年后的他会感激万分。所有的机会不偏不倚地落在他的面前，他却全部放弃。</p>
+<div class="scene-break"></div>
+<p>但她叹了口气。</p>
+<div class="scene-break"></div>
+<p>最后留下的，只有 Julien 在 Mark 离开片场后，偷偷让替身演员 Andrew 补拍的那个五秒钟的逆光背影。</p>
+<p>画面里，百叶窗外大雨滂沱，画外音叠着 Eduardo 在听证会上那句带着鼻音的质问，而那个穿着灰色连帽衫的假背影站在白板前，肩膀微微颤抖，抬起了手臂，似乎在擦干眼角的泪珠。</p>
+<p>Kara 和 Ted 都满意了，Julien 十分顺从地按下了导出键，将这版只有九十分钟、无菌且催人泪下的成片交给了发行方；与此同时，机箱后头插着的那根黑火线闪了一整宿，把回收站里所有被剪碎的时间轴静默拷贝进他随身带的加密硬盘。</p>
+<div class="scene-break"></div>
+<p>You Can See Everything 年初在圣丹斯首映后，拷贝同步寄到了旧金山原告律所。</p>
+<p>电影节那帮影评人很吃这套，对着那五秒钟的逆光背影写了成版的大词，又聊数字时代浪潮，聊年轻巨头的身不由己，浩浩荡荡一看全在写他们自己的投资成功。而模拟陪审团的风向一周之内全倒向了被告席。</p>
+<div class="scene-break"></div>
+<p>四月中旬，庭外和解协议顺利达成。</p>
+<p>交割那天是一个同样晴朗的下午。Eduardo 没有来帕洛阿尔托，只派代理律师送来了一份签好字的文件。签名还是那个花体弧度，力透纸背，没有多余墨迹。像一道愈合很久的疤，只剩一条白线。</p>
+<p>这当然是应该好好庆祝的事情，尽管结局早在几周前便已然揭晓。</p>
+<p>晚上，高管们在一层开香槟庆祝。</p>
+<p>而 Mark 把自己锁进了三楼的小放映厅。</p>
+<p>他按下投影仪的开机键，光束穿过幽暗的空气，在巨大的银幕上投出那个替身演员擦眼泪的背影。大提琴配乐迂回曲折，整个房间里充满了被精心调配出来的悲伤。</p>
+<p>前两年姐姐跟他说，去拍电影也不错，反正她也是学古典文学的，从高处俯瞰一段段人生，真实的生命太平庸了，永远不会像那块银幕一样闪耀。生活给你的规则原本就是那么简单，全是设定好安全阈值的单选题，你其实不需要再做什么尝试：你可以通宵学习，但不许吸毒；可以研读政治，但不许真的投票；可以肆无忌惮地发生性关系，但不许结婚；你可以去爱上一个被无菌处理过的漂亮赝品，假装享受度过那个难得的夏天，这就是所有体面人做出的选择。</p>
+<p>选择你的生活，选择你的无菌标本，选择你的赝品，选择你的成功。</p>
+<p>此刻 Mark 坐在第一排的沙发里，仰头看着那个顶着自己名字的漂亮赝品，胃里翻江倒海，恶心得想吐。</p>
+<p>四年前，他拿一份合同把那个雪夜里送热巧克力的人稀释成了报表上 0.03% 的灰尘；四年后，他自己造出来的这台利维坦又跑了一遍同样的算法，把当年那点笨拙、害怕和没说出口的话全给蒸馏，兑成一滴老少咸宜的眼药水，拿出去卖钱。</p>
+<p>什么啊……</p>
+<p>什么狗屁的“一切皆可见”的透明时代，在这个连呼吸频率都能被折算成数据的年头，所谓的记忆早就不负责保存过去了。</p>
+<p>它被剪辑，被卖票，被塞进罐头里让所有人围观，最后只留下一个光鲜亮丽的标题，而内里那个最为真切的人，已经被永久地驱逐出了画面，不再被需要。</p>
+<p>假如把伯班克摄影棚里那些昂贵的灯光、眼药水和摔碎的假电脑全部撤掉，这场从最开始就充满错位的闹剧，真正的结局究竟是什么样的？</p>
+<p>他很少做梦，但曾在梦中梦到过一条由无数根光纤铺成的银色小径，尽头是一座没有门的琉璃花园。于是他循着银色的河流走近，却站在花园的矮墙外，看到了 Eduardo 穿着那身旧法兰绒西装的背影在银月的冷光下若隐若现。花园之内有无数条重叠如幻影般的分支路径，织成一张错综复杂的网，将这座花园分割为无数个平行的时间切片，每一条路径都通向不同的结局——他和 Eduardo 的幻象在那些分岔的小径上争吵、和好、决裂、重逢，熙熙攘攘如同置身人海，通向无数个未被选择的未来。</p>
+<p>所以，Mark 没办法给任何人，包括他自己，一个哪怕错漏百出的答案。</p>
+<div class="scene-break"></div>
+<p>那天的狂欢持续到了深夜十一点，Mark 慷慨地签了周围十家高级餐厅和窖藏红酒的账单，而他本人却到庆祝的人群散去都没有出现，最后，整栋大楼只剩下服务器机房低沉的轰鸣。</p>
+<p>Mark 没回家，他从未称呼过那栋新房子为“家”。他在办公室翻翻找找，把修好转轴的旧 VAIO 搬进二楼空荡荡的红木会议室，扯着窗帘绳，把百叶窗全部合上，然后，他坐在桌前，在搜索框里敲下了那个名字。</p>
+<div class="scene-break"></div>
+<p>“Eduardo Saverin。”</p>
+<p>“嗯？”</p>
+<div class="scene-break"></div>
+<p>当角落里收拾器材的 Julien 重新拨开红外夜视档、踩着地毯走近时，Mark 连头都没回，只是轻轻发出了一声代表疑问的气声。在公关部提出方案，让他选择导演的时候，他便早就知道 Julien 是什么货色，这是故意而为之吗？他讨厌被刺探隐私，但他更清楚，自己早就没有什么“隐私”可言。从独处、更衣到在街角喝一杯冷掉的咖啡，他这个人早就被那些高倍率长焦镜头拆解成了明码标价的像素。所以他无所谓了，他甚至需要一个像 Julien 这样没有底线的疯子，来记录这种彻底的溃烂。他当然看得出来 Kara 发回的照片里，主机箱后面那根突兀的，多出来的数据线意味着什么。包括那份所谓的高额保密协议，只有三年有效期，像个保存在罐头里的笑话，三年后，保质期到了，所以罐头会炸开，这卷没演员、没打光、没配乐的底片，按 Julien 的性格，早晚会被他扔到网上。</p>
+<p>他手停在了 F5 刷新键上，在幽绿的噪点里转过脸，盯着那只冷冰冰的镜头。</p>
+<p>在这一帧他们签下支票，在下一帧他们对簿公堂，在最后一帧，某个人从漫长的时差中醒来，在黑暗中抬手寻觅着曾经触手可及的信任。他一无所获。</p>
+<p>本被粉饰成无坚不摧的 CEO 不再有一层坚硬的盔甲，公映版里那个无辜的大学辍学生也猛然间变得面目可憎。这是那卷素材被曝光出来后一定会有的后果，人们总用曝光形容丑闻和八卦，可失控的曝光只会让胶片变成一片死白，再也分不出什么好坏。于是他只是轻声，对着 Julien，还有他预料到的观众，比如三年后无数双试图剖析他的眼睛，扔下了那句话：</p>
+<div class="scene-break"></div>
+<p>“You Can See Everything…… so do I?”</p>
+<div class="scene-break"></div>
+<div class="scene-break"></div>
+<p>2011 年 11 月 4 日，下午四点。</p>
+<p>种子在海盗湾炸开的第十六个小时。</p>
+<p>清晨那场席卷全网的真假分屏对比狂欢，在成千上万的人解开最后一个密码为 19000 的加密分卷、看完了听证会桌下染血的指甲、走廊里喷洒的可乐、伯班克摄影棚里关于左手拿杯子的尴尬指导、以及最后那个绿光里的直勾勾的眼神之后，渐渐陷入了一种诡异的沉默。</p>
+<p>办公室里，原本准备好了尖刻段子的脱口秀编剧停下敲键盘的手；网络世界里，论坛灌水区里刷屏的哈哈大笑消失，取而代之的是一条条标题挂着 Why 的帖子。</p>
+<p>人们欣喜若狂，连夜挂着 P2P 客户端下了几个 T，以为能操着生锈小刀扒出这个年轻富豪皮囊底下的烂肉，再将裹着腥臭黏液的病灶公之于众。结果四百个小时拉到底，才发现又撞进了一间名为 Mark Zuckerberg 的空屋，这里没有什么肉体恐怖片里经常出现的，蠕动着的血肉，甚至非常干净，四面全是镜子。</p>
+<p>Mark Zuckerberg 用他亲手缔造的社交网络，将8 亿个人类灵魂装进透明的玻璃展柜，他何其可憎，竟越过神明，擅自把暗恋、炫耀和背叛标上价格。人类在街角拥抱、在法院对簿公堂，却又很少抬头看那扇敞开的玻璃柜门，只是在互联网的协议里为它取下代号，将其神化为“大数据”与“全知视角”后又将其习以为常，让无数个人的悲欢沦为硬盘里的尘埃。</p>
+<p>然而，当全世界的聚光灯和四百个小时的高清监控母带反过来对准发明者自己，试图将他精准解剖、再把切开的碎块暴晒在正午的烈日下时，这些日夜为他创造价值的用户们却猛然回神。</p>
+<p>你看清了他怎么在合同里算计股份，看清了他在监视器后面咬着冷披萨挑刺，却依然算不明白他在赢光了底牌的深夜里，为什么还要对着一个已经几年没有任何活动的名字一遍遍按 F5。</p>
+<p>人们能理解一个背叛朋友的暴发户，却无法消化一个全知全能的怪胎，坐在百亿皇宫的黑暗里犯蠢。</p>
+<p>他凭什么？</p>
+<p>他究竟是谁？</p>
+<p>这就是所谓的全透明时代，所有被机器抓拍、被公关折现、被网民消遣的东西……说到底全是一缸缸泡在福尔马林里的假标本。</p>
+<p>唯有此刻。</p>
+<p>相似相续的时间之内，每秒二十四帧的静止画面凭借人类视网膜的残像，连缀为虚假的流动，如同无数个生灭的刹那，被强行缝合成一段横亘于过去与未来间的因果。</p>
+<p>拟像从不掩盖真理，倒是真理掩盖没有真理的地方。拟像是真。</p>
+<div class="scene-break"></div>
+<p>十六个时区外。</p>
+<p>新加坡正下着暴雨，这很正常，新加坡没有什么春秋冬，只有旱季与雨季。</p>
+<p>滨海湾顶层公寓的书房里没有开灯。</p>
+<p>黑胡桃木桌上搁着杯放凉的白水，旁边是一份纽约刚发来的 Facebook 明年春季 IPO 尽调报告。</p>
+<p>桌面上显示器亮着，画面定格在那个视频文件的最后一秒。</p>
+<p>在幽绿色的夜视噪点里，三年前，那个只有二十三岁的年轻人正歪着头，死死盯着镜头；而在那人身前旧电脑屏幕上，那个灰色的【Add Friend】按钮悬浮在冷光中。</p>
+<div class="scene-break"></div>
+<p>他坐在黑暗里，一动没动。</p>
+<p>他想，这些年里，他其实很少再去回忆波士顿的冬天，或许那确实是世界上最好的学府，无数人趋之若鹜，但于他而言那只是一个待了五年的地方，仅此而已，不代表什么别的。他也很少再碰那种甜得发腻的热巧克力。人年纪大了之后会受不了甜味的刺激，他也开始写日记了，生怕自己遗忘当下发生的事情，写日记时你要对今日发生的事情做一个诚实的陈述，附加的情感可以虚假，也可以真实，日记不会对你做出评判。他一般，会将日记引向一个积极的方向，恨意和厌恶是需要被训练出来的，是以，也总是要学会妥协并往前走，生理规律是客观存在的，只要不再去碰，伤口终究会结出厚硬的痂。</p>
+<p>而那些曾经以为会纠缠至死的怨怼与不甘，在跨过半个地球的漫长潮汐传递后，大多也只剩下了一道失真的轮廓。他甚至在某一刻以为自己早就把那个人相关的情绪处理干净。正如人们总会在某个寻常的午后，心安理得地遗忘一场差点要了命的高烧。</p>
+<p>只是刚才，看着屏幕里的那个人站在假宿舍里，纠正替身右手拿杯子、在暖气片前跺脚，他左肋底下那块曾犯过胃病的部位，又轻轻抽了一下。</p>
+<p>仅此而已。</p>
+<p>窗外的暴雨渐渐停歇，南洋湿润的晨光刺破云层，在书桌边缘投下一道浅金色的光斑。</p>
+<p>楼下隐约传来了烤面包机弹起的清脆声响，新的一天已经开始。</p>
+<p>他伸出手，握住桌上的无线鼠标。</p>
+<p>最小化满地狼藉的文件夹，点开浏览器，输入烂熟于心的网址，熟悉的蓝白界面在幽暗的晨光中亮起。</p>
+<p>右上角消息栏里正在明明灭灭，他点开之后，里面躺着一条三年前，和解那晚发来的好友申请。</p>
+<p>书房里很安静，只有手腕上秒针走动的细微声响。屏幕上的白色光标轻轻晃了晃，似是犹豫了片刻，最终还是越过漫长的空白，稳稳地停在了那个名字旁边的按钮上方。</p>
+<p>他垂下眼帘，搭在冰冷左键上的食指微微用力，轻轻按了下去。</p>
+<div class="scene-break"></div>
+<p>“咔哒。”</p>
+<div class="scene-break"></div>
+<p class="replay-stamp">【REPLAY】</p>
+<div class="scene-break"></div>
+<p>视频进度条回到原点。绿色噪点里的年轻人重新歪过头，直勾勾地看向他。</p>
+
+</section>
+
+<section id="ch-upshot" class="chapter-block">
+  <div class="anthology-banner">
+    <div class="anth-sub">第二幕 · 2012—2016 · 番外合订本</div>
+    <h2 class="anth-title">AFTERMATH // REPERCUSSIONS</h2>
+  </div>
+  <div class="ch-kicker">档案 01 · 2012 · 门罗帕克</div>
+  <h2 class="ch-title">Kara —《UPSHOT》</h2>
+  <div class="ch-divider"></div>
+
+<div class="ost-card ost-card-cue">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 06</span>
+    <span class="ost-title">The Bolter</span>
+    <span class="ost-artist">— Taylor Swift</span>
+  </div>
+  <div class="ost-cue">▶ 番外 1-1《UPSHOT》：2012 门罗帕克、期权解禁与碎纸机（已定曲目 · 传好音频后填链接即可播）</div>
+</div>
+
+<p>自从上市之后，Facebook 的发展挺不错的，2012 年更是发生了许多能被直接载入公司发展史册的大事。</p>
+<p>Kara 端着一瓶魔爪，倚靠在茶水间旁的复印机上，漫无边际地想。</p>
+<p>比如，Facebook 乔迁新居。</p>
+<p>门罗帕克的新园区以前是昇阳电脑的旧址，交割那会，法务部那帮拿着常春藤文凭的法学精英在起草置地协议时，鬼使神差地漏掉了物业清洁的补充条款。奇妙的是，Mark 不知道出于什么原因没有大发雷霆，只是自然而然的也没有另外批清洁费用，于是玻璃幕墙上还能看见没铲干净的旧 Logo 的胶印，门口的招牌也还用的是原先的那块，简单粗暴地翻了个面，相当滑稽，正面印着大拇指，背面还是那四个 S，相当的行为艺术，颇有 Kara 在大学时选修远东近代史时听到的冷笑话：遥远的大洋彼岸有座叫 Forbidden City 的宫殿，当年改朝换代时把“大明门”的牌匾翻过来写成“大清门”。谁能想到几百年后这位硅谷新贵在省钱和偷懒的哲学上竟能与封建帝王达成某种跨越时空的共识。</p>
+<p>是以，法务部的头头 Ted 对此非常不满，甚至到了深恶痛绝的地步，时常在高管小会上提出抗议，当时经手并购案的几个中层更是引以为耻，宁可每天多走半英里从另外一个地下车库来办公楼，也绝不从正门进办公楼。Mark 没管他们，反而让公关部的人拟了几个“时刻提醒我们铭记自身错误与行业盛衰”之类的全员邮件，美其名曰。</p>
+<p>再比如，搬到新园区之后，Mark 还让人把园中的主干道改名叫 hacker way no1.听着像是某些大一新生在宿舍里赶期末大作业时连灌八罐红牛咖啡因中毒最终晕倒在电脑前时产生的某种中二病幻觉，但凡第二天醒过来敢说出口，都会被室友嘲讽到毕业。或许笑话也有代沟和阶级的，华尔街那帮老登倒是对这种硅谷特色的青春期宣言买账得要命，改完名的公关通稿发出后二级市场股价又涨了几个点，哎，但是土的要死啊。</p>
+<p>复印机吐出最后一张纸，打印任务完成，发出哔哔的提醒声。Kara 如梦初醒，把魔爪放在矮柜上，弯腰从纸篮里捞出温热的新文件，咔咔两声利落磕齐，又嗒嗒踩着四英寸的 Jimmy choo 去了四楼。</p>
+<p>现在是十一月中旬，距离五月份那场声势浩大的 IPO 刚好过去整整六个月，员工持股的六个月锁定期也正式解禁。</p>
+<p>Kara 神游着走进公关部的大办公室，走到碎纸机前，在她计算着她手里全部期权的整体变现净值时，她差点顺手将手中的文件也塞进去碎纸机里。</p>
+<p>哦，不对，等下。</p>
+<p>她突然回神，猛地刹住手，要清理的不是这些新文件。可能是魔爪的咖啡因还没有发作，仍然感觉大脑有些疲累，以至于明明要销毁的文件就在碎纸机旁边，却没有想起来，让她差点就要把下午递给合规部门的新文件直接物理超度。</p>
+<p>Kara 拍拍额头，把新文件放到远离碎纸机的安全距离再之外，俯身抄起了手旁的旧档案袋，又一份一份地拿出来清点。</p>
+<p>对了，刚才算到哪了……</p>
+<p>想起来了，就在五分钟前，她靠在复印机喝魔爪的时候，摩根士丹利的私人银行顾问给她发了一份确认函，告知第一批变现的期权已经打进了她在苏黎世的信托账户，扣完加州政府那笔像抢劫一样的州税，剩下的数字依然足够她在普罗旺斯或是托斯卡纳买下一座巨大的，带葡萄园的庄园，或者城堡，她还没想好，顺便，最重要的是，她下半辈子再也不用看任何和科技沾边的报道。</p>
+<p>飞利浦碎纸机的刀片转得飞快，发出一阵阵安心的闷响，把文件拉成雪花。</p>
+<p>这些大多是 07 到 09 年从帕洛阿尔托旧楼那边顺手搬过来的废纸，搬家公司的临时工和行政部的菜鸟对任何盖着鲜红色“CONFIDENTIAL”印章的文件都抱有某种原始的敬畏，条件反射？没经过任何大脑皮层？反正他们看到那个红色的单词就要绕道走，尽管 Kara 强调过直接把它们扔掉就行，里面的秘密早已大白于天下，保管没有任何的用处——但这袋废纸最终还是横跨了整个圣克拉拉，老老实实地出现在了 Kara 的办公桌旁。</p>
+<p>行吧，于是她只能耸耸肩。跟日益膨胀的大公司官僚主义作斗争无疑是愚蠢的，与其在内部审批系统里填三张表，再走五个审批节点，去申请行政部的统一化浆服务，最后等一个月它们才会被实习生们收到不知道哪儿去，还不如自己站在这喂半小时机器。</p>
+<p>最后一页 A4 纸被吞没，她拎着底边的角抖落了一下牛皮纸袋，最底下掉出来几张早就褪色的热敏纸小票，字迹淡得快要看不清。</p>
+
+<div class="w-upshot-stack">
+  <div class="w-ms-doc">
+    <div class="w-ms-head">摩根士丹利 · 苏黎世私人银行信托确认函</div>
+    <div class="w-ms-body">
+      <p class="w-ms-meta">结算日期：2012 年 11 月 15 日（IPO 180 天锁定期满）<br/>客户：Kara（Facebook 前公关副总裁）</p>
+      <div class="w-ms-line"><span>首批期权变现总额</span><span>$14,850,000.00</span></div>
+      <div class="w-ms-line w-ms-tax"><span>加州州税代扣（抢劫级）</span><span>-$1,975,050.00</span></div>
+      <div class="w-ms-line w-ms-net"><span>已汇入苏黎世信托账户净额</span><span>$12,874,950.00</span></div>
+      <div class="w-stamp-clear">已清算 · 自由身</div>
+      <p class="w-ms-note">备注：足够在南意买下带三百棵橄榄树的石头庄园，再顺手养匹真马。</p>
+    </div>
+  </div>
+
+  <details class="w-shredder">
+    <summary>
+      <div class="w-receipts-pile">
+        <div class="w-rc-mini-row">
+          <div class="w-rc-mini">
+            <b>伯班克家得宝建材超市</b><br/>2007年11月 · 塑料园艺喷水壶 ×2<br/><span class="rc-p">$19.98</span>
+          </div>
+          <div class="w-rc-mini">
+            <b>日落大道药房</b><br/>人工泪液眼药水 ×1<br/><span class="rc-p">$2.49</span>
+          </div>
+        </div>
+        <div class="w-receipt-big">
+          <div class="w-rc-title">索尼官方售后维修单（严密折成四折 · 热敏纸已褪色）</div>
+          <div class="w-rc-grid">
+            <span>维修日期：2005 年夏 · 帕洛阿尔托</span>
+            <span>设备型号：<b>Sony VAIO 笔记本</b></span>
+            <span>维修项目：合页转轴复位及垫片更换</span>
+            <span class="w-rc-cash">工时费：$85.00 · 结账方式：现金</span>
+          </div>
+        </div>
+      </div>
+      <div class="w-blade-bar">
+        <span class="w-blade-led"></span>
+        <span>[ ▽ 叹了口气 · 将三张旧小票塞进飞利浦碎纸机进纸口 ]</span>
+      </div>
+    </summary>
+    <div class="w-shred-out">
+      <div class="w-strips-mask">
+        <p class="w-shred-trace">伯班克家得宝 2007.11 · 塑料园艺喷水壶 ×2 ········ $19.98</p>
+        <p class="w-shred-trace">日落大道药房 · 眼药水 ································ $2.49</p>
+        <p class="w-shred-trace">索尼售后 2005年夏 · VAIO 合页转轴复位（现金） ···· $85.00</p>
+      </div>
+      <div class="w-shred-cap">刀片发出一阵安心的闷响——最后一点旧物证落成鹅毛大雪。</div>
+    </div>
+  </details>
+</div>
+
+<div class="scene-break"></div>
+<p>“铛铛”玻璃门被人敲了两下。</p>
+<div class="scene-break"></div>
+<p>她偏过头看了一眼，是新公关 VP Marco，“请进”，她说。</p>
+<p>实际上 Marco 根本没等 Kara 说完“进”，就端着他那个印着奥巴马竞选头像的马克杯晃了进来。这人是猎头从 DC 顶级的政治公关公司高薪挖来的旋转门官僚，曾经在奥巴马的竞选团队里管过公关媒介，论起资历也是第一任公关 VP Chris 在 DC 的旧相识。他四十出头，作为意大利裔头发还算茂密，用发胶抓得一丝不苟，衬衫的袖口永远被他妻子用熨斗熨得像能割人喉咙的刀片，这位意大利裔美国人对自己的婚姻质量非常满意，甚至到了抱有极高道德优越感的程度，在他用一种惊人的意大利式油嘴滑舌迅速融入团队之后，每天最大的业余爱好就是闲暇之余，在茶水间向单身下属炫耀自己和妻子的相处技巧。</p>
+<p>“这台机器太寒颤了，吞吐量不行，你该叫行政部的直接拉去化浆。”Marco 用脚尖把玻璃门推到限位器上，顺势靠在门框旁，下巴朝着她手里的旧文件夹扬了扬，“全是老古董？”</p>
+<p>“帕洛阿尔托攒下来的垃圾。”Kara 把索尼的那张维修收据也塞了进去，“已经做完数字化，也过了保密期限。至于行政部……算了吧，他们搞出来的流程比国会山还繁琐，懒得为了这点东西交工单了。”</p>
+<p>Marco 哈哈大笑，露出一口刚做完冷光美白的大白牙笑呵呵的安慰她：“你是没真见过华盛顿的那些文书地狱，不过算了，我也刚脱离苦海，还是不跟你比惨了。”</p>
+<p>Kara 不置可否地挑了挑眉问：“真像 Netflix 还没播的那部纸牌屋里一样？”</p>
+<p>Marco 做了个极其滑稽的耸肩动作，用力抿了抿嘴，用眼神传达了一个标准的 DC 式暗示：只会比你想得更糟心。</p>
+<p>“不过说真的——”，Kara 听着 Marco 说话，不自觉视线往下移了半寸，表情难得出现了一丝裂痕——她难以置信地，眼睁睁地看着 Marco 像变魔术一样从他那条剪裁合体的西装裤口袋里掏出一台 iPad，Marco 显然误读了她的震惊，以为她在惊讶这台新设备：“新出的 IPad Mini，我老婆托人找了黄牛加价才给我买到，酷吧。”</p>
+<p>“不，”Kara 诚实地摇了摇头，“我只是在好奇你们男装的裤子口袋里是不是异次元空间。”</p>
+<p>Marco 又笑：“哎呀！算了，先说正事再聊我的裤子口袋。”他把 ipad 往桌上一搁，屏幕上停着一篇刚发出来的商学院案例研报。“我昨天去沃顿给那帮 MBA 做客座分享，他们还在聊你们去年的神来之笔。”他喝了口马克杯里的可乐，语气里带着点同行对同行的由衷钦佩，“就是海盗湾的那个种子，YOU_CAN_SEE_SHIT。”</p>
+<p>碎纸机的刀片空转了两秒，发出了警报声。</p>
+<p>Kara 的动作顿了一下，她继续看 iPad 上的 PPT，没抬头，只出声问他：“这有什么好聊的？”</p>
+<p>“怎么没得聊？现在整个硅谷公关圈都把那次泄密当成 IPO 前的危机免疫教科书了！”Marco 语气夸张，又在 iPad 上伸手划了两下，“赶在 ipo 前半年，借当年那个流氓导演的手，直接把 400 小时的废片扔上公网。表面上来看是保密协议到期的恶性事故，实际上直接主动把 Saverin 那场官司残留的道德瑕疵全部脱敏引爆。尤其是最后的那个加密分卷——你们还把密码设置成 19000，点开来是 Mark 一个人在那刷前合伙人的主页。老天啊，Kara，沃顿的传播学教授都给它取了个学名，先用前面替身演员的穿帮把公众逗笑，再用最后那个镜头把所有人的预期全部干碎，股民一下子就觉得，这小子虽然在合同上心狠手辣，但底子还是个重情重义的怪胎。Kara，你还说你不知道？”</p>
+<p>意大利人又啧啧怪叫两声，往前凑了半步，压低声音跟间谍接头一样问她：“老实交代，当年在帕洛阿尔托，你们到底是提前多久跟那个 Julien 排练好这出苦肉计的？连水平仪歪了都被你们算进去了？”</p>
+<p>Kara 沉默，办公室里只有碎纸机的嗡嗡声，她低头看着手里拿着的牛皮纸袋，上面用黑色的马克笔标着：“2008”，她又叹了口气，脑子里闪过 2011 年 11 月 4 号那天早上的场景。</p>
+<p>Marco 这种空降兵显然还没和 Ted 那帮老臣熟络起来，自然也没机会领教到老头每周都要念叨的公关优化策略的 PTSD，逼着他们出方案。如果这位前 DC 政客在场，就会知道那天早上其实压根没有什么他幻想的胸有成竹危机免疫，甚至能说的上是史诗级的兵荒马乱。</p>
+<p>那天早上七点整，Ted 就拎着公文包像个炮弹似的撞开了帕洛阿尔托办公楼的大门，冲进了 Mark 的办公室，考虑到老头从家里开过来要开一个半小时，鬼知道他那天早上在 101 公路上超速了多少次，他的脸白得像是刚从停尸房里爬出来，全是冷汗，手里攥着他出门前刚远程指挥 Kara 打完的三十多页连订书钉都钉歪的紧急禁令的申请书，嗯，凌晨五点在车载电话里咆哮出来的，Kara 当时踩着高跟鞋一路小跑跟在他身后，听着老头粗重地喘息声，看着他那架势，Kara 觉得 Ted 一定做好了冲进办公室之后指着鼻子骂娘的准备，无论这个人是不是他的老板，但是。</p>
+<p>很显然，那天早上所有试图挽救公司声誉的正常人都失败了。</p>
+<p>Ted 更是痛苦到极点地问 Kara：“这是工伤是不是！”Kara 看着老头，没接话，废话，想想你自己是干什么的。</p>
+<p>那位不可一世的怪胎主角从凌晨四点时就把自己反锁在办公室里整整十四个小时。到了上午十点，面临高盛质询的 CFO David 急得几乎要心脏病发作，甚至异想天开去隔壁军方的硬件实验室借无人机从窗口进攻，试图从外墙窗户飞进去看看里面的人是不是已经吞枪自尽了，结果飞上去一看，这怪胎还破天荒地把百叶帘也拉上了，任高管团队把门板敲得震天响也死活不开，中午十二点，他们在门口等到快要集体心梗时，才收到一条内部通讯软件上 Mark 发给法务部的信息：不许发律师函，不许删帖，谁敢动那个种子谁就立刻滚蛋。</p>
+<p>这无异于公关自杀。</p>
+<p>在过去的三百六十五天里，那个种子在 Kara 的职业字典里其实一直只有两个明确的定义：失控和自虐，她唯独没有在这一年间给过它一个公关策略的名头，这太自欺欺人了。</p>
+<p>于是，在听到 Marco 的疑问和那套融合了博弈论与大众传播学的精妙解读之后，她几乎是不可置信的，又觉得好笑。</p>
+<p>但是，好吧。</p>
+<p>或许人类就是这样一种热爱逻辑闭环的生物，就像是 Mark 所说的那样，他们接受不了一个身价几百亿的人会在赢光所有筹码的夜晚里犯蠢，为了维系自身对这个世界运转逻辑的安全感，于是无论是沃顿的教授还是华尔街的分析师都全自动替他全方位挽尊，编造出一套深不可测的阳谋，毕竟只有这样，那帮手里捏着 Facebook 股票的基金经理才能让自己在夜里睡得更踏实一点。</p>
+<p>大概 Mark 把自己鲜血淋漓的心脏生剥出来，啪嗒一下扔到记者的桌子上，都会被粉饰成一场伟大的为了人类的献祭。</p>
+<p>Kara 憋住了笑，只面不改色地扯了下嘴角：“也没提前多久，”她的手轻微地颤抖，把档案袋也塞进了进纸口，“主要是老板配合得好，你知道的，方法派演员。”</p>
+<p>锋利的锯齿暗中咬合，最后一点跟那个绵延了五年的晴天还算扯得上关系的物证，被慢条斯理地切成另一场鹅毛大雪，掉进了黑色的塑料桶里。</p>
+<p>“我就知道。”Marco 怪叫着心满意足地拍了下大腿，又喝了一口可乐，“放心去度假吧，这边有我呢。对了，明年一季度的公关预算我砍了独立外包这一块，以后所有的高管出镜都用我们内部的摄制组，用绿幕抠像，剧本也走合规流程，我们新班底都签了 NDA，省得再出什么幺蛾子。”</p>
+<p>“挺好的，”Kara 拍了拍手上不存在的灰，弯下腰，干脆利落地拔掉碎纸机的电源线：“绿幕还是挺安全的，祝你工作顺利。”</p>
+<p>她看着 Marco，冲着这位长她十二岁的继任者笑了笑。</p>
+<p>我要去度这几年积攒下来的带薪长假了。</p>
+<p>再也不见，硅谷。</p>
+<p>她只是想。</p>
+<div class="scene-break"></div>
+
+</section>
+
+<section id="ch-legacy" class="chapter-block">
+  <div class="ch-kicker">档案 02 · 2014 · SHARD_0000</div>
+  <h2 class="ch-title">实习生 —《legacy》</h2>
+  <div class="ch-divider"></div>
+
+<div class="ost-card ost-card-cue">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 07</span>
+    <span class="ost-title">Look Back (十周年原声)</span>
+    <span class="ost-artist">— Facebook</span>
+  </div>
+  <div class="ost-cue">▶ 番外 1-2《legacy》：电子玛德琳蛋糕 vs 64 字节死锁（已定曲目 · 传好音频后填链接即可播）</div>
+</div>
+
+<p>2014 年 2 月。</p>
+<p>这注定不是一个普通的年份，无论是突然爆发的神秘非洲病毒，盛大的绝唱冬奥会，中东所谓的新春天抑或是东亚一艘满载学生的沉船，时间都在不言自明地昭告自己的特殊。这是伟大的一年，这是征兆一个时代终结的元年，只是在这时尚且无人知晓。</p>
+<p>但这些宏大叙事都和 Ian 与 Evan 没有半毛钱关系，至少目前如此。</p>
+<p>他们只是两个刚从斯坦福来实习的本科生，廉价且好用，当然 Facebook 给他们开出的薪资并不算廉价，可相比起他们现在要做的 dirty work，他俩只想回炉重造一番然后去念文学院，虽然找不到工作，但毕业后只要向别人声称自己是个作家——那么大多数时候都只会被礼节性地赞叹一句：真是有才，或者会被想要介绍自己女儿的妈妈们划为流氓，不再录用。</p>
+<div class="scene-break"></div>
+<p>今天还是在做 dirty work。</p>
+<p>凌晨两点半二十号楼的中央空调把整个办公室推进了冰库，他俩肩挨着肩，缩在两台显示器后面，脚边堆着四五个捏扁的红牛空罐。这俩小孩都是 92 年生的，2004 年 thefacebook 在柯克兰宿舍上线的时候，他俩还在加州的公立小学背 12 乘法口诀表。对这家公司早期历史的了解全部来源于各种硅谷的毒瘤媒体报道。</p>
+<p>本周也是 Facebook 成立十周年的庆典周。</p>
+<p>白天的时候，整个新园区到处都飘着印蓝色大拇指的氢气球。公关部新上任的那位意大利佬搞了个声势浩大的全网营销，叫“look back”——系统会用算法，给全球的十二亿用户自动渲染一段一分钟的温情短片，配着他们喊钢琴家录的纯器乐曲子，把人们十年前的傻气自拍和认识的第一个好友拼在一起。</p>
+<p>全美的中产阶级翘首以盼，在动态消息里感动得一塌糊涂，连华尔街日报都无需 pr 经费，全自动夸赞这是“数字时代的玛德琳蛋糕”，再配合上公关部声势浩大花出去的经费，顺手又把公司股价往上推了三个百分点。</p>
+<p>至于这只温情脉脉，岁月静好的玛德琳蛋糕在底层需要消耗多少算力，那就是凌晨两点半还坐在办公室里的倒霉蛋该头疼的事情了。</p>
+<p>为了给今天白天那场十亿人规模（至少那位意大利人是这么发的通稿）的集体怀旧腾出内存开销，两个实习生今晚领到了一项枯燥，毫无技术含量，但相当符合他们实习生身份的活儿：把早年遗留下来的陈旧好友关系表，全量迁移到公司新开发的分布式数据库里，顺便跑一个清洗脚本，把所有创建时间早于 2009 年、状态却一直卡在 pending 的僵尸申请集体火化。</p>
+<p>毕竟按照带他俩的 Senior 给他们展示的产品经理需求文档里那句不太好听的话来说：一段超过五年都没有得到任何回应的社交试探，在统计学和社会学上都已经失去了任何占着高速缓存的价值。</p>
+<p>好吧。Ian 上线看了眼高中时给前任 crush 发的那条申请，十分屈辱的认领了这确实没任何价值的武断判断。</p>
+<div class="scene-break"></div>
+<p>“跑完了 92%。”Evan 打了个哈欠，盯着终端窗口里像尼亚加拉瀑布一般滚过的日志，“清出来了四千三百五十五万三千零一条死数据，真不知道零七零八年那帮老登是怎么想的，发了申请对面几年不通过，自己居然也不撤回，就这么在服务器里挂着占索引。”</p>
+<p>“你不会在文档里把这个数据全写上去吧？”Ian 撇头看了一眼 Evan 的屏幕，见他真的要写，赶紧拦他：“人家产品经理不清楚我们几斤几两吗？别自讨没趣。”</p>
+<p>Evan 又从善如流地把那行准确到个位数的数据给删了，Ian 看着他，只想叹口气，凭Facebook 现在的官僚主义作风，Evan 这心眼注定不会得到唯一的那个转正名额。</p>
+<p>但他没打算和 Evan 坦诚相对，严格来说他们也算是竞争对手，于是他做完这一件好事之后，只是耸耸肩：“那会儿移动端还没普及，估计发完第二天自己就忘了，或者干脆就是一厢情愿的赛博暗恋呗。”他咬着棒棒糖，手指在机械键盘上敲得啪啪响，“盯着点进度条啊，马上要进 Shard_0000 的 Genesis Block 了，越老的表结构越烂，小心出什么幺蛾子。”</p>
+<p>话音刚落，终端窗口言出法随炸开了一串突兀的红字，进度条在 Shard_0000_Genesis 的位置猛地卡死，gui 发出了一声短促的报错音。</p>
+<p>“什么鬼啊？”Evan 的眼睛凑上去，拉过鼠标把报错日志往上翻了十几行，“权限拒绝？我挂的是最高级别的自动化迁移的 token，怎么可能删不掉一条 pending。”</p>
+<p>他调出那条把脚本卡死的记录。</p>
+<p>表头很干净，甚至连附加验证信息的字段都是空的，Evan 又看了眼，翻了下 Senior 给的文档确认了下，这是 2008 年初内测版本改出来的表结构。</p>
+
+<div class="gui-win">
+  <div class="gui-titlebar">
+    <span class="w-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></span>
+    <span class="gui-wtitle">数据库全量迁移工具 v2.4 — Shard_0000_Genesis</span>
+    <span class="gui-wbadge gui-badge-err">已中断</span>
+  </div>
+  <div class="gui-toolbar">
+    <div class="gui-prog-track"><div class="gui-prog-fill"></div></div>
+    <div class="gui-prog-meta">
+      <span>已清洗僵尸申请：43,553,001 条</span>
+      <span class="gui-err-txt">进度 92.4% · 遇到内核写保护</span>
+    </div>
+  </div>
+  <div class="gui-alert-dialog">
+    <div class="gui-alert-icon">⛔</div>
+    <div class="gui-alert-body">
+      <b>无法删除目标记录：权限拒绝 (EACCES)</b>
+      <div>尝试在 <code>Shard_0000_Genesis</code> 执行 <code>edge_delete</code> 时被底层死锁强行拦截。</div>
+    </div>
+  </div>
+  <div class="gui-table-wrap">
+    <div class="gui-tbl-head">
+      <span>发起方 UID</span><span>接收方 UID</span><span>当前状态</span><span>创建时间</span><span>最后阅读</span>
+    </div>
+    <div class="gui-tbl-row gui-row-muted">
+      <span>10482</span><span>88219</span><span>已清理</span><span>2008-03-11</span><span>—</span>
+    </div>
+    <div class="gui-tbl-row gui-row-locked">
+      <span>🔒 4</span><span>7（前端剥离）</span><span class="gui-pill-pend">PENDING</span><span>2008-04-16 23:14:09</span><span class="gui-hl-blue">2011-11-04 16:02:11</span>
+    </div>
+    <div class="gui-tbl-row gui-row-muted">
+      <span>19301</span><span>44012</span><span>等待队列</span><span>2008-05-02</span><span>—</span>
+    </div>
+  </div>
+  <div class="gui-heat-strip">
+    <div class="gui-heat-lbl">💓 64 字节缓存热度监控（每 15 天内网最高权限空包续命 · 六年从未跌入冷备份）</div>
+    <div class="w-pulse-track">
+      <i class="p-hi"></i><i class="p-md"></i><i class="p-lo"></i><i class="p-hi"></i><i class="p-md"></i><i class="p-lo"></i><i class="p-hi"></i><i class="p-md"></i><i class="p-lo"></i><i class="p-hi"></i><i class="p-md"></i><i class="p-lo"></i><i class="p-hi"></i>
+    </div>
+  </div>
+</div>
+
+<p>“……uid4？”Ian 也凑过去看他屏幕，“huh…这不是老板的号吗？7 是谁？测试账号？”</p>
+<p>“没写名字啊，前端资料页的索引被剥离了。”Evan 往人体工学椅里靠了靠，整个人缩在他那件斯坦福校徽的卫衣里面，觉得有点古怪，皱着眉仰望天花板：“但不是死号，你看，这条申请是 08 年四月发出去的，对面一直没有动静，结果到了 2011 年 11 月 4 号那天，那个 uid7 突然从新加坡的节点登陆了一次，点开了消息栏。”</p>
+<p>“看了一眼？然后呢？”</p>
+<p>“没然后了啊，你不是看到了吗，pending。”</p>
+<p>“weird，weird，weird。”Ian 挑起了一边的眉毛，接过Evan的鼠标，上手调出来存储引擎的底层包装代码，顺着报错一行行往下查，最后在一段用极其古老的 c++和 php 混写的底层拦截函数里找到了病根。</p>
+<p>那段代码写得，只能评价为非常野蛮，一行注释都没有，压根不符合 Facebook 后面定下的任何一条工程规范。它的逻辑简单粗暴到了极点：只要检测到针对 sender_uid = 4 且 target_uid = 7 这条边的 DELETE、OVERWRITE 或 TTL_EXPIRE 指令，系统就会直接在内核层抛出一道 deadlock，强制中断当前进程。</p>
+<p>更为 creepy 的是，旁边的状态监控栏显示，这条占用了 64 字节的记录虽然在六年之中始终悬在半空，但它的缓存热度居然不是 0——什么鬼啊，每隔十天半个月，就会有一个来自内网最高权限终端的空数据包轻轻碰它一下，却什么都不做，只是把它的存活时间戳往前拨动一下，防止它掉进冷备份里面。</p>
+<p>Ian 顺手敲了一行 git blame，想要看看是哪个脑残前辈留下来的屎山代码。</p>
+<p>屏幕上跳出了一行提交记录。</p>
+
+<div class="gui-win gui-win-code">
+  <div class="gui-titlebar">
+    <span class="w-dots"><i class="d-r"></i><i class="d-y"></i><i class="d-g"></i></span>
+    <span class="gui-wtitle">源码追溯 (git blame) — edge_interceptor.cpp</span>
+    <span class="gui-wbadge">2008 遗留代码</span>
+  </div>
+  <div class="gui-code-body">
+    <div class="gui-code-line"><span class="ln">404</span><span class="bl-meta">8f92a1c · <b>mzuck</b> · 2008-04-17 04:12</span><span class="bl-src">if (sender == 4 &amp;&amp; target == 7) &#123;</span></div>
+    <div class="gui-code-line gui-code-hi"><span class="ln">405</span><span class="bl-meta">提交说明：<b>fix edge case</b></span><span class="bl-src">  throw KERNEL_DEADLOCK; // 无注释</span></div>
+    <div class="gui-code-line"><span class="ln">406</span><span class="bl-meta"></span><span class="bl-src">&#125;</span></div>
+  </div>
+</div>
+
+<p>Ian 看到蹦出来的五个字母，紧急收回前言，但他是有尊严的，只打算收回脑残这两个字。</p>
+<p>两个二十二岁的年轻人对着屏幕上的 author 和 fix edge case 面面相觑。</p>
+<p>他们还是太年轻，也没有在八卦网站上逛过，更没经历过帕洛阿尔托租那栋小房子的年代，于是顺理成章地，在他们眼里，这只是阻碍他们在凌晨三点前回家打游戏的脏数据。</p>
+<p>今晚双倍经验还没肝完呢……</p>
+<div class="scene-break"></div>
+<p>“八成是早年做压力测试留下的死桩，后面忘了拆了吧。”Evan 揉了揉发酸的眼睛，截了个图，塞进了 Phabricator 里，建了个最低优先级的 sev5 的工单，顺手抄送给了核心架构组的夜间 on-call 频道：【迁移阻塞】Shard_0000 存在一条 2008 年硬编码写保护的僵尸边（UID 4 -&gt; 7），申请临时剥离只读锁以完成全量清洗。</p>
+<p>发完工单，他蹦跶起身，拿起手机伸了个懒腰：“走，去码头整点薯条，等值班的批了我们再重跑。”</p>
+<p>两个人去茶水间转悠了一圈，搜刮了一遍冰箱里的速食，坐着聊天。</p>
+<p>Ian 刷着新买的 iPhone5s，龇牙咧嘴地嚼墨西哥卷饼，问 Evan：“你实习结束了打算去哪？”</p>
+<p>Evan 在啃士力架，闻言露出一嘴黑色的牙：“Clara，就我之前跟你说的那个我正在追的女生，她说明年要去西非做国际护士，我看看能不能争取到 offer 吧，反正 senior 说还有名额，争取得到我就继续和你加班，给她打钱，争取不到就和她一起去。”</p>
+<p>Ian 笑他：“你还挺有道德。”</p>
+<p>Evan 坦然承认：“我确实不适合留在 Facebook。”</p>
+<p>Ian 有些惊讶，眼睛从手机屏幕上抬起来，问他：“为什么？”</p>
+<p>Evan 耸耸肩：“大公司的官僚主义……你认识我的时候，我已经从社会学转来 cs 了，本身就是想多赚点钱去继续做田野，现在技术学会了，自己接单也够支撑我的梦想了。”</p>
+<p>他又笑了笑：“而且，看到世界上那么多的人因为资本主义和美国在受苦，我有些于心不安。”</p>
+<p>Ian 语塞，半晌，只憋出来一句：“祝你好运，永远不死，哥们。”</p>
+<p>Evan 又在那啃士力架，整个人像个花栗鼠：“谢了，没死之前我一定每天喊你打战地。”</p>
+<p>他俩吃完东西，捞了瓶红牛，又优哉游哉地晃回了噩梦中心。</p>
+<p>Evan 看了眼屏幕，发现弹出来条系统通知，在他们发出去之后的第五分钟就返回来了。</p>
+<p>那个工单没有被转交给任何值班的工程师，而是直接被一个没有挂部门头衔的根账户给关掉。</p>
+
+<div class="gui-win gui-phab">
+  <div class="gui-titlebar gui-bar-blue">
+    <span class="gui-wtitle" style="color:#fff;">Phabricator 内部工单系统 · 任务 #T40719000</span>
+    <span class="gui-sev-tag">最低优先级 SEV-5</span>
+  </div>
+  <div class="gui-phab-body">
+    <div class="gui-phab-title">【迁移阻塞】Shard_0000 存在 2008 年硬编码只读锁僵尸边（UID 4 → 7）</div>
+    <div class="gui-phab-meta">提交人：Evan（实习生） · 抄送：核心架构组夜间 On-Call · 附件：报错截图.png</div>
+    <details class="gui-submit">
+      <summary>[ 📨 刷新工单状态（提交后第 5 分钟） ]</summary>
+      <div class="gui-toast">
+        <div class="gui-toast-head">🔔 系统通知 · 工单已被根账户 (root) 直接关闭</div>
+        <div class="gui-toast-kv">
+          <span>状态：<b class="gui-err-txt">WontFix（不予修复）</b></span>
+          <span>备注：<i>无 (None.)</i></span>
+        </div>
+        <div class="gui-hotfix-bar">
+          已自动热更新权限表：为 64 字节记录划出永久豁免扇区<br/>
+          <code>if (edge_id == 4_7) continue;</code>
+        </div>
+        <div class="gui-done-track"><div class="gui-done-fill"></div></div>
+        <div class="gui-done-txt">迁移脚本恢复运行：93% → 96% → 100%（已完成）</div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<p>紧接着，他看到他们的迁移脚本权限表被热更新了一行配置：系统自动为那条 64 字节的记录单独划了一块永久豁免的扇区。</p>
+<p>Ian 凑过来看，看完又不知道该说什么。</p>
+<p>“行吧……大佬说不修就不修。”Evan 做了决定，挑了挑半边眉毛，喝了口红牛，在迁移脚本里加了一行 if (edge_id == 4_7) continue;直接绕过那块扇区。</p>
+<p>enter 敲下，被人为设计成代表希望的绿色进度条重新欢快地跑了起来：93%，94%，95%……</p>
+<div class="scene-break"></div>
+<p>早上六点，全网五千多万条求而不得的陈年旧账被清洗得一干二净，悉数归于虚无。</p>
+<p>然后，将会是一次盛大的回顾。</p>
+<p>这是一切充满可悲希望的旧秩序崩溃之前的一个普通黎明，天亮之后，十二亿人将在动态消息里领到属于自己的电子玛德琳蛋糕。算法会温柔地告诉全世界：看啊！过去的十年何其美好，你所爱的人都在你的好友列表里！学会感恩，学会往前走。</p>
+<p>他们会在早高峰的地铁和早餐餐桌上点开系统自动生成的《look back》，在那首和缓的钢琴曲里，人们会看到自己十年前像素低劣的傻气自拍，看到第一条动态，看到被算法精挑细选出来的、体面而圆满的友谊。</p>
+<p>多么完美的幻觉，是时候热泪盈眶了！</p>
+<p>毕竟对于大多数人而言，遗忘是毫无温度的算法下唯一的怜悯，也是活下去的刚需。</p>
+<p>天快亮的时候，这两个实习生关掉了终端，收拾背包准备回宿舍补觉。到了夏天，Evan 大概真的会拿不着 return offer，他倒是不在意，背着那包田野笔记买张经济舱机票飞往那个正在爆发神秘病毒的西非大陆也行，而 Ian 会留下来，用自己在实习生时期就明晰的，在周报里隐藏精确到个位数数据的本领，把高中那条屈辱的 pending 彻底抛之脑后，一步步变成他今天吐槽的那种硅谷官僚，这挺正常的，硅谷哪有什么新鲜事和变革，留在硅谷的人向来如此，这里只有性开放和性压抑，没有中间态。</p>
+<p>所有人，都将顺着 2014 的滚滚洪流被冲向各自的命运，有人老去，有人走散，有人在春日的海面上沉没，有人在沙漠中失去自己的头颅，有人坐上一班红眼航班然后杳无音讯，三百台还在同步 Facebook 的手机坠毁在开满黄色花朵的花田，这都是他们的命运，不可避免，不可挽回，不可侥幸。无论是怎样沉重的生离死别，十二万亿年后，所有的丝线又将重现。</p>
+<p>而在这里，大概，可以被称得上永恒的……唯独，只有那条 pending。</p>
+<p>它可能会一直被触碰，直到 Facebook 也轰然倒塌。</p>
+<div class="scene-break"></div>
+<p>但我不知道，我也不想知道，Evan 想着，伸手揽住 Ian 的肩膀，迎着早晨七点刺眼到要把人融化的鎏金朝阳，两人默契地，有气无力地一句接着一句，唱埃米纳姆和蕾哈娜那首放遍大街小巷的 The Monster，硬生生把 rap 唱成了缺氧版的咏叹调。</p>
+<p>旁边有早到的陌生同事怪异地看了他们俩一眼，Ian 注意到他的目光，偏过头看了一眼走调走得理直气壮的好兄弟，他突然间想起了几个小时前 Evan 那番老土又赤诚的愤世嫉俗。Ian 粗略地审视了一下自己，明明已经在各种论坛拿到了面经，也私信了一堆领英上的学长学姐 coffee chat，学到了一套十足体面完善的大厂虚伪说辞，他知道这帮人在背后怎么调侃 Facebook 和所有硅谷叫得上名字的公司，但他想到自己铁了心想要的那份 return offer，却猛然间有些惴惴不安于自己的无耻，他是不是应该至少劝一劝 Evan？可人生好像就是这样的，有太多的不确定，让人往余后的几十年看一眼就会焦虑发作……好吧，唯一能确定的一件事是，我们现在还活着，而且大概率不会马上死掉，那么，那么……</p>
+<div class="scene-break"></div>
+<p>we&#x27;ll see。</p>
+<p>see you next decade。</p>
+<div class="scene-break"></div>
+
+</section>
+
+<section id="ch-ramifications" class="chapter-block">
+  <div class="ch-kicker">档案 03 · 2016 · 南加大地下放映室</div>
+  <h2 class="ch-title">Julien —《ramifications》</h2>
+  <div class="ch-divider"></div>
+
+<div class="ost-card ost-card-cue">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 08</span>
+    <span class="ost-title">REALiTi</span>
+    <span class="ost-artist">— Grimes</span>
+  </div>
+  <div class="ost-cue">▶ 番外 1-3《ramifications》：2016 南加大放映室无限 Loop（已定曲目 · 传好音频后填链接即可播）</div>
+</div>
+
+<div class="scene-break"></div>
+<p>十月的洛杉矶不太冷，或许是圣安娜的热浪仍在作祟，下午三点的地表温度直直逼近九十华氏度。</p>
+<p>太阳烤得树影摇摇晃晃，一个穿着校徽卫衣的年轻人熄灭了手中的丁香烟，对着旁边没说话的朋友扬扬下巴：“走吧。”他们肩并肩踏着回旋的楼梯，走下了南加大的地下放映室。</p>
+<p>走在后面的那个抖了抖肩膀：“真冷。”</p>
+<p>前面的那个回过头笑他：“你以后赶后期不还得泡几个月？”</p>
+<p>他们嬉笑着推开了防火门，偌大的阶梯教室在眼前缓缓展开。</p>
+<p>这是一座舞台，男男女女统称演员，这是幕后的操控者，人生海海皆是诡计，这是研究生院的《后真相纪录片与数字拟像》专题研讨课。</p>
+<p>时年五十四的鬼才大导演 Julien Bernard 靠在讲台侧面，身上套着一件洗的发白的亚麻夹克，耳朵边夹着一支散发着香味的印尼丁香烟。整个人身上还有股咖啡豆的香味，听说他的伴侣开咖啡店的，Julien 曾在几年前的一次专访说起过这件事：两人在威尼斯海滩是邻居，因为有段时间伴侣家总半夜 party，他不胜其扰去敲门，却对伴侣一见钟情。</p>
+<p>总而言之，这些不过都是些风流八卦，Julien 也不想来这里给这帮小孩讲课，再说了，他压根不是科班出身，给人家传输什么教科书经验？还不如把自己的脑细胞给移植出去，让所有人都饱受一下大脑损伤的多动症才好。不幸的是，为了填补国税局前两年跨越半个地球追缴的一笔陈年欠税，这位昔日的银熊奖得主也不得不向资本主义低头，开始接各种 Q&amp;A 和各大名校客座讲座的散活，时薪相当不错，堪比比弗利山庄的心理医生。</p>
+<p>头顶的科视 4K 投影仪正在发出低沉的散热嗡鸣，Julien 上前调整了一下误差，拿起话筒拍了拍，“开始上课吧。”</p>
+<p>巨大的银幕上，正定格着那段在当代影史教材里被无数符号学教授翻来覆去嚼烂的画面：FINAL_TAPE_DO_NOT_ARCHIVE.mov 的第 4 分 12 秒处。</p>
+<p>他抬头往上看，阶梯教室里零零散散坐着三十多个九零后研究生，黑暗中亮着一排排发白光的 Ipad Pro，不知道的话还真以为自己进了什么未来式的电子墓园。</p>
+<p>对于这帮出生在互联网完备时代的二十岁年轻人来说，2007 年的硅谷股权官司，还有 2011 年那场引爆全网的海盗湾磁力种子，早就不是什么惊心动魄的商业丑闻或者见不得光的私人恩怨了。在经过学术体制的消毒和塑封之后，那些违约金啊，深夜的崩溃啊，如今只能算是一道占期末总评 30%的视听语言分析题，再无其他。</p>
+<p>Julien 稍微介绍了一下自己和片子，这就是他全部的教学大纲，正当他准备开始胡侃赚这帮富家子弟的学费时，第三排一个带着圆框眼镜的男生看了看自己的 IPad，举起了手：“Bernard 先生，关于最后这三十秒的镜头调度，我们导师在上周的研讨课上专门逐帧拉过片。当被摄主体往前倾身、对着镜头说出‘如果把你现在拍的这段放出去呢’的时候，您手里那台索尼手持 DV 的自动对焦马达连续拉了两次风箱，您的音轨里甚至录进去了非常明显的机械咔哒声。焦点先是失焦，停顿了大概半秒，才锁定在他的巩膜上——请问，这种从失焦到合焦的机械滞后感，是您为了隐喻硅谷科技精英在资本的异化下的自我认知撕裂，故意关掉了手动对焦做出来的，”他又低头看了看 IPad，才接着说：“……布希，布莱希特式效果吗？”</p>
+<p>Julien 听着他冗长的问题，端起一次性纸杯，喝了一口白水，随后面无表情地看着台下那双闪烁着学术求知欲的眼睛。</p>
+<p>你问到我了，他想，首先，布莱希特式效果是啥意思来着……哦对，Distancing，他想起来了。</p>
+<p>他其实真的，很想诚实地告诉这个满脑子都是《电影手册》和法国新浪潮理论的小孩：这只是因为那天夜里帕洛阿尔托的会议室里过了十二点，园区的午夜把走廊照明和冷气全拉闸了而已。索尼那台家用级手持 DV 的小底传感器一进暗光环境就只剩下满屏幕让人起鸡皮疙瘩的绿色噪点，对比度对焦跟瞎子没啥两样，拍到什么纯粹是一种玄学，也不是没有其他人出去玩时拍到更模糊不清的东西误以为是鬼魂的乌龙事件。更何况那天他已经在楼下喝的有点晕乎了，嗓子眼干的冒烟，膀胱涨的要原地爆炸，把机器从那个小脚架上拧下来之后，他根本懒得腾出手去拨那个该死的微型对焦环。</p>
+<p>他拍完就去找厕所了。</p>
+<p>坐在那个男生旁边，另一个扎着丸子头的女生正拿着 apple pencil 在屏幕上龙飞凤舞，闻言立刻抬头追问：“那画面左上角内嵌显示的那个倾斜了三度的电子水平仪数据呢？您知道《Sight and Sound》的影评人写长文分析过本片的主旨么？他说那是您故意留下的后现代解构补丁，用以打破好莱坞传统传记片那种虚伪、中产阶级的古典对称构图。”</p>
+<p>“……那个桌面小三脚架是我九十年代在西柏林的跳蚤市场花了 40 马克淘来的工业垃圾，”Julien 俯下身，翻了翻自己带过来的小包，把那台 DV 和脚架找了出来，哐当放在讲台上：“你们可以过来看看，很简陋的设备。”</p>
+<p>有学生离开了座位，拿着自己的 iPhone 上来拍视频打卡，Julien 随手递给一个学生：“直接拿着玩也行。”</p>
+<p>他又喝了口水，把空纸杯在掌心里捏扁，随手扔进了讲台底下的废纸篓，懒洋洋地倚靠在桌沿，“左边那条腿的卡扣滑丝了，所以在红木桌面上压根支不稳。当然，如果你们想要在期末论文里把这个小倾斜拔高成向道格玛 95 致敬的话，我也没意见。反正能帮你们从助教手里骗到 A 就行。”</p>
+<p>阶梯教室里又响起一阵心照不宣的轻松哄笑，学生们显然以为这位以坏脾气著称的欧洲老左派又在兜售他那套虚无主义冷幽默，手里的 apple pencil 在玻璃上滑的更起劲了。</p>
+<p>就在气氛陷入松弛之时，后排靠安全出口的位置，一个穿着 vans 的亚裔女生停下了转笔的动作，冷不丁地抛出一句跟技术毫无关系的话：</p>
+<p>“导演，那当时停在 Vaio 屏幕上的另一个人呢？那个 Eduardo Saverin。2011 年这个种子在公网爆炸的时候，他的法务团队有没有发律师函告你侵犯肖像权？或者……这么多年里，他有在私下联系过你们吗？”</p>
+<p>教室里的笑声和小话声消停了片刻，三十多颗茂密的脑袋齐刷刷地转向了讲台。</p>
+<p>Julien 下意识地摸了摸夹在耳边的丁香烟，又想起来这里不能抽烟，他偏过头，望向银幕上那个在幽绿噪点里轻轻歪着头的年轻面孔。</p>
+<div class="scene-break"></div>
+<p>“你说他联系 Mark 那边的话，我不知道。”</p>
+<div class="scene-break"></div>
+<p>距离帕洛阿尔托的那个深夜，已经过去整整八年了。</p>
+<p>八年，何其漫长，这个教室里的所有人从初中生变成了研究生，从左转的余晖迈向全球极化的风潮，从笃定的光芒走向无休止的撕裂；何其短暂，几乎是在瞬息之间，人类跨越了纸山、跨越了直板手机、跨越了移动互联网的巨浪、跨越了奥巴马时代从巅峰到落幕的弧线、跨越了自由、跨越了谎言，跨越了爱与恨，所有的所有，重塑了一代人记忆与 PTSD 的所有事件，短暂到只如一场醒来时记不住的梦。</p>
+<p>时间在现实之中并非无影无形，它如推土机一般推倒了当初他们在伯班克用来搭假柯克兰宿舍的三号摄影棚。前两年因为制片厂的地块改建，拆迁队的液压钳劈头盖脸地砸向盖亚，如今在原址上拔地而起的是一座全天候运转的亚马逊全自动物流中心；当年那个在聚光灯下靠滴眼药水演替身哭戏的南加大戏剧系毕业的 Andrew，演完那个替身后又在好莱坞混了几年的龙套，前年终于认清现实，考了个牌照，靠着自己的俊脸和花言巧语去比弗利卖起了千万美金级别的豪宅；至于……Julien 还盯着那张脸，至于银幕上这个当年只有二十三岁，踩着阿迪达斯拖鞋啃披萨的卷毛怪胎，如今正在筹建新大陆的数据中心，站在达沃斯论坛聚光灯的中央，他面对闪光灯和聚光灯时再也不会害怕，个人资产突破了五百亿美金，连身上那件平平无奇的灰色圆领 T 恤，都是 Brunello Cucinelli 专门按照他的肩宽定制的。</p>
+<p>所有人都向前走去，暖黄色的未来何其明亮夺目，只要不去听灵魂深处细微裂痕发出啪啪声，不去看那扇门后是否是漆黑的深洞，不去想是否有人正在自己的家园里被一颗炮弹轰炸成红白色的碎片，那么现下发生的一切都只会让人疑心是否是人类文化最鼎盛的高峰。所有的青春期阵痛，干吞下去的白色胃药，喷溅在指尖伤口上粘稠的可乐糖水，还有加州大太阳底下被一袖子扫到地下的那台 Vaio，早就被时间这台巨大的粉碎机连骨带肉地嚼碎，发酵成商学院与电影系课堂上无害的饭后谈资。如此微不足道，这只是一场每天，每时，每分都会发生的背叛戏码，除了庞大的金额之外，没有任何出格的地方。</p>
+<div class="scene-break"></div>
+<p>“至于我……他怎么可能联系？”</p>
+<div class="scene-break"></div>
+<p>Julien 嗤笑了一声，摊开双手，做了一个极其标准的法式耸肩，“孩子们，对你们的阶级想象力稍微抱有一点敬意吧。人家现在坐在新加坡滨海湾的顶层办公室里，管着几十亿美金规模的私募与风投基金，出入都是私人飞机。到了那种税率阶层的人，每天连投行递过来的尽调简报都看不过来，谁还会吃饱了撑的大半夜在家里挂着 P2P 客户端去海盗湾下几个 t 的种子，就为了看一眼大学前室友八年前在空房间里发神经？早就翻篇啦，这世界上大概只有电影学院的 nerd 和按小时收费的版权律师，还会像考古一样一帧一帧地看这玩意儿。”</p>
+<p>后排的亚裔女生恍然大悟，点了点头，低头在 IPad 的笔记软件里飞快记下一行总结陈词：【鲍德里亚式的单向度景观表演，彻底脱离了真实受众的情感反馈闭环。】</p>
+<p>学校的钟声响起，地下走廊也听到了隐约的声音。</p>
+<p>Julien 看了看表，又耸了下肩：“你们不走吗？”</p>
+<p>压抑了两个小时的阶梯教室顿时活了过来，叽叽喳喳响成一片，年轻人们纷纷合上 IPad 的保护壳，嘻嘻哈哈地讨论着周五晚上该去 silver lake 的哪家精酿吧鬼混，不到三分钟，沉重的防火门一开一合，屋里的人潮退的干干净净，Julien 也拎起帆布包，推门逃向地上那片久违的加州艳阳，准备去树荫底下，把忍了两个钟头的烟瘾连本带利地抽回来。</p>
+<p>走在最后的助教急着赶博览会线的轻轨，顺手拉下了墙上的总电闸，唯独忘了关掉讲台底下那台连着投影仪的 mac pro。</p>
+
+<details class="w-breaker">
+  <summary>[ ⚡ 助教顺手拉下墙上总电闸 · 点击熄灯 ]</summary>
+  <div class="w-auditorium">
+    <div class="w-aud-bar">
+      <span class="w-brk-off">⚡ 教室总电闸：已断开</span>
+      <span class="w-ups-on">🔋 备用电源运行中 · ☑ 循环播放 (Loop)</span>
+    </div>
+    <div class="w-proj-lens"></div>
+    <div class="w-beam-cone">
+      <div class="w-dust d1"></div><div class="w-dust d2"></div><div class="w-dust d3"></div><div class="w-dust d4"></div>
+      <div class="w-beam-tc">时间码 04:12:09 ➔ [ 00:00:00 · 自动重播 ]</div>
+      <p class="w-beam-text">啪嗒。地下室回归了自己的本质。然而机架上的备用电源指示灯闪烁了两下，依然顽强地支撑着头顶那台科视投影仪在黑暗中继续运转。</p>
+      <p class="w-beam-text">进度条走完最后五秒刺耳的杂音，巨大的银幕骤然切黑，紧接着毫无停顿地跳回 00:00:00。幽绿色的噪点如潮水一般再次席卷了整个世界。画面里，23 岁的 Mark 停下按 F5 的手指，隔着八年的漫长光阴，对着台下空无一人的坐席，又一次轻轻地歪过脑袋。</p>
+      <p class="w-beam-dust">锥形的光束里，细小的灰尘上下翻飞。</p>
+    </div>
+    <div class="w-seats"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</details>
+
+<p>没有掌声，没有嘘声，没有期末考卷的评分，没有人看他，没有人回答，也没有人，惟有时间码在角落中，一秒一秒地，往下跳跃。人类需要量化时间，于是为其取下学名，但可能，我们本就不需要它。</p>
+<div class="scene-break"></div>
+<p>2008 年的 Mark Zuckerberg 在深夜推开了那扇会议室的玻璃门，眯着眼睛跨进了 2016 年圣安娜热风吹拂的加州午后。</p>
+<p>太热了。</p>
+<p>他说。</p>
+
+</section>
+
+<section id="ch-fallout" class="chapter-block">
+  <div class="ch-kicker">第三幕 · 2018.01.13 · 夏威夷瓦胡岛</div>
+  <h2 class="ch-title">Fallout</h2>
+  <div class="ch-divider"></div>
+
+<div class="ost-card">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 09</span>
+    <span class="ost-title">Venice Bitch</span>
+    <span class="ost-artist">— Lana Del Rey</span>
+  </div>
+  <div class="ost-cue">▶ 切入：按钮崇拜、四季、威基基、唐人街阿妹与永恒的无尽夏</div>
+  <audio class="ost-player" controls preload="none">
+    <source src="https://cdn.jsdelivr.net/gh/weitingyunjane-commits/-juzzyjuno@main/Lana%20Del%20Rey%20-%20Venice%20B___h.mp3" type="audio/mpeg" />
+    当前环境不支持音频播放。
+  </audio>
+</div>
+
+<p>冷战留给伟大的美利坚最大的遗产，除了莫哈韦沙漠里生锈的发射井和几百部把苏联人拍成脸谱反派的二流电影之外，大概就是一种深入骨髓的按钮崇拜。</p>
+<p>美国人太爱按钮了，他们像爱英国一样爱着一个个按下去就能得到清晰反馈的按钮，亚马逊搞出来一个自动补货按钮，达美乐紧接着也搞出来一个自动送披萨的按钮，你看，就连白宫总统办公室桌子上也摆着个按钮，尽管五角大楼暗中收缴了权限，但他们仍然不吝于将这个按钮安上一个适配每一任总统的故事，上一任的按钮按下去，管家会端来一杯茶，很是文艺，到了这任独一类人种橘皮肤总统，端进来的就变成了一托盘的可口可乐。</p>
+<p>“咱们那会儿，那玩意儿是拿来叫大吉岭红茶的，我们还得帮 cia 写通稿，顺带卖合作国一个人情，现在倒好……那位的品味也真是……”marco 拿着餐刀欻欻往热吐司上抹无盐黄油，又和坐在对面的老头痛批现任，“我上周去华盛顿跟以前竞选团队负责公关那块的老朋友吃饭，他们说新总统甚至喜欢当着外国元首的面按那个木头盒子，假装自己随时要把世界炸上天，恶俗到家了。”老头刚在那感叹还好逃离恶俗之 house，话说到一半突然想起了什么，抬头看了眼还在滔滔不绝的 marco，又欲言又止上，kara 旁听他们的谈话，知道多半是这老头为数不多的良心在隐隐作痛。她觉得有点好笑，没帮老头打断 marco，只是按下面包机的按钮，靠在旁边的餐桌旁等红灯转绿，这几年在意大利呆的多少有点太过悠闲，因为她手上还留着 Facebook 股票，不需再事劳动，变成了可耻的资产阶级，以及她早上还没清醒就被 marco 按内线电话叫醒，还在神游，她想起预防老年痴呆的医学指导中的一项，接着 marco 的话往下想，还运用了一点大学时写作课的技巧：</p>
+<p>这种对机械开关的迷信很快从华盛顿蔓延到了西海岸，到了 2018 年，现代文明已经变成了无数大小不一的按钮组成，让人一细想就觉得搞笑，又有点不可置信。可怜的现代人，理所当然地相信，只要食指往下压两毫米，世界就会严格按照说明书给出反馈：按下咖啡机的开关，高压水流就会冲出一份浓淡适宜的浓缩，按下红绿灯柱子上不知道多久没有消毒的金属圆片，斑马线对面的绿人就会亮起，按下屏幕上面那个蓝底白字的确认键，大洋彼岸的人就会收到一句早安。</p>
+<div class="scene-break"></div>
+<p>“早安！现在是 2018 年 1 月 13 日，星期六，早上 7：55，天气：晴朗。”</p>
+<p>餐厅挂着的电子音响突然响了一下。</p>
+<div class="scene-break"></div>
+<p>“嗒。”</p>
+<p>面包机侧面的指示灯由红转绿，两片烤得有点过头的面包飞了出来，发出一种致癌物的香味。</p>
+<p>瓦胡岛昨晚刚下了一场阵雨，早餐厅外面的柏油步道还没干透，被逐渐刺眼的太阳烤出了沥青味，四季酒店草坪上几十个的自动喷头正有序地转着圈浇水，一切安宁又美好，还有鸟儿叽叽喳喳的叫。</p>
+<p>kara 拿起不锈钢夹把面包夹进盘子，踩着拖鞋啪嗒啪嗒坐回还在欲言又止听 marco 大叫怪叫的老头旁边。</p>
+<p>离职五年，硅谷留在她身上那点靠普拉提团课和无糖豆奶维持的紧绷感已经被南意的太阳晒干，让她在 Facebook 翻到以前照片的时候，都不由得感叹消费主义的厉害，她们文学院里起码有四分之三的人靠留着的长发和保持理智不裸奔出门为荣，她也不例外；结果来了 Facebook，除了公司发的置装补贴之外，竟然也贷款买了用不上几个功能的高配宝马，还精打细算的养上了马，天天刺探 sales 拿包额度。</p>
+<p>现在好了，她听着爸妈畅想的寻根之旅搬到意大利之后，在普利亚乡下买的那座石头庄园里不光有三百多颗柠檬和橄榄树，还真养上了前房主没带走的马，这个是真马，不是马皮，此马芳名 kirk。当地民风淳朴，水管工和泥瓦匠把罢工当成了某种宗教仪式，逼着她这个文学院出身的前公关 vp 自己学会了开二手拖拉机，修蓄水池，十月份收果子的时候还得挽起袖子和雇的意大利小帅哥一起扛五十公斤的麻袋，常年不得不做的零碎活计让她本来人工 tan 出来的肤色晒成了踏实的蜜色，肩膀和小臂也练出了实打实的肌肉线条，人也不像在硅谷时一样有气无力。</p>
+<p>她本来在离职前发誓，这辈子都不想再看见和科技沾边的人和物了，但是，C&#x27;est la vie，之所以出现在这里，再次面对这两位硅谷习气的老同事，只是因为 marco 这人看着不仅像是个口蜜腹剑，DC 旋转门里出来的笑面虎政客，更像转头就会把前任忘光，或是光速收拾前任的遗迹，直接开始新官上任三把火的人。结果他倒是意外的念旧。五年里，每年的圣诞节这位八竿子打不着的老乡都一边寄家庭和美不重样露齿笑的全家福明信片，一边在明信片背后坚持不断地笑她“连名字里都透着一股盎格鲁味儿，结果比我还先回老家种橄榄了”诸如此类的话，还隔三差五发 iMessage 抱怨加州的意大利菜太加州，老放一大堆大蒜，且，更是厚颜无耻地拖家带口在年假期间霸占了三次 kara 的庄园，搞得 kara 这个坚决的独身主义派都想买精生个孩子，看看能不能开出和 marco 家那两个女儿一样乖巧可爱的小女孩，不过这个想法在她偶然看到 marco 老婆追着姐妹俩狂吼之后立马停止，她想到了小时候的自己，打了个寒颤，算了，算了。她好歹也是两个意大利人的女儿，算不上正经硅谷这一圈轻声细语的白人贵妇，是怎么敢觉得自己会养出一个乖巧听话的女儿的。</p>
+<p>这次 marco 软磨硬泡，借着在夏威夷开亚太区公共政策峰会的由头，硬是发了大半个月带发自我的iPhoneX的邮件和iMessage力邀 kara 来作特邀顾问，说白了还是卖她个面子，请这位小了十几岁的老领导来公费吃喝玩乐，顺便，还得帮他一起应付首席法务 Ted 的更年期邪火。</p>
+<p>“你先别提白宫那些人了，他到底今天早上来不来主会场？”Ted 终于打断了 Marco，并违背了他一贯以来表现出的极高道德素质，正满脸不耐烦地拿餐叉敲瓷盘，叮叮当当的不太有素质。老头没看 kara，kara 看着他，觉得比五年前自己离职的时候老了不少。头顶基本秃干净了，眼袋还有点发青，桌角摆着个装阿司匹林和硝酸甘油的小塑料盒。他刚在国会山的证人席上被前同侪们拷问了三天，好不容易逃离噩梦，飞过来夏威夷散个心，结果现在 mark 临阵跑路，他更是无差别横眉冷对所有人。</p>
+<p>“下个月参议院司法委员会还要调第二批通俄门广告的内部邮件，我刚说了需要他在合规承诺书上签字。他倒好，借口去检查什么海底光缆一个人跑去北岸的机房待着了。他一个写 php 起家的 ceo 去海边看光缆？他怎么不干脆穿上潜水服跳马里亚纳海沟去给深海鱼做日活调查呐？！”老头一边发火，一边余光瞥了眼默不作声的 kara，又是一股邪火，这个小丫头片子当年要走的时候没提前知会过他。某天早上他悠哉游哉喝完了助理送来的咖啡，刚点开邮箱准备看看有没有什么新的打折订阅通知，结果 Outlook 加载完，排位第一的赫然是一封内文第一句就写着“感谢 Kara 过去五年的卓越贡献，她决定翻开人生新篇章……”的内部通告，完了这小孩直接三十出头光荣退休。他当时气得两眼发黑，现在看到她又想起当年手把手带这位空降兵的时候，都靠他那张老脸去交代人脉，更是火上浇油。</p>
+<p>“消消气，ted，夏威夷的急诊室可比 DC 水平差多咯。”marco 满脸堆笑，搓着手给老头添了半杯柠檬水，kara 看到他无名指上擦得锃光瓦亮的婚戒，marco 又期期艾艾地开脱，“他不去主会场未尝不是一件好事，你想想 2011 年那个早上，他把自己反锁在办公室十四个小时，David 冲去隔壁军方实验室借了无人机去看他有没有吞枪，你看，他现在只是去北岸看光缆，起码不会当着记者的面给我们捅娄子……”</p>
+<p>Ted 给他翻了个清晰的白眼，没好气的没再迁怒，“反正你让他这两天赶紧签字。”说完，叉子一放。</p>
+<div class="scene-break"></div>
+<p>“啪”</p>
+<p>往东三英里，waikiki 海滩边一栋新建公寓的 28 楼，阳台的推拉门开了一条缝。</p>
+<p>面前是无遮无挡的湛蓝太平洋，海风裹挟着楼下无边泳池的氯味灌进鼻腔，屋内很大，五房两厅，总共两百多平，刚做完软装，橡木地板还散发着一点清漆的味道。</p>
+<p>二十六岁的 ian 站在窗户旁边，手里端着房产中介刚给他倒的半杯起泡酒，举起手机咔嚓拍了张照。</p>
+<p>2018 年了，现在除了他前寄养家庭那对老夫妻转发的养生谣言之外，已经没什么美国年轻人还在孜孜不倦地刷 Facebook 了，就连他也不再负责 Facebook 的后端开发，而是带了组去给 Instagram 做维护。他点开 WhatsApp，置顶的群聊是一个叫【农场战地老兵活动中心】的，里面只有三个人，他，evan，还有 evan 的护士女朋友 Clara。</p>
+<p>四年前那个十周年庆典的学期之后，ian 留在了门罗帕克。四年内他升了两次职，彻底把大厂的各种黑话和甩锅指南统统内化，并在上个月迎来了第一批高额期权的归属解禁。和很多人想的兄弟反目不一样，evan 很开心的背着他的田野笔记跟着女朋友去了西非，在 who 的埃博拉防治小组干活，他俩没什么嫌隙，基本上天天聊天，哪怕在利比里亚最缺电的雨季，evan 也会在周末拉着 Clara，两个人骑着摩托车，颠得七荤八素地穿过村里的泥地去联合国的医疗驻地，借着柴油发动机和卫星锅连上服务器，顶着三百毫秒的逆天延迟和 ian 打联机打战地，三个人耳机里经常一边是发动机的突突突，一边是 evan 的角色因为丢包穿模进墙出不来的骂街声。</p>
+<p>ian 把那张绝美的太平洋照片扔进群，配文：第一批期权到账，来吸一口香甜的资本主义空气~ 顺手又艾特了 evan，在那犯贱：来叫声爸爸我来包养你们俩。</p>
+<p>群里没人回，他估摸着 evan 和 Clara 这会儿应该在日内瓦的机场或者非洲哪个战乱小国的村子里啃干巴士力架，收起了手机。</p>
+<p>“这扇窗用的是德国定制空运的三层夹胶玻璃，”站在后面半步的房产经纪人 Andrew 开口，嗓音很是醇厚，“把锁扣拧死之后，能隔绝五十分贝以上的噪音，无需担心噪音问题，就连飓风天屋里也听不到半点动静。”</p>
+<p>Andrew 穿着一身浅灰色的亚麻西装，很是庄正的日耳曼骨相，鼻梁高挺，眼窝深陷，唇角天生上扬，是上世纪好莱坞最喜欢的那类标准帅哥，光站在那就足够讨喜。ian 仔细端详了几遍他的脸，把 Andrew 看得毛骨悚然，他总感觉在哪见过这张脸，但就是想不起来。</p>
+<div class="scene-break"></div>
+<p>从这栋崭新的蓝窗户高楼往下看，两英里外的檀香山唐人街，空气里的味道就要杂乱得多。</p>
+<p>刚刚早上八点，宿雨未干的下水道的反味，早点铺大油锅里一个个扔下去的炸面团的焦油味还有车水马龙的摩托车尾气味就交融成了一团，混在狭窄的过道里。</p>
+<p>早点铺隔壁的社区诊所门口支起了一顶蓝色的塑料棚，上面印着 WHO 西太平洋热带病宣讲会的标志。一个黑黑瘦瘦的年轻人正蹲在折叠桌背后，嘴里嚼着半块士力架，正在帮他身旁另一位黑黑瘦瘦的短发女生把安瓿瓶从泡沫保温箱里拿出来码好，花生酱和巧克力的甜腻味弯弯绕绕，飘散出去。</p>
+<p>“ian 那小子刚在群里发了张 waikiki 海滩的照片，”evan 把揉成团的糖纸扔进旁边早点铺的垃圾袋，小声和旁边的女生嘀咕：“我看多半是从网上扒的假图，这会儿门罗帕克才早上十点，他们组周六要 on call，等晚上回去酒店连上 wifi，Clara，看咱们不在游戏里狙死他。”</p>
+<p>Clara 正在给手喷酒精，闻言笑了笑，酒精刺鼻的气味散在空气里：“你先把后面那箱一次性注射器搬过来，等会八点半老人们就得过来排队了，早点忙完早点回去干他。”</p>
+<p>evan 顺从地跑去后面数注射器，注射器箱子旁边的小塑料凳上坐着早点铺老板四岁的女儿，正攥着两只肢体被她玩得歪七扭八的盗版芭比在那演奥特曼大战哥斯拉，滴溜着两颗石榴石一样的大眼睛瞅着他们忙活。evan 前几天路过的时候总是喜欢逗一下一看就很有主意的小孩，今天趁 Clara 正在支凳子，又拿现学的半吊子粤语跟她打了个招呼，然后煞有介事地蹲下来，指着那只扭成麻花的芭比点评：“美媒，你隻超人嘅关节 broken 咗啦，clipping 啦，陣間 Godzilla 一啖咬甩 head 㗎！”</p>
+<p>小女孩眨巴着眼睛，有点无语的瞅他，“梅-妹-啦。美媒係電視入面嗰啲呀。”</p>
+<p>evan 心虚地点点头，老老实实跟着小老师复读了一遍“梅妹”，顺手从工装裤里摸出一根压得有点扁的士力架，当成拜师学艺的学费递过去，小女孩端详了两秒，大度地收下了这份贿赂，还往塑料凳子的边缘挪了半个屁股的位置，转身从自家早餐摊放豆浆的桌子上摸来一杯豆浆递给 evan，示意这个黑黑瘦瘦像她好朋友哥哥 Kai 的大高个可以一起蹲着。</p>
+<p>“那现在呢，邊個贏？”evan 配合地蹲在诊所蓝棚子底下，把吸管插进豆浆杯，吸溜了一口。</p>
+<p>小女孩剥开糖纸咬了一大口，拿沾着花生酱的手指戳了戳左边那只花花绿绿的芭比，“佢輸硬啦。”说完大概又怕身旁这个发音堪忧的大高个听不懂，贴心地切换成自己的学龄前英语，言简意赅地补充，“Too skinny. Godzilla 贏，because he is heavy，壓得住。”</p>
+<p>“听见没，连四岁小孩都看得出来你这体格在物理引擎里不占优势。”Clara 已经噼啪套上了一副蓝色的丁腈手套，手里拎着两盒棉签走过来，居高临下地睨了一眼像难民一样可怜巴巴蹲在塑料凳边上，两条长腿折叠得快顶到下巴的男朋友，顺手把旁边那箱一次性注射器往他怀里一塞：“少骗人家小姑娘的豆浆喝了，八点过五分了，街口那几个阿公阿婆已经拎着保温杯往这里溜达了。”</p>
+<p>旁边的小女孩敏锐的抓到 Clara 说她是四岁小孩的关键词，叽叽喳喳的反驳：“唔係四歲！我四歲半啦，就快五歲㗎！”反驳完，大概是觉得自己已经是个“准五岁”的小大人了，就不能光坐着看热闹，于是把两只五颜六色的芭比往凳子上一搁，踮起脚尖凑过来帮着 Clara 把几盒棉签往折叠桌里面推齐。“我阿爸阿媽話，我大個咗要去美國讀醫，著白袍，賺好多錢。”她一边举着手费力地把一盒碘伏棉棒摆成直角，一边老气横秋地复读大人饭桌上的口头禅。</p>
+<p>Clara 看她这副模样，隔着手套轻轻点了点她的脑门：“小鬼，你现在不就在美国吗？”</p>
+<p>小女孩歪着头想了两秒，显然没搞明白家门口这条卖油条的唐人街和爸爸妈妈嘴里那个要坐着大飞机才能去的美国在地图上有什么重叠，只当这个短发姐姐和傻大个一样在逗她，撇撇嘴继续和棉签盒较劲。</p>
+<p>Clara 笑着摇摇头，直起腰，顺手理了下铺在桌面上的蓝色一次性无纺桌布。身前早点铺的玻璃门上贴着一张被油烟熏黄的手写英粤双语招工启事，紧挨着摊位的马路对面是吹了几十年海风、露出生锈铁皮的老招牌，街口几个白发老人正拎着保温杯慢吞吞聚过来。她停了半秒，嘴角的笑不知怎么就有点挂不住。</p>
+<p>“我阿爸話，讀醫好，讀醫就不用跟佢一樣企油鍋。”小女孩还在念叨。</p>
+<p>evan 顺嘴接了句：“但係我覺得炸油鍋好好玩㗎。”</p>
+<p>小女孩白了他一眼：“我阿爸話企到腳痛㗎。”</p>
+<p>Clara 狠狠捅了一下 evan 的腰。evan 吃痛一缩，嘴角那点没正形的玩笑瞬间僵在了脸上。他下意识越过玻璃门上的招工启事往里看了一眼——腾腾油烟后面，早点铺老板正佝着背站在半人高的铁锅前翻面团，深色围裙下摆溅满发黑的油点，连汗都没腾出手擦。</p>
+<p>evan 讪讪地闭上了嘴。他清了清嗓子，手掌轻轻拍了拍小女孩的脑袋，难得收齐了自己那副插科打诨的腔调，拿半生不熟的粤语混着英文认真接了一句：“不過……喺 ER 企 twelve hours，腳痛同企油鍋，其實 same 㗎。你幫我哋睇住啲棉籤，已經係 intern 啦。”</p>
+<p>小女孩又朝他翻了个白眼。evan 选择性无视，从医疗箱上层摸出一支印着红十字标志的塑料笔电筒，慎重其事地塞进她手里当成“实习装备”。小女孩撇撇嘴没搭理他，等他直起身、双手撑在后腰咔哒抻了个懒腰时，却偷偷垂下眼，拿沾着花生酱的短指头按了一下尾部开关——一豆微黄的光斑落进棉签盒里，她很快按灭，踮着脚把笔电筒仔仔细细别进了满是油点的小围裙兜里。</p>
+<div class="scene-break"></div>
+<p>“咯吱。”</p>
+<p>马路斜对面二楼的阳台，一扇木百叶门多年没有上油，推开的时候发出了一声让人心慌的尖叫声。</p>
+<p>时年五十六岁的 Julien Bernard 光着脚走出来，身上只剩条洗得松垮的灰色老头短裤。他从耳朵边拿起印尼丁香烟，打火机点燃，狠狠吸了一大口。</p>
+<p>他努力眯起眼睛，向外扫视，昨晚上喝得太起劲，他时隔多年，又一次完全没有记忆地从酒吧出现在了自己床上，还好，不是在盛满冰块的浴缸里。</p>
+<p>从财务角度来说，2018 年的开局实在是值得他开瓶女朋友家的好酒庆祝，靠着前几年放下身段，哦不对……按照他的情况来说可能是爬回大学，去南加大和东海岸的一众名校当客座讲师，狠狠赚了一把那群人傻钱多的中产小孩的学费，整天和人胡侃什么后真相时代的布莱希特间离效果，这位昔日的银熊奖得主终于在去年圣诞节国税局休假前还清了 irs 横跨了半个地球追缴的最后一笔欠款，实在是可喜可贺，无债一身轻的法国老头这次受邀来夏威夷国际电影节当短片评委，纯属公费旅游，他昨晚靠着女朋友的名头，在 waikiki 的小酒馆喝了半宿的免费龙舌兰，这会嘴里还有一股酸苦的隔夜酒气，女朋友则要过几天再来夏威夷，他布满血丝的眼睛满大街乱扫，看楼下早点铺油条升起的白烟，和那个站在蓝色塑料棚底下伸懒腰的黑瘦毛头小子。</p>
+<p>夏威夷的凉风习习吹过，即便是在冬天，阳光的热度也毫无折损的砸在人身上，给一切事物镀上一层金边，看不出半点的萧瑟。不怪美国各地政府喜欢把流浪汉打包送过来，这里是永恒的无尽夏，在这片蓝色的土地上，一切如此美好，怎会让人抑郁。</p>
+<div class="scene-break"></div>
+
+<div class="ost-card">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 10</span>
+    <span class="ost-title">Teardrop</span>
+    <span class="ost-artist">— Massive Attack</span>
+  </div>
+  <div class="ost-cue">▶ 切入：08:07 核警报拉响、洗衣房踹门、威基基酒窖与唐人街井盖</div>
+  <audio class="ost-player" controls preload="none">
+    <source src="https://cdn.jsdelivr.net/gh/weitingyunjane-commits/-juzzyjuno@main/Massive%20Attack%20-%20Teardrop.mp3" type="audio/mpeg" />
+    当前环境不支持音频播放。
+  </audio>
+</div>
+
+<p class="siren-line">“滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——滋——嗡——”</p>
+<div class="scene-break"></div>
+<p>街上的所有声音在这一刻被同时抹除。</p>
+<p>四季酒店草坪上喷头的咔哒声，waikiki28 楼落地窗外裹挟着氯味的海浪声、唐人街油锅里的滋啦声，在一瞬间全部被一种高频电子啸叫掩盖了过去。</p>
+<p>这种声音不是人类日常生活里会遇到的任何一种稍微出格的平常的提示音，这是夏威夷政府时隔近 30 年，直到上个月月初才刚刚把冷战遗产擦干净灰尘重新通上电的最高级别核袭击预警系统。</p>
+<p>四十三天以前，州长还打着领带在电视新闻里信誓旦旦的安抚游客，说重启这套 80 年代的防空系统只是为了预防万一的常规演练，让岛民和游客习惯一下在看大洋两岸那两个同样顶着古怪发型的男人、在推特和新年贺词里像小学生一样比划谁办公桌上的核按钮更大隔空对骂的时候有个心理准备——好嘛，现在不用心理准备了，因为一行关不掉的全大写底层通知已经跳在每个人手机上了：BALLISTIC MISSILE THREAT INBOUND TO HAWAII. SEEK IMMEDIATE SHELTER. THIS IS NOT A DRILL（弹道导弹威胁正飞往夏威夷。立即寻找掩体。这不是演习。）</p>
+<p>操。</p>
+<p>Julien 目瞪口呆爆出来一句最原始的脏话。</p>
+<p>洲际弹道导弹从西太平洋跨海飞到夏威夷，全程不超过二十分钟。当末端雷达锁定弹道，拉响民防警报广播的时候，留给地面活人的时间通常只剩十二到十五分钟。</p>
+<p>他想起来去五角大楼做核设备的老同学，他们一年要花七千亿维护核威慑体系，听起来很庞大很让人安心的数字，但当这行字跳出来的时候，所谓的地缘政治和庞大叙事对普通人来说只剩下了一个意思：十五分钟后，几千万度的高温会把整座岛的沥青、棕榈树和新建好的高级公寓一起烧成玻璃渣，至于人，最后只会剩下一个个还能看得出点人形的阴影，连骨灰都没有。</p>
+<p>你看，这就是美国人引以为傲的按钮。食指往下压两毫米，世界就会严格按照说明书给出反馈。</p>
+<p>Julien 拍纪录片的几十年里，大到恐怖袭击，小到在巴西被黑帮拿枪指着脑袋，爸妈去世兄弟姐妹也早就不来往了，自认早就生死看淡。他面无表情地掏出裂了屏的旧 iPhone 给女朋友发了条语音，交代她收完尸记得去拿床头柜那张写着比特币密码的纸，顺便赶紧找个不跟她吵嘴的新男人，plus，墓碑记得用他之前在 IG 发给她的那块刻着哥特字体配玫瑰花的，很酷，像他 teenager 玩哥特金属乐队那会儿的审美。发完语音，他顺手点开相机对着楼下乱作一团的街道录了起来——多少带点玩世不恭，反正闲着也是闲着，不如给云端共享里的学生留点末日一手素材。</p>
+<div class="scene-break"></div>
+<p>四季酒店的早餐厅里，是一声被警报掩盖住的脆响。</p>
+<p>ted手里装满柠檬水的水杯砸在瓷盘上，昂贵的爱马仕瓷盘碎成了三瓣。老头的脸在两秒钟内变成了死灰色，右手死死抓住左胸的衬衫布料，喘气带着明显的鸣哮音，他转头看向旁边的kara，嘴唇打着哆嗦：“这……被导弹炸死在出差酒店里，算工伤吗……我的药在八楼……”</p>
+<p>周围的餐桌在一秒钟内全乱了套，刚才还在人模狗样端着咖啡杯聊长期主义的华尔街分析师和公关总监们撞翻了银质餐车，滚烫的黑咖啡泼在地上，冒出一股酸焦味，kara看向电梯间，有人踩断高跟鞋，跌跌撞撞按下下行按钮，有人为了抢员工门禁卡，揪着领带扭打在一起。</p>
+<p>marco瘫软在桌边，手抖得像得了帕金森晚期，正低头拼命戳他那台刻着“Our Dearest Dad”的iPhone X，想给加州的老婆打FaceTime，听筒里只剩下急促的占线忙音：“怎么没网了？！基站呢？！”</p>
+<p>“全岛两百万人都在打电话呢，信道早堵死了。”kara发完短信，把嘴里最后半口烤过头的吐司咽下去，叹了口气，站起身。</p>
+<p>她在脑海里快速的调用了一下前天晚上入住时看到的酒店平面图，她以前在公关部搞大型发布会的时候，几乎是强迫性的逼迫自己阅读所有公共设施的消防地图，主楼地基最深、钢筋混凝土浇筑最后的地方，是负二层的后勤工业洗衣房。</p>
+<p>她看着身旁这个当年因为她一封邮件不辞而别，跟她记了五年仇，连圣诞节家庭聚会也犟着不在有她的场所出席，这会儿却白着脸快要心梗厥过去的ted叔叔，她又叹了口气，算了，虽然老头每次都要拿小时候还帮她爸妈带过一个月在襁褓里吃手指的她来压人，算了。</p>
+<p>她快步走去大理石流理台，抓起两瓶矿泉水塞进裤兜，右手直接抄起ted瘫软的左臂往肩膀上一搭，靠着在普利亚庄园收拾农场锻炼出来肌肉，一把将一百六十磅的老头从椅子里滴溜了起来，左手顺势拽着marco的西装后领狠狠一扯：“别戳你那破手机了，赶紧跟我去后厨。”</p>
+<p>后厨走廊里全是服务生扔下的餐盘和烂菜叶，一股油味，一个穿着花衬衫带着鸡蛋花花环的胖子正堵在负一层的防火门前，试图从里面用灭火器卡死门把手，不让后面的人进去分摊空气。</p>
+<p>kara脚步没停，架着ted冲过去，抬起右脚，对准合页旁边狠狠踹了上去。</p>
+<p>胖子被铁门拍了鼻梁，整个人仰面朝天。</p>
+<p>“妈的，傻逼。”kara低头骂了一句，拽着满脸泛红的marco和直翻白眼的ted迈过门槛，径直冲进了负二层弥漫着浓烈次氯酸钠和漂白水味道的洗衣房。</p>
+<div class="scene-break"></div>
+<p>铁门合拢的闷响，在同一秒内也回荡在waikiki公寓负二层的地下酒窖里。</p>
+<p>这间恒温酒窖还没通电，门一关，里面伸手不见五指，只有一股木头刨花味，外头走廊里住客的哭喊声在十公分厚的铁门外遥远的此起彼伏。</p>
+<p>ian顺着冰冷的水泥墙滑坐在地上，手心里攥着冷汗。对面，Andrew把浅灰色的亚麻西装的下摆垫在屁股底下，居然还有闲心从兜里摸出一盒薄荷糖，倒了一粒扔在嘴里。</p>
+<p>“嘎嘣。”一股凉飕飕的薄荷脑味在黑暗中散开。</p>
+<p>ian举着发亮的手机屏幕，接着那点惨白的光，盯着对面男人高挺的鼻梁和深眼窝看了五秒钟，在死到临头的肾上腺素刺激下，他大脑里某根尘封了七年的神经突触啪一下接通了。</p>
+<p>“我草，我想起来我在哪见过你了。”</p>
+<p>ian的嗓子有点劈叉，“大一那年我们在斯坦福宿舍下海盗湾的种子——你是那个替我们老板哭的替身。”</p>
+<p>Andrew嚼着糖的动作停了一下，低头看了眼ian手机上挂着的Facebook小门禁卡，在黑暗里短促地笑了一声。</p>
+<p>“这可太有缘了，”Andrew靠着背后的空木架，声音意外的很平静，“十年前我拿了你们公司一千二百美元的日薪，在伯班克演了一回你们老板的世界末日，现在我要在真末日里跟他员工死在一起了，早知道当时我就该多收他五百块的买命钱。”</p>
+<p>ian颤抖着手给唯一的妹妹发完“我爱你”，希望她明年满18岁，能顺利离开寄养家庭，拿到他的股票账户和公司人寿保险的赔偿，没等看发没发出去就关掉了屏幕，牙齿打战，只能没话找话，问他怎么不去比弗利卖房。</p>
+<p>“没办法，比弗利山庄那帮电影圈的人太mean了。”Andrew听着铁门外后勤通道里公寓厨师和清洁工们抓着手机或是录音机一遍遍录“妈妈我爱你”或是“宝贝，我可能回不来了”的哭声，自嘲地摊了摊手，“每次带他们看房，总有人认出我，问我买房送不送家得宝的园艺喷水壶，再加上我老妈在家里刚换了人工髋关节，账单吓死人，还不如来夏威夷赚你们这帮码农和亚洲土大款的佣金。你们老板当年还嫌我哭得太像个正常人类，好了，素材爆出来我连龙套都接不到了。”</p>
+<p>ian没吭声。外头那些用西班牙语，日语，广东话和英语录遗言的哭声把他也传染得鼻子有些发酸。他想起了什么，抖着手点开那个【农场战地老兵活动中心】的小群，手指在屏幕上直打滑，磕磕绊绊地给远在非洲或者日内瓦的evan发了一行打错单词的信息：哥们，今天可能和你打不了战地了。</p>
+<p>按下发送按钮，右下角没蹦出来代表送达的双勾，只跳出来了一个灰色的pending。</p>
+<p>他叹了口气，无可奈何的接受。</p>
+<p>盯着那个死活不动的小时钟，ian脑子里突然想到——四年前十周年庆典的那个凌晨，二十号楼的机房里，他和evan干数据迁移撞见的那条好友申请，还有老板在五分钟内敲下的那行wontfix。</p>
+<p>“他妈的，ian有气无力的抖着声骂了一句，“全公司的服务器要是这会儿全炸了，估计就剩Zuckerberg那个混蛋公器私用的死数据。给这王八蛋写了四年代码，临死连条WhatsApp都发不出去。”</p>
+<div class="scene-break"></div>
+<p>两英里外的唐人街街头，没有地下酒窖也没有地下室，只有被太阳晒得发软的柏油马路和刺鼻的油耗味。</p>
+<p>警报响到第五分钟，周围刷着黄色漆的小楼里接连不断地涌出来人，早点铺老板拎着一根一米长的不锈钢擀面杖从后厨里里冲出来，跪在路边，插进铸铁的人孔撬孔里，死命往下压，老板娘则在收银台后面哭得浑身发抖，用粤语颠三倒四说着早知道当年就多花几万块买个带地下室的房子，阿妹该怎么办。</p>
+<p>铁锈划破了老板的虎口，血顺着铁管往下淌，在利比里亚听惯了救护车警笛和暴动枪声的肌肉记忆，让evan和Clara下意识跳过了普通人面对末日时的脑空白期，evan把怀里的注射器箱子往地上一扔，和Clara冲过去，三个人一起掰那块被晒得发烫的生铁块。</p>
+<p>“喀拉”一声，井盖终于被掀开，一股下水道的臭鸡蛋味冲了上来。</p>
+<p>老板娘哭得浑身发抖，把四岁的女儿抱起来，顺着生锈的铁爬梯，把她放进了那个仅能容纳一人的黑洞洞的井口。小姑娘被吓懵了，一个劲的哭叫着妈咪，右手死死攥着evan刚发给她的红十字塑料手电筒。</p>
+<p>“阿妹啊，揸實條鐵梯，瞇埋眼數到一千，阿媽喺上面冚住你……”女人用变了调的广东话混着英语，强装镇定，硬挤出来一个微笑安抚唯一的女儿，拼命拽着井盖，想把它拉回来，准备用自己和丈夫的肉体去当那层隔绝核爆冲击波的铅板。</p>
+
+<details class="w-manhole-lg">
+  <summary>[ 🔦 井底太黑了 · 点击替阿妹拧亮红十字塑料笔电筒 ]</summary>
+  <div class="w-sewer-stage-lg">
+    <div class="w-sewer-head">✚ 红十字塑料笔电筒：已点亮 · 下水道井深 -2.5 米</div>
+    <div class="w-cover-ring-lg">
+      <div class="w-pry-glow-lg"></div>
+    </div>
+    <p class="w-sewer-line-lg">小姑娘站在齐脚踝的污水里，哭着从围裙兜里摸出那支红十字塑料手电筒拧亮。一束极其微弱的黄光从黑洞洞的井口底下透了上来，直直照在母亲满是眼泪的脸上。</p>
+  </div>
+</details>
+
+<p>斜对面二楼的阳台上，Julien 举着手机的手停在了半空。</p>
+<p>取景框里，那个瘦小的亚裔女人死死伏在刚刚合拢的铸铁井盖上，拿单薄的脊背对着湛蓝的天空。她的丈夫在旁边像没头苍蝇一样乱转，那两个黑瘦的年轻人正满街疯找重物去压井盖边缘。屏幕顶部红色的时间戳还在冷冰冰地往下跳，右下角的缩略图停在女友半小时前从威尼斯海滩发来的咖啡店晨光。</p>
+<p>操。</p>
+<p>他突然发现自己根本不是什么高明的生死看淡，他只是人麻了。</p>
+<p>Julien 一把按掉录像，把手机塞进老头短裤的松紧带里，鞋都没穿，光着脚冲下旋转柚木楼梯。一楼后厨早就跑空了，他咬着牙扛起两袋五十磅重的大米冲过马路，挤开扑在井盖上的老板娘。</p>
+<p>五十六岁的老头一屁股跌坐在米袋上，捂着快闪断的腰大口喘着粗气，光脚脚底被柏油路磨出一道血印。他伸手拽了拽 evan 的裤腿，嗓子哑得像砂纸：“有火吗？”</p>
+<p>evan 怔怔地看着这个满身宿醉酒气和丁香烟味的半裸老头，摇了摇头。</p>
+
+<details class="w-rice-lg">
+  <summary>[ 🌾 “砰、砰！” · 点击将两袋 50 磅大米死死砸在井盖接缝上 ]</summary>
+  <div class="w-rice-stage-lg">
+    <div class="w-rice-head">💥 100 磅总重压实 · 麻袋角磕破洒出一地白米粒</div>
+    <div class="w-sacks-wrap-lg">
+      <div class="w-sack-lg s-left">加州大米<br/><b>50 LBS</b></div>
+      <div class="w-sack-lg s-right">泰国香米<br/><b>50 LBS</b></div>
+      <span class="w-grain g1"></span><span class="w-grain g2"></span><span class="w-grain g3"></span><span class="w-grain g4"></span><span class="w-grain g5"></span><span class="w-grain g6"></span>
+    </div>
+    <p class="w-count-echo-lg">整条街只剩下刺耳的防空警报在蓝天底下空转。就在两袋大米压实的缝隙底下，隐约透上来一声隔着厚重铸铁、发抖却异常执拗的粤语童音，带着哭腔，还在拼命往下数：<br/><b>“……三十一、三十二、三十三……”</b></p>
+    <div class="w-rice-win-lg">We won. Heavy，压得住了。</div>
+  </div>
+</details>
+
+<p>距离警报拉响已经过了十八分钟，老板夫妇拥抱着坐在了半裸老头的后面。Clara走过来，摘掉了破了的丁腈手套，紧紧握住了evan沾着铁锈的左手，evan把女朋友搂进怀里，右手从工装裤兜里摸出手机，点开WhatsApp的小群，他看着上面ian十分钟前发的那张海景照，依然以为是那小子在拿网图钓鱼，低头发了条语音：乖儿，还好你不在夏威夷，今天可能和你打不了战地了。</p>
+<p>右下角同样卡在了那个灰色的时钟图标上。</p>
+<p>“操，ian孙子在门罗帕克干什么吃的，”evan盯着那个小时钟小声骂道，“拿着一年几十万的TC，把自家服务器维护的跟筛子似的，”Clara回过头整理了下他的领口，轻轻啄了他的侧脸一口，笑他：“你上个月接了他给你发的offer，说不定能修好它。”</p>
+<p>“我爱你，Clara。”evan没接话，闻着她身上淡淡的酒精味，突然说。</p>
+<p>再怎么见惯人世间的苦难，泪也不自觉掉下来，他从裤子里摸出一个小绒布袋子，打开之后是两枚白花花，闪着钻光的戒指。给自己的无名指套上一枚，又把另一枚钻戒套在了Clara的无名指上，他紧紧攥住了Clara的左手，喃喃自语一般：“本來想今晚上带你去四季吃饭再给你下跪的。如果，如果有下辈子……”</p>
+<div class="scene-break"></div>
+<p>四季酒店地底的洗衣房里，只剩下又湿又热的空气，和几十号人起伏的哭喊声。平时住四千美金套房的华尔街大亨在这一刻和时薪十一美金的菲律宾洗碗工挤在同一排脏床单推车中间，哪里还有什么体面可言。</p>
+<p>marco缩在折叠烫衣板下面，发胶早就塌了。周围那些平时在硅谷养情人的高管都在纠结死前该给谁发消息，只有marco红着眼眶，对着没信号的手机语音备忘录一遍遍给老婆录遗言：车库密码锁的备用钥匙在门廊左边的花盆底下，房贷保险单在书房第二个抽屉里，小女儿的牙套下个月记得带她去牙医那做新的，大女儿的车订好了还没告诉她，记得去取，千万别让咱们闺女嫁给搞政治和计算机的……</p>
+<p>旁边，被kara一路架下来的ted靠着洗衣机坐在地板上，领带已经被kara扯开了，但脸还是紫红紫红的，面部不自觉的抽搐，kara给他喂水，水溅在地上。几个平时跟在他屁股后面递文件的投行法律顾问缩在两米开外，闭着眼睛念圣经，也没人过来搭把手。</p>
+<p>一只沾着泡沫的深色手臂伸了过来。</p>
+<p>是洗衣房的萨摩亚裔女领班。看着和kara妈妈一样大的女人从围裙兜里摸出了一个贴着hello Kitty的小药盒，倒出一片药，让kara塞在ted舌头底下：“是阿司匹林。”又示意kara托着ted的头，接过剩下的半瓶水，用专业护理的手法喂老头喝下去。</p>
+<p>ted咽下水，缓过一口气，看着眼前这个平时在酒店走廊里迎面撞上都会被他完全当成空气的女工，嘶哑地道谢：“谢谢……谢谢你，女士。”</p>
+<p>女领班只是拍了拍老头的手背，什么都没说，坐在地上，握着胸前的木头十字架小声念起了波利尼西亚祷词。kara半托着ted，看着眼前像情景剧一样的画面，拧开另一瓶水，自己喝了两口，又问他，“ted叔叔，你遗嘱立好了吧。”</p>
+<p>“死丫头。”</p>
+<div class="scene-break"></div>
+
+<div class="ost-card">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 11</span>
+    <span class="ost-title">sad day</span>
+    <span class="ost-artist">— FKA twigs</span>
+  </div>
+  <div class="ost-cue">▶ 切入：南北地下掩体对峙、08:20 按下 Confirm 与窒息的加载圆圈</div>
+  <audio class="ost-player" controls preload="none">
+    <source src="https://cdn.jsdelivr.net/gh/weitingyunjane-commits/-juzzyjuno@main/FKA%20twigs%20-%20sad%20day.mp3" type="audio/mpeg" />
+    当前环境不支持音频播放。
+  </audio>
+</div>
+
+<p>再往西五英里，檀香山国际机场的南侧，公务机航站楼地下十米的防空掩体里，新风系统正吹着十六度的冷风，带着发干的锈味；而在它正北偏东二十四英里外，瓦胡岛北岸卡胡库海底光缆登陆站地下十五米的冷战核掩体里，老旧的荧光灯管也在嗡嗡的响。</p>
+<p>八点十二。</p>
+<p>还是没信号。</p>
+<p>三十六岁的Eduardo Saverin穿过一汪小小的海，遥遥和34岁的mark Zuckerberg对视。</p>
+<p>mark被保镖塞在椅子上，穿着一件Brunello Cucinelli的圆领t恤，阴影打在他杂乱的卷发和高耸的颧骨上，他轻轻问旁边的安保主管：“美防空司令部报的是单发投送，还是针对本土的全面交火？”</p>
+<p>光头主管说是单发投送，他点了点头：“这样啊。”</p>
+<p>“那就不用往迈阿密打电话了。”</p>
+<p>机场掩体的铝合金长椅末端，Eduardo对着递来卫星电话的私人助理摇了摇头，因为是在跨洋飞行的湾流g650机舱里过夜，临时落地夏威夷只是为了加油，谁知道现在要穿着睡衣去死呢？他的手机荧幕还停在家庭群里，美东时间周六下午一点十二分，母亲Sandra半小时前刚发了一盘烤得金黄的巴西芝士面包，顺手艾特他出差记得少喝冰水，小心胃疼，妹妹在群里顺口接话批斗他，说上次去新加坡他家里他经常喝冰水，让妈妈多骂Wardo几句。</p>
+<p>“你不打个电话吗？”</p>
+<p>二十四英里外的墙角，女秘书缩在刷满红色超时报错的终端前，也抖着声问mark。mark摆了摆手，年纪长了也会开玩笑了：“不用，你也不要像上次撞车一样发消息给他们。我爸周六下午不看诊，这时候八成正戴着老花镜在后院给高压灭菌锅除垢，现在打过去跟他们俩说十分钟后有颗核弹要砸在我头上，除了让我妈当场心梗外没有任何用处。”</p>
+<p>只是倒霉在躲开Facebook那群高管跑来北岸看光缆的早上而已。</p>
+<p>反正只是一枚单发弹头，地球不会重启，第三次世界大战也不会爆发。</p>
+<p>早知道加油就换个地方了，太倒霉。</p>
+<p>Eduardo想。他其实有想到过，如果哪天自己要死了，肯定要和父母兄妹说一大堆话，再怎么样也要录下录音，毕竟他是巴西人。但真到了这一刻，小时候因为名字上了绑匪名单而让全家人连夜搬家的人，也因为早就习惯了不在家人面前露怯，他也是一个习惯算概率的人，这通电话的收益率大概率也为0。反正遗嘱年年更新，只是……为什么总觉得眼眶发酸呢。</p>
+<p>没什么大不了的。</p>
+<p>至于死后那几千亿的摊子，ted的法务团队也写好了上千页的自动触发条款，明天一早律所就会平顺地完成资产交割，只是帕洛阿尔托那只叫beast的拖把狗，大概交给大姐randi之后，转头就会被她带去宠物地推成秃瓢。</p>
+<p>没什么大不了的。</p>
+<p>可是，把父母，兄妹，几千亿的信托和拖把狗在脑子盘算完，总共才花了不到两分钟。</p>
+<p>八点十五分。离预计的核爆居然还剩整整七分钟。</p>
+<p>早知道死亡连倒计时也如此漫长，刚才被塞进防空洞的时候，就应该顺手从桌子上摸一罐可乐。</p>
+<p>或者让空乘把机舱里那杯没喝完的热咖啡端下来。</p>
+<p>地下室安静得有些无聊，习惯于高速运转的大脑突然空出了无所事事的时刻，面对死亡，也总算是能找个名正言顺的休假理由，于是不受控制地往太平洋的两岸滑了出去。</p>
+<p>mark盯着脚下防尘垫的接缝，突然间在脑子里画了张地图，从这座卡胡库机房出发的海底光缆分布地图，跨太平洋主干光缆一路向西，穿过关岛和马六甲，终端会直直连着一万零八百公里外的新加坡。那里常年八十华氏度，和夏威夷很像，四季如夏，没有冬天，Facebook的新加坡数据中心马上要在9月建立。只是不知为何，他突然又想到那个当年在柯克兰一进门就要把下巴扎在围巾里，像头梅花鹿一样在铸铁暖气片前跺半分钟脚的怕冷鬼，他大概今晚上在滨海湾吹风的时候就能看到Facebook ceo连带着高管团灭的新闻，可能会嘲笑他，怎么把自己和几个稍微有点用的人全部带来夏威夷。</p>
+<p>mark会看到我的新闻吗？Eduardo听着墙角年轻女地勤摸着手机背面放着的全家福合照的抽泣声，淡淡的想，四千公里外的加州——今天大概是个风和日丽的天气，下个月那个混蛋还得穿着西装去华盛顿应付参议院的听证会，够他头疼一阵子了，希望不会因为这个把股价又给搞崩，害得他的遗产缩水。</p>
+<p>还好他不在夏威夷。</p>
+<p>还好，还好。</p>
+<p>死的只有我一个。</p>
+<p>他的人生灿烂又光明，还好。</p>
+<div class="scene-break"></div>
+<p>可一旦确认了一件事：死的只有我。那账本里那笔从二十一岁挂到现在的烂账，就没法再像过去十年那样，靠两个活人各自装死来维持平局了。</p>
+<p>毕竟僵局这个东西，得两个人你阴完我，我再阴回去，才叫有来有往，衲僧火炉。</p>
+<p>机场防空洞头顶的防爆灯因为电压不稳，嘶嘶闪了两下。Eduardo摩挲着睡裤口袋缝的手指停了下来。</p>
+<p>2011年，那四百个小时的母带在海盗湾炸开的时候，他坐在滨海湾黑暗的书房里，一口回绝了德普沃斯律师发禁令删帖的建议。道理再简单不过，mark把自己反锁十四个小时，也不准法务删帖。那这时候只要自己这边发出一封律师函，就等于向全世界承认他第一时间就看完了那几个t的种子，而且还像个没出息的输家一样破防。</p>
+<p>所以，装死是最好的选择，哪怕这意味着失去择偶的幻想。不发函，不起诉，不谈论，在新加坡写七年积极向上的日记，还时不时摘抄一点名言警句，把自己规训得滴水不漏，连好莱坞的导演和华尔街的分析师都笃定他早就翻篇。</p>
+<p>只有mark知道，不是这样。</p>
+<p>在门罗帕克机房的Shard_0000_Genesis里，至今还悬挂着一条占用了64字节的死数据，四年前，十周年数据清洗的那个凌晨，有两个急着下班打战地的实习生撞上了它，提了个申请剥离只读锁的低优先度工单，还加了句：我们俩要回家打游戏，很不正经，被他用wontfix打了回去。</p>
+<p>也只有他知道为什么。</p>
+<p class="mono-log">last_read_at: 2011-11-04 16:02:11。</p>
+<p>这是Julien那个流氓扔出去的母带在海盗湾炸开的第十六个小时。</p>
+<p>太平洋时间下午四点零二，新加坡时间，早上八点零二分。</p>
+<p>那个在全世界面前装得刀枪不入，一封律师函都忍着不发，装得自己早就把剑桥的冬天忘干净的骗子，在早上偷偷登进账号，只为点开消息栏，看一眼那条好友申请。</p>
+<p>然后又一声不吭地把门关上，消失，就像十五年前那样。</p>
+<p>这是世界上唯一能证明，Eduardo Saverin当年其实看完了整套种子的铁证。如果，任由系统把那条数据清除，如果，如果……</p>
+<p>mark有点找不到这个假设复句的结果了。</p>
+<p>算了，他看了眼手机，现在是8点20分，离预计弹着点还剩两分钟。</p>
+<p>mark垂在膝盖边的右手食指，不知道什么时候又开始一下，一下地抠挖着左手大拇指外侧的干皮倒刺，真皮层又破了，暗红的血珠慢慢填满了指甲缝。</p>
+<p>他低头看着那点红色，脑子里忽然略过一丝近乎于荒谬的恍惚：十年前，在帕洛阿尔托的会议室里，只要Julien那台索尼dv上的红灯还亮着，他至少还能骗自己，桌上那台vaio还有报出来的奥美拉唑，有一半是演给镜头看的公关苦肉计，后来就连沃顿那群教授这是这么帮他圆场的，新来的那个公关vp，估计kara走之前也没交代过他，他还在周报吹捧过自己是方法派演员，久而久之，就连他自己也要信了。</p>
+<p>可是，现在镜头早就没了，观众也全然离场，那么，在这间深入地下十五米，连只老鼠都没有的水泥盒子里，大拇指抠出来的这点血，又要演给哪个陪审团看呢？</p>
+<p>他叹气，看了眼手边黑着屏的macbook，没有选择掀开盖子，去写那行只需要三十秒就能搞定的自动续命脚本，算了，他想，活着的时候他死都不肯删，但如果今天被烧成灰，十五天之后，失去了管理员的心跳输入，系统的过期机制会自动替他放过Eduardo，把那个缠绕了十年的幽灵，从Eduardo美好的人生中清除出去。</p>
+<p>也好，也不错的，只是。</p>
+<p>Eduardo垂下眼皮，不知为何，脑子里弹出来一个场景：七年前的黎明，他靠在真皮椅子上，有一个二十三岁的年轻人，透过满屏绿色的噪点，歪着头看他，也看着窗外从黑色变成了红蓝相间的，他们曾度过的黎明，最后天光大亮，金光洒下来。</p>
+<p>他一直按着f5，蠢死了。</p>
+<p>如果他今天真穿着一身不体面的睡衣，在檀香山机场被核弹烧成一捧灰，明天死讯传回加州，那个连摔松vaio合页都要留着收据的偏执狂，怕不是要对着一个永远不可能再有返回值的灰色按钮刷完下半辈子。</p>
+<p>算了，活着的时候谁先低头谁就输了，但是死人，总是要表现得比活人更宽宏大量的。</p>
+<p>他深深吸了口气，点开手机浏览器里那个七年没动过的旧书签，半晌，Facebook的蓝白页面半死不活跳了出来，还蹦出一个裂开的图标，建议他下个手机版，他没管，输入密码，登进了排在第七位的古老账号，网页端简陋的右上角消息栏卡顿了两秒，才刷出来，最顶端依旧躺着那条发自2008年四月十六日的好友申请。</p>
+<p>放他一马，他抬起右手大拇指，对着那个悬停了三千六百五十天的【confirm】按钮按了下去。</p>
+<p>蓝底白字的按钮出现了一个凹陷的特效，变成了灰色的加载，因为此时网速依然很慢，这串确认指令被卡在了本地浏览器的发送缓存池，只剩下一个灰色的圆圈慢慢打转【Connecting…】</p>
+<p>八点二十二分，预计弹着点到了。</p>
+<p>楼顶的水泥板没有塌，预想中几千万的高温和冲击波迟迟没有砸下来。</p>
+<p>八点二十五分，八点三十分，八点四十分。</p>
+<p>地下室只有北岸光头主管沙哑的报时声，和机场防空洞里那个死活转不出去的【Connecting】，在让人窒息的死寂里一秒一秒地被拉长。</p>
+<div class="scene-break"></div>
+
+<div class="ost-card">
+  <div class="ost-meta">
+    <span class="ost-badge">音轨 12</span>
+    <span class="ost-title">The greatest</span>
+    <span class="ost-artist">— Lana Del Rey</span>
+  </div>
+  <div class="ost-cue">▶ 切入：08:45 误报解除、双人意识流、亲手杀后台切飞行模式与万丈晴光</div>
+  <audio class="ost-player" controls preload="none">
+    <source src="https://cdn.jsdelivr.net/gh/weitingyunjane-commits/-juzzyjuno@main/Lana%20Del%20Rey%20-%20The%20greatest.mp3" type="audio/mpeg" />
+    当前环境不支持音频播放。
+  </audio>
+</div>
+
+<p>直到八点四十五分。</p>
+<p>“叮——”</p>
+<p>一声轻微的提示音同时在酒窖、洗衣房、马路，和一南一北两座地下掩体里响起来，重启了网关的民用基站把第二条全岛广播推送出来：There is no missile threat or danger to the State of Hawaii. Disruption was a False Alarm.（夏威夷州没有导弹威胁或危险。此前系误报。）</p>
+<div class="scene-break"></div>
+<div class="stream-stage">
+<div class="stream-legend"><span class="lg-mk">◀ 北岸掩体 · Mark</span><span class="lg-uni">◆ 重合</span><span class="lg-ed">机场掩体 · Eduardo ▶</span></div>
+<p class="st-line st-unison">啊。</p>
+<div class="st-gap"></div>
+<p class="st-line st-neutral">没死成。</p>
+<p class="st-line st-neutral">原来只是哪个蠢货点错了鼠标而已。</p>
+<div class="st-gap"></div>
+<p class="st-line st-ed">没有几千万度的白光，</p>
+<p class="st-line st-ed">也没有什么死后的宽宏大量。</p>
+<div class="st-gap"></div>
+<p class="st-line st-mk">刚才真是蠢透了，</p>
+<p class="st-line st-mk">居然想着只要自己死在这儿，半个月后系统就能替我松手，</p>
+<p class="st-line st-mk">不再去他的消息栏里碍眼。</p>
+<div class="st-gap"></div>
+<p class="st-line st-ed">既然没死，</p>
+<p class="st-line st-ed">那这串【confirm】要是真顺着网线发到了加州，这算什么？</p>
+<p class="st-line st-ed">算我隔了十年，突然在周六早上向他服软吗？</p>
+<div class="st-gap"></div>
+<p class="st-line st-mk">还好刚才没掀开电脑，什么都没改，</p>
+<p class="st-line st-mk">下个月华盛顿的听证会还是要去，</p>
+<p class="st-line st-mk">还得穿那套烦人的西装，</p>
+<p class="st-line st-mk">三天后的空包还能去烦他。</p>
+<div class="st-gap"></div>
+<p class="st-line st-ed">还好</p>
+<p class="st-line st-ed">基站刚刚才通，那个灰圈还在转，</p>
+<p class="st-line st-ed">现在撤回还来得及，</p>
+<p class="st-line st-ed">快点。</p>
+<div class="st-gap"></div>
+<p class="st-line st-unison">……其实，</p>
+<p class="st-line st-unison">刚才以为要死的二十分钟里，倒也没那么难熬。</p>
+<div class="st-gap"></div>
+<p class="st-line st-unison">至少，在以为自己活不过今晨的时候，</p>
+<p class="st-line st-unison">不用再去想特拉华州70页的和解协议，不用在看到0.03这串数字的时候反射性的心惊，也不需要再算计这十年的对峙里，</p>
+<p class="st-line st-unison">谁先低头，谁就输了。</p>
+<p class="st-line st-unison">防空洞黑下来的那几分钟，</p>
+<p class="st-line st-unison">时间像是被硬生生倒拨到了2005年那个还没有踏错一步的晴天之前。</p>
+<p class="st-line st-unison">什么都不需要防备，</p>
+<p class="st-line st-unison">只要一个吻，</p>
+<p class="st-line st-unison">就能够把一切一笔勾销。</p>
+<div class="st-gap"></div>
+<p class="st-line st-unison">那，如果刚才那颗核弹是真的呢？</p>
+<div class="st-gap"></div>
+<p class="st-line st-ed">或者，</p>
+<p class="st-line st-ed">如果现在干脆松开手，装作没赶上基站恢复的那一秒，</p>
+<p class="st-line st-ed">任由那个圆圈转完最后半格呢？</p>
+<div class="st-gap"></div>
+<p class="st-line st-mk">任由半个月后的缓存彻底归零呢？</p>
+<div class="st-gap"></div>
+<p class="st-line st-ed">做梦。</p>
+<p class="st-line st-ed">凭什么又是我先退这一步？</p>
+<div class="st-gap"></div>
+<p class="st-line st-mk">别犯傻了，</p>
+<p class="st-line st-mk">他连2011年那400个小时都能装作没看到，怎么可能给你返回值，</p>
+<p class="st-line st-mk">就一直，让他一登上Facebook就被烦吧。</p>
+<div class="st-gap"></div>
+<p class="st-line st-mk">把它掐掉。</p>
+<p class="st-line st-ed">把手收回来。</p>
+<p class="st-line st-unison st-clash">只要</p>
+<p class="st-line st-unison st-clash">装作刚才那三十八分钟根本没有发生过，</p>
+<p class="st-line st-unison st-clash">没人会知道我心软了。</p>
+<div class="st-gap"></div>
+<p class="st-line st-mk">让他光明灿烂的人生里还留着那个烦恼吧，</p>
+<p class="st-line st-mk">反正他惯会装平常。</p>
+</div>
+<div class="scene-break"></div>
+
+<div class="ios-stage">
+  <div class="ios-frame">
+    <div class="ios-notch"></div>
+    <div class="ios-status">
+      <span class="ios-time">08:45</span>
+      <span class="ios-sig">4G 满格刚恢复 🔋</span>
+    </div>
+
+    <details class="ios-kill-trigger">
+      <summary>
+        <div class="ios-safari-card">
+          <div class="ios-url-bar">🔒 m.facebook.com/reqs.php</div>
+          <div class="ios-fb-head">facebook · 好友请求</div>
+          <div class="ios-req-box">
+            <div class="ios-av">MZ</div>
+            <div class="ios-req-info">
+              <div class="ios-req-name">Mark Zuckerberg</div>
+              <div class="ios-req-date">2008年4月16日 · 已等待 3,650 天</div>
+            </div>
+          </div>
+          <div class="ios-confirm-spin">
+            <span class="ios-spinner"></span>
+            <span>正在连接……（即将完成发送）</span>
+          </div>
+          <div class="ios-panic-note">⚠️ 4G 图标猛然跳回满格！距确认请求发往加州还剩 0.1 秒</div>
+        </div>
+        <div class="ios-home-hint">
+          <div class="ios-swipe-tip">↑ 别让它发出去！点击立刻上滑杀掉浏览器后台并切飞行模式 ↑</div>
+          <div class="ios-home-bar"></div>
+        </div>
+      </summary>
+
+      <div class="ios-killed-screen">
+        <div class="ios-dismiss-ghost">Safari 后台已上滑清除 ↑</div>
+        <div class="ios-cc-panel">
+          <div class="ios-cc-title">控制中心</div>
+          <div class="ios-cc-tiles">
+            <div class="ios-tile tile-air">
+              <span class="t-ico">✈️</span>
+              <span class="t-lbl">飞行模式<br/><b>已开启</b></span>
+            </div>
+            <div class="ios-tile tile-off">
+              <span class="t-ico">📡</span>
+              <span class="t-lbl">蜂窝网络<br/>已断开</span>
+            </div>
+            <div class="ios-tile tile-off">
+              <span class="t-ico">📶</span>
+              <span class="t-lbl">无线局域网<br/>已关闭</span>
+            </div>
+          </div>
+          <div class="ios-kill-cap">在灰色圆圈即将完成握手的第 0.1 秒，机场长椅上的右手大拇指猛地上滑杀掉后台，连点两下，切进了【飞行模式】。</div>
+        </div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<p>同一瞬间，北岸折叠椅上的左手大拇指被面无表情地揣回裤兜，在粗糙的布料上用力蹭掉了那点没干的血迹。</p>
+<p>“Saverin先生，警报解除了！油加满了，随时能够起飞！”</p>
+<p>“mark！是州应急管理局的值班员交班时点错了下拉菜单！我们安全了！”</p>
+<p>沉重的铁门被安保推开了。</p>
+<p>Eduardo缓缓吐出一口冷气，把黑屏的手机揣回睡衣兜里，站起身，慢条斯理地抚平了衣摆的褶皱：“跟塔台重新申请航线吧，今天不飞新加坡了，直接飞迈阿密，我妈刚才发消息说烤了芝士面包。你们有人要回新加坡的，我报销机票。”</p>
+<p>mark踩着拖鞋往门外走：“回二楼把早饭吃完吧，顺便让人把车里的空调调低两度，外面太热了。”</p>
+<div class="scene-break"></div>
+<p>往悬崖边迈了三十八分钟的探戈骤然停住，所有人的脚步开始按原路飞速倒退。</p>
+<p>唐人街的柏油路上，早点铺老板一把推开那袋五十磅重的大米，掀开井盖，把哭哑了嗓子的女儿从下水道抱出来。小姑娘满脸污水和灰，右手还死死攥着那支快没电的塑料笔电筒。一家三口跌坐在满是油污和生米粒的路面上抱头痛哭，小姑娘趴在父亲肩头抽噎着，恍惚低头看见他虎口那道被铁锈豁开、沾满血痂的口子，下意识抬起脏兮兮的手，把那束微弱得几乎看不见的黄光颤巍巍地晃在了伤口上。</p>
+<p>只穿着一条灰色老头短裤的Julien吐出一口浊气，站起来帮着老板推开米袋，从裤腰带里摸出手机，趁着基站还没把刚才那条交代比特币密码和墓碑样式的语音发出去，眼疾手快的按了撤回。妈的，万一给女朋友留个连年亏损的账户，估计她得去女巫那把他的魂拽出来追着揍。</p>
+<p>井盖旁，evan和Clara看着彼此无名指上刚刚在末日里套上去，尺码还有点松的钻戒，大眼瞪小眼地愣了两秒，还没来得及说话，evan兜里的手机就叮叮响了两声。</p>
+
+<div class="w-wa-lg">
+  <div class="w-wa-top">
+    <span class="w-wa-av"></span>
+    <span class="w-wa-name">农场战地老兵活动中心 (3)</span>
+    <span class="w-wa-sig">⚠️ 信道拥堵</span>
+  </div>
+  <div class="w-wa-msgs">
+    <div class="w-msg w-msg-in">
+      <div class="w-msg-who">Ian · 威基基地下酒窖</div>
+      <div class="w-msg-txt">哥们，今天可能和你打不了战地了。（十个词错了七个）</div>
+      <div class="w-msg-time">08:16 &nbsp; 🕒 等待发送</div>
+    </div>
+    <div class="w-msg w-msg-out">
+      <div class="w-msg-who">Evan · 唐人街井盖旁</div>
+      <div class="w-msg-txt">🎤 语音消息：乖儿，还好你不在夏威夷，今天可能和你打不了战地了。</div>
+      <div class="w-msg-time">08:19 &nbsp; 🕒 等待发送</div>
+    </div>
+  </div>
+  <details class="w-wa-flush">
+    <summary>[ 📡 08:45 基站疏通 · 点击接收全部消息 ]</summary>
+    <div class="w-wa-restored">
+      <div class="w-wa-ok">✓✓ 消息已送达 · 实时位置共享已弹出</div>
+      <div class="w-loc-card">
+        <span class="w-loc-pin">📍 檀香山威基基海滩</span>
+        <span class="w-loc-dist">◄ 仅相距 2.0 英里 ►</span>
+        <span class="w-loc-pin">📍 唐人街</span>
+      </div>
+      <div class="w-voice-bar">
+        <span class="w-play">▶</span>
+        <span class="w-vwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="w-vtxt">Evan（抹了把满是眼泪的脸，按着语音键吼过去）：<br/><b>“孙子！睁开你的狗眼看看你爷爷的定位在哪儿？！你他妈也在夏威夷？！”</b> <span class="w-ticks">✓✓</span></span>
+      </div>
+    </div>
+  </details>
+</div>
+
+<p>四季酒店地底的洗衣房里，空气里汗臭味还没散，阶级秩序就已经恢复了。</p>
+<p>刚才还在脏床单推车旁抱头痛哭，给前妻发语音忏悔的华尔街富豪们飞快擦干了眼泪，系好领带，有些尴尬地避开菲律宾洗碗工的眼神，重新端起架子，往楼梯走去。</p>
+<p>ted扶着滚筒洗衣机站了起来，那几个不理他的投行助理冲了过来，争先恐后地道歉自己没看到，问他还好吗？他没理这些人，清了清嗓子，抓着刚才那个喂他吃阿司匹林的萨摩亚女领班，问她：“女士，怎么称呼？在这家酒店干了多少年了？”</p>
+<p>女领班愣了一下，把那只hello Kitty药盒收起来，说自己叫talia，在后勤干了十二年了，没什么事，能帮一个人是一个人。</p>
+<p>老头点点头，从皱巴巴的西装内袋里摸出一张只印着私人手机号的烫金名片，郑重其事地塞进她还沾着洗衣粉沫的手心里：“我是ted，搞法律的，以后四季要是敢克扣你们后勤的医保或者养老金，或者你家里小孩上大学需要人写推荐信，直接打这个电话找我，一分钱律师费不收。”talia平静地点点头说好的，再见，先生。转身离去，又去干活了。</p>
+<p>说完，他这才转过头，冷冷瞥了一眼旁边几个满头冷汗的年轻顾问：“至于你们几个，现在去楼上把四季的总经理叫过来，今天在场所有后勤员工的年度奖金翻三倍发，记在我们法务部的差旅账上，中午前办不妥，明天直接回加州吧。”</p>
+<p>几个小年轻如蒙大赦，连滚带爬地往楼梯间跑去。</p>
+<p>老头出了口恶气，刚想端起架子喘口气，一动弹就龇牙咧嘴地按住了自己被颠得生疼的胸腔，转头瞪向正在旁边无聊转着瓶盖的kara：“还有你，你在意大利到底是在种橄榄，还是在西西里当黑手党的打手？我这把老骨头的医保都要被你清零了。”</p>
+<p>kara噗嗤一声乐了，顺手从推车上抽了一条干净的白毛巾扔进他怀里：“总比真让你在出差酒店里报工伤强吧？”又怪声怪气的喊了声“ted叔叔，”继续逗老头，“刚才也不知道是谁抓着我的袖子，抖嘴问我药在八楼怎么办。”</p>
+<p>ted的老脸时隔六年，难得的有些挂不住，脸又红了，拿着毛巾胡乱擦了把额头上的冷汗，kara伸手把他拽起来，老头还在哼哼唧唧：“当年走的时候连声招呼都不打，发个群发邮件就跑路，害得我在高管会上最后一个知道，现在出去见那帮老伙计还在笑我，脸都要让你丢尽了……今年感恩节你妈要是还烤那个干得像锯末一样的火鸡，你记得从普利亚带两箱好点的初榨橄榄油回来，不然我还是不去你们家。”</p>
+<p>kara挑挑眉，她也没说老头不去她们家是坏事啊，哎，算了，她习惯性地替这个从小看着自己长的倔老头理了下被扯歪的领带：“行啦，今年把最好的那批油都给你，走吧，先去楼上量个血压，十点那场公关伦理的圆桌我替你去镇场子，省得你顶着一身漂白水味上去又心梗。”</p>
+<p>ted没好气的骂她，走了多久了还想替他撑场子，没被人阴阳怪气家学渊源，丢了你那个立法院的爹的脸就不错了。</p>
+<p>烫衣板底下，刚确认老婆和两个女儿都没事的marco满头大汗的爬出来，对着洗衣机的反光玻璃门抹平了翘起来的头发，喜出望外地跟在他们俩屁股后面喊：“Grazie Dio，kara，我就知道请对人了！中午我请客，咱们去吃顿不放蒜的正宗意大利面！”说完冲上来，揣着ted 的另一边手臂，三个人迎着八点钟的太平洋暖阳往外走。</p>
+<p>waikiki海滩的公寓地下酒窖里，Andrew拍掉亚麻西装下摆的水泥灰，脸上重新挂起了房地产经纪人的标准微笑。</p>
+<p>“你看，我就说这套房子的建筑质量很好吧，”Andrew替刚听完WhatsApp语音轰炸的ian推开门，做了个请的手势，“外面太阳出来了，我们还能赶在午饭前把意向书签了——哎，ian先生？您去哪儿？”</p>
+<p>“不买了！破夏威夷！”ian冲出大楼，大叫：“我他妈找我哥们打战地去咯！”</p>
+<div class="scene-break"></div>
+<p>九点十五分。</p>
+<p>海滩上的冲浪客重新下了水，酒店草坪上的园丁拉响了割草机的柴油引擎，突突的机械声盖过了此起彼伏的海浪。</p>
+<p>东侧的天际线上，层叠的积云裂开了一道口子，不需要热核弹头，太平洋上午九点钟的太阳就自己会像一颗滚烫的火球，脱离云雾的遮蔽，把惨白刺眼的强光直接砸在瓦胡岛的柏油路面上。</p>
+<p>又是一个万丈晴光的好天气。</p>
+<p>太阳出来，死神退场，所有的体面人，就会重新缩回各自的壳里。</p>
+<p>檀香山机场的跑道尽头，白色的湾流g650拉起机头，刺破热浪，朝着东南方向迈阿密家里的云层攀升，而在它划过云层的那一秒，高架桥的车流里，拉上黑色百叶窗的雪佛兰防弹车开足冷气，朝着四季酒店开去。</p>
+<p>一上一下，一东一西，各怀鬼胎，风平浪静，短暂交叉，死无对证。</p>
+<div class="scene-break"></div>
+<p>蓝的天，蓝的海，高架下方的海滨人行道上，热风吹得棕榈树叶哗哗作响。满头大汗的ian跑到带着钻戒的Clara和嚼着士力架一口黑牙的evan面前，三个二十六的年轻人在路口撞在一起，ian骂骂咧咧，狠狠锤了evan一拳，勾肩搭背地踩着发烫的马路牙子，大喊让evan下次和制服黑叔叔合照不要交叉手站在中间。</p>
+<p>几个人走去evan和Clara住的小旅馆，打算拿上电脑，回ian的酒店用千兆宽带打不延迟的战地。汇入熙熙攘攘的人流。</p>
+<div class="scene-break"></div>
+<p>四千公里外的门罗帕克，地下机房的冷气依旧是恒定的十六度。</p>
+<p>在那块代号Shard_0000_Genesis的扇区里，因为机场防空洞里那根手指在基站恢复的一瞬间切进了飞行模式，那个按下去却没发出的confirm最终还是被掐死在了万里之外的本地缓存里。</p>
+<p>三天后，当他的造物主回到加州，再次登录最高权限的终端去敲每半个月一次的续命空包时，他会看到那条记录的状态依然停在十年不变的：status: PENDING</p>
+<p>唯独底下那行由于点开消息栏页面时，随着轻量网页加载请求，提前一步，钻过拥堵基站而自动刷新的最后阅读时间戳，会悄无声息的变成：</p>
+
+<div class="final-db-card">
+  <div class="fdb-head">门罗帕克地下机房 · 恒温 16℃ · Shard_0000_Genesis</div>
+  <div class="fdb-row"><span class="fdb-k">status:</span><span class="fdb-v-pend">PENDING（十年未变）</span></div>
+  <div class="fdb-row"><span class="fdb-k">last_read_at:</span><span class="fdb-v-read">2018-01-13 10:20:44 PST</span></div>
+  <div class="fdb-sub">夏威夷时间上午 08:20 · 核弹预计落地前的最后一分钟</div>
+</div>
+
+<p>太平洋时间上午十点二十分，夏威夷时间上午八点二十分。</p>
+<p>核弹预计落地前的最后一分钟。</p>
+<p>在人类以为世界要毁灭的那天早晨，有人在最后一口气的时候看了一眼那个请求，然后，就没有然后了。</p>
+<p>众生前行，唯二滞留，那里的警报永远都不会解除，可那又如何呢？这只是旧时代两个丑陋赢家的烂账，跟此刻太阳底下打游戏的人无关。</p>
+<p>年轻，永远年轻，永远愚蠢。</p>
+<p>永远……反正，祝福战地也永远别关服，至少，他们能在这游戏打到老。</p>
+</section>
+    </div>
+  </main>
+</body>
+</html>
